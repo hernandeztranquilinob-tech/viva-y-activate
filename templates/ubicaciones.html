@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundo de Deportes</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #e8f5ff;
+    color: #222;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 20px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+/* NAVEGACIÓN */
+.navegacion {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.btn-nav {
+    font-size: 20px;
+    color: #0876bd;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background: #e8f5ff;
+    transition: .3s;
+}
+
+.btn-nav:hover {
+    color: white;
+    background: #0876bd;
+}
+
+h1 {
+    color: #0876bd;
+    text-align: center;
+    font-size: 32px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #526779;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+.deporte {
+    background: white;
+    border: 2px solid #d7edff;
+    padding: 22px;
+    border-radius: 20px;
+}
+
+.deporte h2 {
+    color: #0876bd;
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+.deporte img {
+    width: 100%;
+    max-width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.descripcion {
+    font-size: 17px;
+    line-height: 1.5;
+    min-height: 75px;
+}
+
+.boton {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 35px;
+    background: #2985d5;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 12px 0;
+}
+
+.boton:hover {
+    background: #1265ae;
+}
+
+.lista {
+    display: none;
+    background: #e8f5ff;
+    padding: 18px;
+    border-radius: 18px;
+    margin-top: 12px;
+}
+
+.lista p {
+    font-size: 16px;
+    margin: 17px 0;
+}
+
+.link-ubicacion {
+    color: #0759a6;
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 16px;
+    padding: 0;
+    text-align: left;
+}
+
+.volver {
+    display: block;
+    width: 180px;
+    text-align: center;
+    background: #dceeff;
+    color: #0759a6;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 30px;
+    margin: 30px auto 0;
+    font-weight: bold;
+}
+
+.volver:hover {
+    background: #b9ddfa;
+}
+
+/* VENTANA DEL MAPA */
+.mapa-fondo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 15px;
+}
+
+.mapa-ventana {
+    background: white;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.mapa-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: #0876bd;
+    color: white;
+}
+
+.mapa-encabezado h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.mapa-cerrar {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.mapa-contenido {
+    flex: 1;
+    min-height: 320px;
+    position: relative;
+}
+
+.mapa-contenido iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    border: 0;
+    display: block;
+}
+
+.mapa-cargando {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #526779;
+    background: white;
+    z-index: 1;
+}
+
+.mapa-pie {
+    padding: 10px 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.mapa-pie a {
+    color: #0759a6;
+    font-weight: bold;
+}
+
+/* DISEÑO PARA CELULARES */
+@media(max-width:600px) {
+    .catalogo {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .navegacion {
+        gap: 10px;
+    }
+
+    .btn-nav {
+        font-size: 15px;
+        padding: 9px;
+    }
+
+    .contenedor {
+        padding: 15px;
+    }
+
+    .deporte {
+        padding: 12px;
+    }
+
+    .deporte h2 {
+        font-size: 19px;
+    }
+
+    .deporte img {
+        height: 130px;
+    }
+
+    .descripcion {
+        font-size: 14px;
+        min-height: 95px;
+    }
+
+    .boton {
+        font-size: 14px;
+        padding: 12px 5px;
+    }
+
+    .lista {
+        padding: 10px;
+    }
+
+    .lista p {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .link-ubicacion {
+        font-size: 13px;
+    }
+
+    .mapa-ventana {
+        max-height: 85vh;
+    }
+
+    .mapa-contenido iframe {
+        min-height: 260px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <div class="navegacion">
+
+        <a href="{{ url_for('comida') }}" class="btn-nav">
+            🍎 Comida
+        </a>
+
+        <a href="{{ url_for('horarios') }}" class="btn-nav">
+            🕒 Horarios
+        </a>
+
+        <a href="{{ url_for('catalogo') }}" class="btn-nav">
+            🏆 Catálogo
+        </a>
+
+        <a href="{{ url_for('calentamiento') }}" class="btn-nav">
+            🤸 Calentamiento
+        </a>
+
+    </div>
+
+    <h1>📍 Mundo de Deportes</h1>
+
+    <p class="subtitulo">
+        Encuentra espacios para practicar tu deporte favorito.
+    </p>
+
+    <div class="catalogo">
+
+        <!-- FÚTBOL -->
+        <div class="deporte">
+            <h2>⚽ FÚTBOL</h2>
+
+            <img src="{{ url_for('static', filename='futboldeporte.jpg') }}" alt="Fútbol">
+
+            <p class="descripcion">
+                Deporte de equipo que consiste en marcar goles introduciendo el balón en la portería contraria.
+            </p>
+
+            <button class="boton" onclick="mostrar('futbol')">
+                Ver ubicaciones
+            </button>
+
+            <div class="lista" id="futbol">
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tepalcates','https://maps.app.goo.gl/zSKW99FSwNeiDvtu5')">Deportivo Tepalcates</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Herreros','https://maps.app.goo.gl/FDwnKeiX5HyLBDk1A=')">Deportivo Herreros</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Martires','https://maps.app.goo.gl/MiHjjYYDEPADddcL7')">Deportivo Martires</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo La Laguna','https://maps.app.goo.gl/dhpGg8WMK2c2E6n27')">Deportivo La Laguna</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tlatel','https://maps.app.goo.gl/1RXaUfDuhAzFETgQ8')">Deportivo Tlatel</button></p>
+            </div>
+        </div>
+
+        <!-- NATACIÓN -->
+        <div class="deporte">
+            <h2>🏊 NATACIÓN</h2>
+
+            <img src="{{ url_for('static', filename='pisina.webp') }}" alt="Alberca">
+
+            <p class="descripcion">
+                Actividad deportiva que consiste en desplazarse a través del agua.
+            </p>
+
+            <button class="boton" onclick="mostrar('natacion')">
+                Ver ubicaciones
+            </button>
+
+            <div class="lista" id="natacion">
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tepalcates','https://maps.app.goo.gl/zSKW99FSwNeiDvtu5')">Deportivo Tepalcates</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Alberca Noe Hernandez','https://maps.app.goo.gl/63UFWzqT45vNvxZs9')">Alberca Noe Hernandez</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo La Lagunilla','https://maps.app.goo.gl/dhpGg8WMK2c2E6n27')">Deportivo La Lagunilla</button></p>
+            </div>
+        </div>
+
+        <!-- BÁSQUETBOL -->
+        <div class="deporte">
+            <h2>🏀 BÁSQUETBOL</h2>
+
+            <img src="{{ url_for('static', filename='basquetepalcates.jpg') }}" alt="Basquetbol">
+
+            <p class="descripcion">
+                Deporte de equipo en el que se busca encestar el balón en la canasta contraria.
+            </p>
+
+            <button class="boton" onclick="mostrar('basquet')">
+                Ver ubicaciones
+            </button>
+
+            <div class="lista" id="basquet">
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tepalcates','https://maps.app.goo.gl/zSKW99FSwNeiDvtu5')">Deportivo Tepalcates</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Herreros','https://maps.app.goo.gl/YCSYtH2mN5bcUQDk9')">Deportivo Herreros</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Plaza de los Martires','https://maps.app.goo.gl/MiHjjYYDEPADddcL7')">Plaza de los Martires</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo La Laguna','https://maps.app.goo.gl/dhpGg8WMK2c2E6n27')">Deportivo La Laguna</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tlatel','https://maps.app.goo.gl/1RXaUfDuhAzFETgQ8')">Deportivo Tlatel</button></p>
+            </div>
+        </div>
+
+        <!-- BOXEO -->
+        <div class="deporte">
+            <h2>🥊 BOXEO</h2>
+
+            <img src="{{ url_for('static', filename='boxeoubi.webp') }}" alt="Boxeo">
+
+            <p class="descripcion">
+                Deporte de combate que requiere técnica, disciplina y preparación física.
+            </p>
+
+            <button class="boton" onclick="mostrar('boxeo')">
+                Ver ubicaciones
+            </button>
+
+            <div class="lista" id="boxeo">
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tepalcates','https://maps.app.goo.gl/zSKW99FSwNeiDvtu5')">Deportivo Tepalcates</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Herreros','https://maps.app.goo.gl/YCSYtH2mN5bcUQDk9')">Deportivo Herreros</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo La Laguna','https://maps.app.goo.gl/dhpGg8WMK2c2E6n27')">Deportivo La Laguna</button></p>
+            </div>
+        </div>
+
+        <!-- TAEKWONDO -->
+        <div class="deporte">
+            <h2>🥋 TAEKWONDO</h2>
+
+            <img src="{{ url_for('static', filename='taewondoubi.webp') }}" alt="Taekwondo">
+
+            <p class="descripcion">
+                Arte marcial de origen coreano que combina técnicas de patadas, golpes y disciplina mental.
+            </p>
+
+            <button class="boton" onclick="mostrar('taekwondo')">
+                Ver ubicaciones
+            </button>
+
+            <div class="lista" id="taekwondo">
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tepalcates','https://maps.app.goo.gl/zSKW99FSwNeiDvtu5')">Deportivo Tepalcates</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo La Laguna','https://maps.app.goo.gl/dhpGg8WMK2c2E6n27')">Deportivo La Laguna</button></p>
+            </div>
+        </div>
+
+        <!-- ATLETISMO -->
+        <div class="deporte">
+            <h2>🏃 ATLETISMO</h2>
+
+            <img src="{{ url_for('static', filename='atletismo ubi.webp') }}" alt="Atletismo">
+
+            <p class="descripcion">
+                Conjunto de deportes que incluye carreras, saltos y lanzamientos en pista y campo.
+            </p>
+
+            <button class="boton" onclick="mostrar('atletismo')">
+                Ver ubicaciones
+            </button>
+
+            <div class="lista" id="atletismo">
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tepalcates','https://maps.app.goo.gl/zSKW99FSwNeiDvtu5')">Deportivo Tepalcates</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Herreros','https://maps.app.goo.gl/YCSYtH2mN5bcUQDk9')">Deportivo Herreros</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Plaza de los Martires','https://maps.app.goo.gl/MiHjjYYDEPADddcL7')">Plaza de los Martires</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo La Laguna','https://maps.app.goo.gl/dhpGg8WMK2c2E6n27')">Deportivo La Laguna</button></p>
+            </div>
+        </div>
+
+        <!-- FRONTÓN -->
+        <div class="deporte">
+            <h2>🎾 FRONTÓN</h2>
+
+            <img src="{{ url_for('static', filename='frontonubi.jpg') }}" alt="Frontón">
+
+            <p class="descripcion">
+                Deporte de pelota que se juega golpeando el balón contra un muro frontal con la mano o pala.
+            </p>
+
+            <button class="boton" onclick="mostrar('fronton')">
+                Ver ubicaciones
+            </button>
+
+            <div class="lista" id="fronton">
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tepalcates','https://maps.app.goo.gl/zSKW99FSwNeiDvtu5')">Deportivo Tepalcates</button></p>
+            </div>
+        </div>
+
+        <!-- VOLEIBOL -->
+        <div class="deporte">
+            <h2>🏐 VOLEIBOL</h2>
+
+            <img src="{{ url_for('static', filename='voleivolubi.webp') }}" alt="Voleibol">
+
+            <p class="descripcion">
+                Deporte de equipo en el que dos equipos se enfrentan sobre una cancha dividida por una red.
+            </p>
+
+            <button class="boton" onclick="mostrar('voleibol')">
+                Ver ubicaciones
+            </button>
+
+            <div class="lista" id="voleibol">
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tepalcates','https://maps.app.goo.gl/zSKW99FSwNeiDvtu5')">Deportivo Tepalcates</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo La Laguna','https://maps.app.goo.gl/dhpGg8WMK2c2E6n27')">Deportivo La Laguna</button></p>
+
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Herreros','https://maps.app.goo.gl/YCSYtH2mN5bcUQDk9')">Deportivo Herreros</button></p>
+            </div>
+        </div>
+
+        <!-- PATINETA -->
+        <div class="deporte">
+            <h2>🛹 PATINETA</h2>
+
+            <img src="{{ url_for('static', filename='patinetaubi.jpg') }}" alt="Patineta">
+
+            <p class="descripcion">
+                Deporte urbano que se practica sobre una tabla con ruedas, realizando trucos y maniobras.
+            </p>
+
+            <button class="boton" onclick="mostrar('patineta')">
+                Ver ubicaciones
+            </button>
+
+            <div class="lista" id="patineta">
+                <p><button class="link-ubicacion" onclick="abrirMapa('Deportivo Tepalcates','https://maps.app.goo.gl/zSKW99FSwNeiDvtu5')">Deportivo Tepalcates</button></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTÓN VOLVER -->
+    <a href="{{ url_for('opciones') }}" class="volver">
+        ← Volver
+    </a>
+
+</div>
+
+<!-- VENTANA DEL MAPA -->
+<div class="mapa-fondo" id="mapaFondo"
+     onclick="if(event.target === this) cerrarMapa();">
+
+    <div class="mapa-ventana">
+
+        <div class="mapa-encabezado">
+            <h3 id="mapaTitulo">Ubicación</h3>
+
+            <button class="mapa-cerrar"
+                    onclick="cerrarMapa()"
+                    aria-label="Cerrar">
+                &times;
+            </button>
+        </div>
+
+        <div class="mapa-contenido">
+
+            <div class="mapa-cargando" id="mapaCargando">
+                Cargando mapa...
+            </div>
+
+            <iframe id="mapaIframe"
+                    src=""
+                    title="Mapa de la ubicación"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+        </div>
+
+        <div class="mapa-pie">
+            ¿No se ve bien?
+
+            <a id="mapaLinkExterno"
+               href="#"
+               target="_blank"
+               rel="noopener">
+                Abrir en la app de Google Maps
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+// MOSTRAR Y OCULTAR UBICACIONES
+function mostrar(id) {
+
+    const elemento = document.getElementById(id);
+
+    elemento.style.display =
+        elemento.style.display === "block" ? "none" : "block";
+}
+
+
+// ABRIR MAPA
+function abrirMapa(titulo, linkMaps) {
+
+    const fondo = document.getElementById('mapaFondo');
+    const iframe = document.getElementById('mapaIframe');
+    const tituloEl = document.getElementById('mapaTitulo');
+    const linkEl = document.getElementById('mapaLinkExterno');
+    const cargando = document.getElementById('mapaCargando');
+
+    tituloEl.textContent = titulo;
+
+    const busqueda = encodeURIComponent(
+        titulo + ', Chimalhuacán, Estado de México'
+    );
+
+    iframe.src =
+        'https://maps.google.com/maps?q=' +
+        busqueda + '&output=embed';
+
+    linkEl.href = linkMaps;
+
+    cargando.style.display = 'flex';
+
+    fondo.style.display = 'flex';
+
+    document.body.style.overflow = 'hidden';
+}
+
+
+// DETECTAR CUANDO CARGA EL MAPA
+document.getElementById('mapaIframe').addEventListener('load', function() {
+
+    document.getElementById('mapaCargando').style.display = 'none';
+
+});
+
+
+// CERRAR MAPA
+function cerrarMapa() {
+
+    document.getElementById('mapaFondo').style.display = 'none';
+
+    document.getElementById('mapaIframe').src = '';
+
+    document.body.style.overflow = '';
+
+}
+
+
+// CERRAR CON LA TECLA ESCAPE
+document.addEventListener('keydown', function(e) {
+
+    if (e.key === 'Escape') {
+        cerrarMapa();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

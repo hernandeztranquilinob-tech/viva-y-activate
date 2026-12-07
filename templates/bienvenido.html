@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bienvenido | Vive y Actívate</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    background:
+        radial-gradient(circle at 10% 15%, #c8e9ff, transparent 35%),
+        radial-gradient(circle at 90% 85%, #b8dfff, transparent 35%),
+        linear-gradient(135deg, #eaf7ff, #d8edff, #f5fbff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+    overflow-x: hidden;
+}
+
+.decoracion {
+    position: fixed;
+    font-size: 40px;
+    opacity: .35;
+    animation: flotar 4s infinite ease-in-out;
+    pointer-events: none;
+}
+
+.d1 { top: 9%; left: 8%; }
+.d2 { top: 15%; right: 9%; animation-delay: 1s; }
+.d3 { bottom: 12%; left: 10%; animation-delay: 2s; }
+.d4 { bottom: 13%; right: 9%; animation-delay: .5s; }
+
+@keyframes flotar {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1050px;
+    background: rgba(255,255,255,.94);
+    border: 2px solid white;
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 25px 65px rgba(42,112,175,.18);
+    animation: aparecer 1s ease;
+    position: relative;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.encabezado {
+    padding: 22px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+}
+
+.marca {
+    color: #1768a8;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.etiqueta {
+    background: #e3f3ff;
+    color: #287db8;
+    padding: 9px 17px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.principal {
+    padding: 38px 30px 45px;
+    text-align: center;
+    background: linear-gradient(180deg,#ffffff,#f0f8ff);
+}
+
+.bienvenida {
+    display: inline-block;
+    background: #e3f3ff;
+    color: #267bb7;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 67px);
+    color: #174f85;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-top: 23px;
+}
+
+h1 span {
+    color: #39a5e6;
+}
+
+.subtitulo {
+    font-size: 18px;
+    color: #6384a3;
+    margin-top: 13px;
+    font-weight: 700;
+}
+
+.imagen {
+    width: 290px;
+    height: 290px;
+    max-width: 75vw;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 9px solid white;
+    outline: 4px solid #91cafa;
+    box-shadow: 0 15px 35px #4a9cce35;
+    margin: 30px auto;
+    display: block;
+    animation: flotar 5s infinite ease-in-out;
+}
+
+.mensaje {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #607d98;
+    font-size: 17px;
+    line-height: 1.9;
+    font-weight: 600;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 38px;
+    padding: 18px 55px;
+    border: none;
+    border-radius: 35px;
+    background: linear-gradient(120deg,#1769b1,#36b5eb);
+    color: white;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 25px #368ed655;
+    transition: .3s;
+}
+
+.boton:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 15px 30px #368ed677;
+}
+
+.pie {
+    background: #e5f3ff;
+    text-align: center;
+    padding: 22px;
+    color: #286da8;
+    font-weight: 900;
+    font-size: 15px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 12px;
+    }
+
+    .encabezado {
+        padding: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .marca {
+        font-size: 18px;
+    }
+
+    .principal {
+        padding: 30px 18px 35px;
+    }
+
+    .subtitulo {
+        font-size: 15px;
+    }
+
+    .imagen {
+        width: 250px;
+        height: 250px;
+    }
+
+    .mensaje {
+        font-size: 15px;
+    }
+
+    .boton {
+        width: 90%;
+        padding: 17px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoracion d1">⭐</div>
+<div class="decoracion d2">🏀</div>
+<div class="decoracion d3">💙</div>
+<div class="decoracion d4">⚽</div>
+
+<div class="contenedor">
+
+    <header class="encabezado">
+        <div class="marca">💙 VIVE Y ACTÍVATE</div>
+
+        <div class="etiqueta">
+            DEPORTE · SALUD · BIENESTAR
+        </div>
+    </header>
+
+    <main class="principal">
+
+        <div class="bienvenida">
+            ✨ ¡NOS ALEGRA TENERTE AQUÍ! ✨
+        </div>
+
+        <h1>
+            ¡Bienvenido a<br>
+            <span>Vive y Actívate!</span>
+        </h1>
+
+        <p class="subtitulo">
+            Un espacio creado para aprender, descubrir y disfrutar.
+        </p>
+
+        <img
+            src="{{ url_for('static', filename='vive_activate.jpeg') }}"
+            alt="Los cinco integrantes de Vive y Actívate"
+            class="imagen"
+        >
+
+        <p class="mensaje">
+            Cada paso cuenta y cada esfuerzo te acerca a tus metas.
+            Descubre nuevos deportes, conoce la importancia de una
+            buena alimentación y encuentra nuevas formas de mantenerte
+            activo. ¡Tu aventura comienza aquí!
+        </p>
+
+        <button class="boton" onclick="comenzar()">
+            COMENZAR AHORA →
+        </button>
+
+    </main>
+
+    <footer class="pie">
+        💙 Muévete · Aprende · Disfruta 💙
+        <br>
+        Vive saludable, vive feliz.
+    </footer>
+
+</div>
+
+<script>
+function comenzar() {
+    window.location.href = "/inicio";
+}
+</script>
+
+</body>
+</html>

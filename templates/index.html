@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vive y Actívate</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #dceeff, #a9d2ff);
+            padding: 20px;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 55px 65px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(20, 70, 130, 0.20);
+        }
+
+        .logo img {
+            width: 370px;
+            height: 370px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #1769aa;
+            font-size: 55px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .subtitulo {
+            color: #55718e;
+            font-size: 22px;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 19px;
+            margin: 15px 0;
+            border-radius: 40px;
+            background: linear-gradient(90deg, #287bd0, #1555a5);
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: 700;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #104783;
+            transform: scale(1.02);
+        }
+
+        .btn-salir {
+            background: transparent;
+            color: #28649c;
+            border: 2px solid #9dc6ed;
+        }
+
+        .btn-salir:hover {
+            background: #e5f2ff;
+            color: #1555a5;
+        }
+
+        @media (max-width: 600px) {
+            .contenedor {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .subtitulo {
+                font-size: 17px;
+            }
+
+            .btn {
+                font-size: 17px;
+                padding: 16px;
+            }
+            .logo img{
+                width:180px;
+                height:180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <div class="logo">
+             <img src="{{ url_for('static', filename='inicio.avif') }}"
+         alt="Imagen de inicio">
+
+        <h1>Vive y Actívate</h1>
+
+        
+        <p class="subtitulo">
+            ¡Activa tu cuerpo y disfruta una vida saludable!
+        </p>
+
+        <!-- BOTONES -->
+        <a href="{{ url_for('login') }}" class="btn">
+            👤 Iniciar Sesión
+        </a>
+
+        <a href="{{ url_for('registro') }}" class="btn">
+            ➕ Registrarse
+        </a>
+
+        <a href="{{ url_for('acerca') }}" class="btn">
+            ℹ️ Acerca de
+        </a>
+
+        <a href="{{ url_for('salir') }}" class="btn btn-salir">
+            🚪 Salir
+        </a>
+
+    </div>
+
+</body>
+</html>

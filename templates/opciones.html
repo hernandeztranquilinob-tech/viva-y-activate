@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vive y Actívate</title>
+
+<style>
+
+/* ESTILOS GENERALES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #dceeff, #a9d2ff);
+}
+
+/* BARRA LATERAL */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #06172f;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 15px;
+    overflow-y: auto;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo .balon {
+    font-size: 75px;
+}
+
+.logo h2 {
+    font-size: 27px;
+    margin-top: 10px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: white;
+    text-decoration: none;
+    padding: 17px;
+    margin-bottom: 13px;
+    border-radius: 15px;
+    font-size: 19px;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.activo {
+    background: linear-gradient(90deg, #087cf0, #1555c0);
+}
+
+.menu span {
+    font-size: 27px;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.principal {
+    margin-left: 260px;
+    min-height: 100vh;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px #174b7820;
+}
+
+header h1 {
+    color: #1769aa;
+    font-size: 36px;
+}
+
+header p {
+    color: #61758a;
+    margin-top: 10px;
+}
+
+/* MENSAJE DE BIENVENIDA */
+
+.bienvenida {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 10px;
+}
+
+.mensaje {
+    width: 100%;
+    max-width: 750px;
+    background: white;
+    padding: 55px 35px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px #174b7825;
+}
+
+.corazon {
+    font-size: 85px;
+    margin-bottom: 15px;
+}
+
+.mensaje h2 {
+    color: #1769aa;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.mensaje h3 {
+    color: #287bd0;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.mensaje p {
+    color: #63758a;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.frase {
+    color: #1769aa;
+    font-size: 21px;
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+.deportes-iconos {
+    font-size: 45px;
+    margin-top: 30px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    text-align: center;
+    color: #1769aa;
+    padding: 15px;
+}
+
+/* ADAPTACIÓN A TABLET */
+
+@media(max-width: 850px) {
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .principal {
+        margin-left: 190px;
+        padding: 15px;
+    }
+
+    .logo h2 {
+        font-size: 21px;
+    }
+
+    .menu a {
+        font-size: 16px;
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .mensaje h2 {
+        font-size: 27px;
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media(max-width: 600px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .logo .balon {
+        font-size: 45px;
+    }
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu a {
+        padding: 10px;
+        margin: 4px;
+        font-size: 14px;
+    }
+
+    .menu span {
+        font-size: 20px;
+    }
+
+    .principal {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .mensaje {
+        padding: 35px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BARRA LATERAL -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="balon">⚽</div>
+
+        <h2>VIVE Y<br>ACTÍVATE</h2>
+
+    </div>
+
+    <nav class="menu">
+
+        <!-- INICIO -->
+
+        <a href="{{ url_for('actividades') }}"
+           class="activo">
+
+            <span>⌂</span>
+            Inicio
+
+        </a>
+
+        <!-- DEPORTES -->
+
+        <a href="{{ url_for('catalogo') }}">
+
+            <span>🏆</span>
+            Deportes
+
+        </a>
+
+        <!-- CALENTAMIENTO (NUEVO) -->
+
+        <a href="{{ url_for('calentamiento') }}">
+
+            <span>🔥</span>
+            Calentamiento
+
+        </a>
+
+        <!-- HORARIOS -->
+
+        <a href="{{ url_for('horarios') }}">
+
+            <span>📅</span>
+            Horarios
+
+        </a>
+
+        <!-- UBICACIONES -->
+
+        <a href="{{ url_for('ubicaciones') }}">
+
+            <span>📍</span>
+            Ubicaciones
+
+        </a>
+
+        <!-- COMIDA -->
+
+        <a href="{{ url_for('comida') }}">
+
+            <span>🍎</span>
+            Comida
+
+        </a>
+
+        <!-- INFORMACIÓN TEPALCATES ✅ NUEVO BOTÓN -->
+        <a href="{{ url_for('informacion_tepalcates') }}">
+
+            <span>🏟️</span>
+            Información Tepalcates
+
+        </a>
+
+        <!-- ESTADÍSTICAS -->
+
+        <a href="{{ url_for('estadisticas') }}">
+
+            <span>📊</span>
+            Estadísticas
+
+        </a>
+
+        <!-- PERFIL -->
+
+        <a href="{{ url_for('perfil') }}">
+
+            <span>👤</span>
+            Perfil
+
+        </a>
+
+        <!-- SALIR AHORA LLEVA A OPINIONES -->
+
+        <a href="{{ url_for('opiniones') }}">
+
+            <span>↪</span>
+            Salir
+
+        </a>
+
+    </nav>
+
+</aside>
+
+<!-- CONTENIDO PRINCIPAL -->
+
+<main class="principal">
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <h1>💙 Vive y Actívate</h1>
+
+        <p>
+            ¡Cuida tu cuerpo, mejora tus hábitos
+            y mantente activo!
+        </p>
+
+    </header>
+
+    <!-- MENSAJE DE BIENVENIDA -->
+
+    <section class="bienvenida">
+
+        <div class="mensaje">
+
+            <div class="corazon">
+                💙
+            </div>
+
+            <h2>¡Vive y Actívate!</h2>
+
+            <h3>
+                ¡Gracias por estar en nuestra app!
+            </h3>
+
+            <p>
+
+                Gracias por formar parte de nuestra
+                aplicación Vive y Actívate.
+                Nos alegra acompañarte en este camino
+                hacia una vida más saludable.
+
+            </p>
+
+            <div class="frase">
+
+                "Cada día es una nueva oportunidad
+                para cuidar tu cuerpo y mantenerte activo".
+
+            </div>
+
+            <div class="deportes-iconos">
+
+                🏃 ⚽ 🏀 🏆
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        © 2026 Vive y Actívate |
+        ¡Muévete, disfruta y vive saludable!
+
+    </footer>
+
+</main>
+
+</body>
+</html>

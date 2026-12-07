@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centros Deportivos</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eaf2f8;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #145a32;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.contenedor {
+    width: 80%;
+    max-width: 800px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px #999;
+    text-align: center;
+}
+
+/* IMAGEN PRINCIPAL */
+
+.imagen {
+    width: 100%;
+    height: 300px;
+    background-color: #d5dbdb;
+    border: 2px dashed #145a32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+h2 {
+    color: #145a32;
+}
+
+p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+button {
+    background-color: #145a32;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #229954;
+}
+
+#segundaPagina {
+    display: none;
+}
+
+.contenido {
+    width: 85%;
+    max-width: 1000px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+/* BENEFICIOS */
+
+.beneficios {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+    box-shadow: 0 3px 8px #aaa;
+}
+
+.beneficios p {
+    text-align: center;
+}
+
+/* CUADROS */
+
+.cuadros {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cuadro {
+    background-color: white;
+    width: 27%;
+    min-width: 230px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px #aaa;
+    text-align: center;
+}
+
+/* IMÁGENES DE LOS CUADROS */
+
+.imagen-cuadro {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.cuadro h3 {
+    color: #145a32;
+}
+
+.cuadro p {
+    color: #444;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+/* CUADRO DE PARQUE */
+
+.parque {
+    width: 60%;
+    margin: 30px auto;
+}
+
+/* SECCIÓN PARA CONOCER LAS CANCHAS */
+
+.conocer-canchas {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 30px;
+    box-shadow: 0 3px 8px #aaa;
+    text-align: center;
+}
+
+.conocer-canchas h2 {
+    color: #145a32;
+}
+
+footer {
+    background-color: #145a32;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 35px;
+}
+
+footer p {
+    color: white;
+    text-align: center;
+}
+
+@media(max-width: 600px) {
+
+    .contenedor {
+        width: 92%;
+    }
+
+    .contenido {
+        width: 92%;
+    }
+
+    .cuadro {
+        width: 100%;
+    }
+
+    .parque {
+        width: 100%;
+    }
+
+    .imagen {
+        height: 220px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PRIMERA PAGINA -->
+
+<div id="primeraPagina">
+
+<header>
+    <h1>CENTROS DEPORTIVOS</h1>
+
+    <p style="color:white; text-align:center;">
+        Conoce los espacios deportivos de nuestra comunidad
+    </p>
+</header>
+
+<div class="contenedor">
+
+    <!-- IMAGEN DE TEPALCATES -->
+
+    <div class="imagen">
+
+      <img
+        src="{{ url_for('static', filename='tepalcates.jpeg') }}"
+        alt="tepalcates"
+        class="imagen-cuadro">
+
+    </div>
+
+    <h2>TEPALCATES</h2>
+
+    <p>
+        El Deportivo Tepalcates se encuentra ubicado en
+        Chimalhuacán, Estado de México. Es un espacio público
+        dedicado al deporte, la actividad física y la
+        convivencia de las familias.
+    </p>
+
+    <p>
+        Cuenta con instalaciones para practicar diferentes
+        actividades deportivas, como fútbol, atletismo y
+        otras disciplinas. También es un lugar donde se
+        realizan actividades recreativas y deportivas
+        para la comunidad.
+    </p>
+
+    <button onclick="mostrarInformacion()">
+        Ver más información
+    </button>
+
+</div>
+
+</div>
+
+<!-- SEGUNDA PAGINA -->
+
+<div id="segundaPagina">
+
+<header>
+    <h1>¡BIENVENIDO AL DEPORTIVO TEPALCATES!</h1>
+</header>
+
+<!-- BOTON REGRESAR -->
+
+<div style="text-align:center;">
+
+    <button onclick="regresar()">
+        Regresar a la página principal
+    </button>
+
+</div>
+
+<div class="contenido">
+
+    <!-- BENEFICIOS -->
+
+    <div class="beneficios">
+
+        <h2>BENEFICIOS DEL DEPORTIVO TEPALCATES</h2>
+
+        <p>• Promueve la actividad física y el ejercicio.</p>
+        <p>• Ayuda a mejorar la salud y el bienestar.</p>
+        <p>• Fomenta la convivencia entre familias y amigos.</p>
+        <p>• Impulsa la práctica de diferentes deportes.</p>
+        <p>• Promueve hábitos saludables en la comunidad.</p>
+
+    </div>
+
+    <h2>INSTALACIONES DEPORTIVAS</h2>
+
+    <div class="cuadros">
+
+        <!-- CANCHAS DEPORTIVAS -->
+
+        <div class="cuadro">
+
+            <img
+            src="{{ url_for('static', filename='canchas_tepalcates.jpeg') }}"
+            alt="Canchas tepalcates"
+            class="imagen-cuadro">
+
+            <h3>CANCHAS DEPORTIVAS</h3>
+
+            <p>
+                Espacios destinados a practicar fútbol
+                y otras actividades deportivas.
+                Permiten desarrollar habilidades,
+                trabajar en equipo y disfrutar
+                del ejercicio.
+            </p>
+
+        </div>
+
+        <!-- ESPACIOS DEPORTIVOS -->
+
+        <div class="cuadro">
+
+            <img
+            src="{{ url_for('static', filename='espacios_tepalcates.jpg') }}"
+            alt="Espacios deportivos"
+            class="imagen-cuadro">
+
+            <h3>ESPACIOS DEPORTIVOS</h3>
+
+            <p>
+                Áreas para realizar actividades físicas,
+                entrenamientos y ejercicios que ayudan
+                a mantener un estilo de vida activo
+                y saludable.
+            </p>
+
+        </div>
+
+        <!-- CONVIVENCIA -->
+
+        <div class="cuadro">
+
+            <img
+            src="{{ url_for('static', filename='convivencia_tepalcates.jpeg') }}"
+            alt="Convivencia familiar"
+            class="imagen-cuadro">
+
+            <h3>CONVIVENCIA</h3>
+
+            <p>
+                En el Deportivo Tepalcates las personas
+                pueden convivir, compartir momentos
+                agradables y conocer nuevos amigos.
+                El deporte permite fortalecer la amistad,
+                el respeto y el trabajo en equipo.
+                ¡Juntos hacemos una comunidad más unida!
+            </p>
+
+        </div>
+
+        <!-- REGISTRO CIVIL -->
+
+        <div class="cuadro">
+
+            <img
+            src="{{ url_for('static', filename='registro_tepalcates.jpeg') }}"
+            alt="Registro Civil"
+            class="imagen-cuadro">
+
+            <h3>REGISTRO CIVIL</h3>
+
+            <p>
+                El Registro Civil es una institución
+                encargada de registrar acontecimientos
+                importantes de la vida de las personas,
+                como nacimientos, matrimonios y otros
+                actos del estado civil.
+            </p>
+
+            <p>
+                ¡Una comunidad unida también se construye
+                con servicios para las familias!
+            </p>
+
+        </div>
+
+        <!-- CERTIFICADO MEDICO -->
+
+        <div class="cuadro">
+
+            <img
+            src="{{ url_for('static', filename='certificacion_medicatepal.jpeg') }}"
+            alt="Certificado médico"
+            class="imagen-cuadro">
+
+            <h3>CERTIFICADO MÉDICO</h3>
+
+            <p>
+                El certificado médico es un documento
+                que permite conocer el estado de salud
+                de una persona y comprobar si puede
+                realizar actividades físicas y deportivas.
+            </p>
+
+            <p>
+                ¡Cuidar nuestra salud también es parte
+                de practicar deporte!
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- PARQUE -->
+
+    <div class="cuadro parque">
+
+        <img
+        src="{{ url_for('static', filename='parque_tepalcates.jpeg') }}"
+        alt="Parque del Deportivo Tepalcates"
+        class="imagen-cuadro">
+
+        <h3>PARQUE</h3>
+
+        <p>
+            El Deportivo Tepalcates cuenta con un parque,
+            el cual tiene atracciones para que jueguen
+            niños y niñas mientras te relajas y disfrutas
+            de un momento agradable.
+        </p>
+
+    </div>
+
+    <!-- CONOCER CANCHAS -->
+
+    <div class="conocer-canchas">
+
+        <h2>CONOCE LAS CANCHAS DEL DEPORTIVO TEPALCATES</h2>
+
+        <button onclick="window.location.href='/canchas_tepalcates'">
+            CONOCER
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <p>
+        DEPORTIVO TEPALCATES - ¡VIVE, DISFRUTA Y ACTÍVATE!
+    </p>
+
+</footer>
+
+</div>
+
+<script>
+
+function mostrarInformacion() {
+
+    document.getElementById("primeraPagina").style.display = "none";
+
+    document.getElementById("segundaPagina").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+function regresar() {
+
+    document.getElementById("segundaPagina").style.display = "none";
+
+    document.getElementById("primeraPagina").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+</script>
+
+</body>
+</html>

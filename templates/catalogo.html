@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo Deportivo | Vive y Actívate</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#edf6ff;
+color:#536d85;
+}
+
+header{
+background:linear-gradient(120deg,#9ed8ff,#d5e7ff,#e3d8ff);
+text-align:center;
+padding:35px 20px;
+}
+
+.logo{
+color:#5684aa;
+letter-spacing:4px;
+font-weight:900;
+}
+
+header h1{
+color:#286b9f;
+font-size:38px;
+margin:12px;
+}
+
+.menu-deportivo{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:65px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.menu-deportivo a{
+text-decoration:none;
+color:#456b9b;
+font-size:23px;
+font-weight:bold;
+transition:.3s;
+}
+
+.menu-deportivo a:hover{
+color:#65aee0;
+transform:translateY(-3px);
+}
+
+.principal{
+max-width:1250px;
+margin:auto;
+padding:40px 20px;
+}
+
+.intro{text-align:center;margin-bottom:30px}
+
+.etiqueta{
+display:inline-block;
+background:#e7e0ff;
+color:#796ab5;
+padding:8px 18px;
+border-radius:25px;
+font-size:12px;
+font-weight:bold;
+margin-bottom:13px;
+}
+
+.titulo{color:#286b9f;font-size:34px;margin-bottom:10px}
+
+.subtitulo{max-width:700px;margin:auto;line-height:1.8}
+
+.buscador{max-width:550px;margin:30px auto}
+
+.buscador input{
+width:100%;
+padding:16px 22px;
+border:2px solid #d3e8f8;
+border-radius:30px;
+outline:none;
+font-size:15px;
+}
+
+.rejilla{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:24px;
+}
+
+.tarjeta{
+background:white;
+border-radius:23px;
+overflow:hidden;
+border:1px solid #dceafa;
+box-shadow:0 7px 22px #497ba718;
+transition:.3s;
+}
+
+.tarjeta:hover{transform:translateY(-5px)}
+
+.tarjeta img{
+width:100%;
+height:200px;
+object-fit:cover;
+display:block;
+}
+
+.contenido{padding:22px}
+
+.numero{
+display:inline-block;
+color:#796ab5;
+background:#eeeaff;
+padding:5px 12px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.tarjeta h2{color:#286b9f;font-size:22px;margin-bottom:9px}
+
+.tarjeta p{font-size:14px;line-height:1.7;min-height:72px}
+
+.dato{
+background:#eff7ff;
+padding:11px;
+border-radius:12px;
+color:#477ba7;
+font-size:13px;
+font-weight:bold;
+margin:15px 0;
+}
+
+.boton{
+background:linear-gradient(110deg,#65b8ed,#879ce7);
+color:white;
+border:none;
+padding:12px 22px;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+}
+
+#detalle{display:none}
+
+.portada{
+background:linear-gradient(115deg,#c7e9ff,#dfe5ff,#e8ddff);
+padding:30px;
+border-radius:25px;
+display:flex;
+align-items:center;
+gap:20px;
+margin-bottom:24px;
+}
+
+.icono{
+background:#ffffffb8;
+width:85px;
+height:85px;
+flex-shrink:0;
+border-radius:22px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:43px;
+}
+
+.portada h2{color:#245e91;font-size:30px}
+.portada p{line-height:1.7;margin-top:7px}
+
+.datos{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-bottom:23px;
+}
+
+.dato-card{
+background:white;
+padding:19px 10px;
+text-align:center;
+border-radius:18px;
+border:1px solid #dfebf8;
+}
+
+.dato-card span{font-size:27px}
+.dato-card h4{color:#3679ad;margin:7px}
+.dato-card p{font-size:13px}
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:18px;
+}
+
+.info-card{
+background:white;
+border:1px solid #dfebf8;
+border-radius:20px;
+padding:23px;
+box-shadow:0 5px 17px #497ba710;
+}
+
+.info-card h3{color:#3479b2;font-size:19px;margin-bottom:13px}
+.info-card ul{padding-left:20px;font-size:14px;line-height:2}
+.info-card p{font-size:14px;line-height:1.8}
+
+.azul{border-top:5px solid #75c5ef}
+.lila{border-top:5px solid #b9a9e9}
+.rosa{border-top:5px solid #efb6d5}
+.verde{border-top:5px solid #a6d6c0}
+.completo{grid-column:1/-1}
+
+.consejo{
+background:linear-gradient(110deg,#d8efff,#e9e2ff);
+border-radius:20px;
+padding:25px;
+margin-top:22px;
+}
+
+.consejo h3{color:#286b9f;margin-bottom:10px}
+.consejo p{line-height:1.8;font-size:14px}
+
+/* BOTÓN REGRESAR DENTRO DEL DEPORTE */
+.zona-regresar{
+display:flex;
+justify-content:center;
+margin:35px auto 20px;
+}
+
+.boton-regresar{
+background:linear-gradient(110deg,#48b7d5,#398fc5,#7774ce);
+color:white;
+border:none;
+padding:16px 40px;
+border-radius:50px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 5px 15px #497ba725;
+}
+
+.boton-regresar:hover{
+transform:translateY(-3px);
+}
+
+/* BOTÓN VOLVER: SOLO EN EL INICIO */
+.contenedor-volver{
+width:100%;
+padding:0 20px;
+margin:35px auto 40px;
+max-width:1250px;
+display:flex;
+justify-content:center;
+}
+
+.boton-volver{
+display:block;
+width:min(100%,320px);
+background:linear-gradient(110deg,#48b7d5,#398fc5,#7774ce);
+color:white;
+text-decoration:none;
+text-align:center;
+padding:14px 25px;
+border-radius:50px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 5px 15px #497ba725;
+}
+
+.boton-volver:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 20px #497ba740;
+}
+
+footer{
+background:linear-gradient(120deg,#c6e7ff,#dedcf7);
+text-align:center;
+padding:30px 15px;
+margin-top:40px;
+color:#39739f;
+}
+
+footer h3{font-size:23px;margin-bottom:8px}
+footer p{font-size:14px;margin-top:5px}
+
+@media(max-width:900px){
+.rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:600px){
+.rejilla,.info-grid{grid-template-columns:1fr}
+.datos{grid-template-columns:1fr}
+.completo{grid-column:auto}
+header h1{font-size:30px}
+.menu-deportivo{gap:22px}
+.menu-deportivo a{font-size:17px}
+.portada h2{font-size:24px}
+.portada{padding:20px}
+.icono{width:65px;height:65px;font-size:33px}
+.boton-volver{font-size:17px;padding:13px 25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VIVE Y ACTÍVATE</div>
+<h1>🏆 Mundo Deportivo</h1>
+
+<nav class="menu-deportivo">
+<a href="/comida">Comida</a>
+<a href="/horarios">Horarios</a>
+<a href="/ubicaciones">Ubicaciones</a>
+<a href="/calentamiento">Calentamiento</a>
+</nav>
+</header>
+
+<main class="principal">
+
+<section id="inicio">
+
+<div class="intro">
+<span class="etiqueta">DESCUBRE NUEVAS DISCIPLINAS</span>
+<h2 class="titulo">Catálogo Deportivo</h2>
+<p class="subtitulo">
+Conoce diferentes deportes, descubre sus características,
+aprende sus reglas y encuentra nuevas actividades para disfrutar.
+</p>
+</div>
+
+<div class="buscador">
+<input type="text" id="buscar"
+placeholder="🔎 Escribe el nombre de un deporte..."
+oninput="filtrar()" autocomplete="off">
+</div>
+
+<div class="rejilla" id="lista">
+
+<article class="tarjeta">
+<img src="{{ url_for('static', filename='futbol.jpg') }}" alt="Fútbol">
+<div class="contenido">
+<span class="numero">DEPORTE 1</span>
+<h2>⚽ Fútbol</h2>
+<p>Deporte de equipo que consiste en marcar goles en la portería contraria mediante pases y estrategias.</p>
+<div class="dato">👥 11 por equipo</div>
+<button class="boton" onclick="abrir('futbol')">Conocer deporte →</button>
+</div>
+</article>
+
+<article class="tarjeta">
+<img src="{{ url_for('static', filename='basquet.webp') }}" alt="Básquetbol">
+<div class="contenido">
+<span class="numero">DEPORTE 2</span>
+<h2>🏀 Básquetbol</h2>
+<p>Deporte en el que dos equipos intentan introducir un balón en la canasta contraria.</p>
+<div class="dato">👥 5 por equipo</div>
+<button class="boton" onclick="abrir('basquetbol')">Conocer deporte →</button>
+</div>
+</article>
+
+<article class="tarjeta">
+<img src="{{ url_for('static', filename='natacion.webp') }}" alt="Natación">
+<div class="contenido">
+<span class="numero">DEPORTE 3</span>
+<h2>🏊 Natación</h2>
+<p>Actividad deportiva que consiste en desplazarse por el agua utilizando diferentes estilos de nado.</p>
+<div class="dato">👥 Individual o relevos</div>
+<button class="boton" onclick="abrir('natacion')">Conocer deporte →</button>
+</div>
+</article>
+
+<article class="tarjeta">
+<img src="{{ url_for('static', filename='boxeotepalcates.jpg') }}" alt="Boxeo">
+<div class="contenido">
+<span class="numero">DEPORTE 4</span>
+<h2>🥊 Boxeo</h2>
+<p>Deporte de combate en el que dos participantes utilizan técnicas reglamentadas con los puños.</p>
+<div class="dato">👥 2 competidores</div>
+<button class="boton" onclick="abrir('boxeo')">Conocer deporte →</button>
+</div>
+</article>
+
+<article class="tarjeta">
+<img src="{{ url_for('static', filename='taekwondo.webp') }}" alt="Taekwondo">
+<div class="contenido">
+<span class="numero">DEPORTE 5</span>
+<h2>🥋 Taekwondo</h2>
+<p>Arte marcial de origen coreano que utiliza técnicas de piernas, defensa y disciplina.</p>
+<div class="dato">👥 Individual o combate</div>
+<button class="boton" onclick="abrir('taekwondo')">Conocer deporte →</button>
+</div>
+</article>
+
+<article class="tarjeta">
+<img src="{{ url_for('static', filename='voleibol.webp') }}" alt="Voleibol">
+<div class="contenido">
+<span class="numero">DEPORTE 6</span>
+<h2>🏐 Voleibol</h2>
+<p>Deporte de equipo en el que dos conjuntos separados por una red intentan pasar el balón al campo contrario.</p>
+<div class="dato">👥 6 por equipo</div>
+<button class="boton" onclick="abrir('voleibol')">Conocer deporte →</button>
+</div>
+</article>
+
+<article class="tarjeta">
+<img src="{{ url_for('static', filename='fronton.webp') }}" alt="Frontón">
+<div class="contenido">
+<span class="numero">DEPORTE 7</span>
+<h2>🟢 Frontón</h2>
+<p>Deporte de pelota en el que los jugadores golpean una pelota contra una pared llamada frontis.</p>
+<div class="dato">👥 Individual o parejas</div>
+<button class="boton" onclick="abrir('fronton')">Conocer deporte →</button>
+</div>
+</article>
+
+<article class="tarjeta">
+<img src="{{ url_for('static', filename='atletismo.webp') }}" alt="Atletismo">
+<div class="contenido">
+<span class="numero">DEPORTE 8</span>
+<h2>🏃 Atletismo</h2>
+<p>Disciplina deportiva que reúne carreras, saltos y lanzamientos, poniendo a prueba diferentes habilidades físicas.</p>
+<div class="dato">👥 Individual o relevos</div>
+<button class="boton" onclick="abrir('atletismo')">Conocer deporte →</button>
+</div>
+</article>
+
+<article class="tarjeta">
+<img src="{{ url_for('static', filename='patineta.jpeg') }}" alt="Patineta">
+<div class="contenido">
+<span class="numero">DEPORTE 9</span>
+<h2>🛹 Patineta</h2>
+<p>Deporte sobre una tabla con ruedas que desarrolla equilibrio, coordinación y control del movimiento.</p>
+<div class="dato">👥 Individual</div>
+<button class="boton" onclick="abrir('patineta')">Conocer deporte →</button>
+</div>
+</article>
+
+</div>
+</section>
+
+<section id="detalle">
+<div id="contenido-detalle"></div>
+
+<!-- EN VER DEPORTE SOLO APARECE REGRESAR -->
+<div class="zona-regresar">
+<button class="boton-regresar" onclick="regresar()">
+← Regresar
+</button>
+</div>
+</section>
+
+<div id="fichas" hidden>
+
+<!-- FÚTBOL -->
+<article id="futbol">
+<div class="portada">
+<div class="icono">⚽</div>
+<div>
+<span class="etiqueta">CONOCE EL DEPORTE</span>
+<h2>Fútbol</h2>
+<p>Deporte de equipo que consiste en marcar goles en la portería contraria mediante pases y estrategias.</p>
+</div>
+</div>
+<div class="datos">
+<div class="dato-card"><span>👥</span><h4>Participantes</h4><p>11 por equipo</p></div>
+<div class="dato-card"><span>⏱️</span><h4>Duración</h4><p>90 minutos</p></div>
+<div class="dato-card"><span>📍</span><h4>Espacio</h4><p>Cancha</p></div>
+</div>
+<div class="info-grid">
+<article class="info-card azul">
+<h3>📖 Reglas del deporte</h3>
+<ul>
+<li>Participan dos equipos de 11 jugadores.</li>
+<li>El partido tiene dos tiempos de 45 minutos.</li>
+<li>No se permite tocar el balón con las manos, excepto al portero dentro de su área.</li>
+<li>Gana el equipo que marca más goles.</li>
+<li>Se sancionan las faltas y el fuera de juego.</li>
+</ul>
+</article>
+<article class="info-card lila">
+<h3>🎽 Equipamiento necesario</h3>
+<ul>
+<li>Balón de fútbol.</li><li>Uniforme deportivo.</li><li>Tachones adecuados.</li><li>Espinilleras.</li><li>Porterías y redes.</li>
+</ul>
+</article>
+<article class="info-card verde">
+<h3>💪 Beneficios</h3>
+<ul>
+<li>Mejora la resistencia física.</li><li>Fortalece los músculos.</li><li>Desarrolla la coordinación.</li><li>Fomenta el trabajo en equipo.</li>
+</ul>
+</article>
+<article class="info-card rosa">
+<h3>🛡️ Recomendaciones de seguridad</h3>
+<ul>
+<li>Calentar antes de jugar.</li><li>Utilizar espinilleras.</li><li>Usar calzado adecuado.</li><li>Respetar a los compañeros.</li><li>Mantener una buena hidratación.</li>
+</ul>
+</article>
+<article class="info-card azul completo">
+<h3>⭐ Dato interesante</h3>
+<p>El balón reglamentario pesa entre 410 y 450 gramos al inicio del partido.</p>
+</article>
+</div>
+<div class="consejo">
+<h3>💙 Recomendación deportiva</h3>
+<p>Practica fútbol con calentamiento, descansos, hidratación y respeto por las reglas.</p>
+</div>
+</article>
+
+<!-- BÁSQUETBOL -->
+<article id="basquetbol">
+<div class="portada">
+<div class="icono">🏀</div>
+<div>
+<span class="etiqueta">CONOCE EL DEPORTE</span>
+<h2>Básquetbol</h2>
+<p>Deporte en el que dos equipos intentan introducir un balón en la canasta contraria.</p>
+</div>
+</div>
+<div class="datos">
+<div class="dato-card"><span>👥</span><h4>Participantes</h4><p>5 por equipo</p></div>
+<div class="dato-card"><span>⏱️</span><h4>Duración</h4><p>4 periodos</p></div>
+<div class="dato-card"><span>📍</span><h4>Espacio</h4><p>Cancha</p></div>
+</div>
+<div class="info-grid">
+<article class="info-card azul">
+<h3>📖 Reglas del deporte</h3>
+<ul>
+<li>Juegan dos equipos de cinco participantes en cancha.</li>
+<li>No se puede caminar con el balón sin botarlo.</li>
+<li>Una canasta normal vale dos puntos.</li>
+<li>Un tiro detrás de la línea de triple vale tres puntos.</li>
+<li>Los tiros libres valen un punto.</li>
+</ul>
+</article>
+<article class="info-card lila">
+<h3>🎽 Equipamiento necesario</h3>
+<ul>
+<li>Balón de básquetbol.</li><li>Tenis deportivos.</li><li>Ropa cómoda.</li><li>Canastas y tableros.</li><li>Cancha deportiva.</li>
+</ul>
+</article>
+<article class="info-card verde">
+<h3>💪 Beneficios</h3>
+<ul>
+<li>Mejora la coordinación.</li><li>Desarrolla la velocidad.</li><li>Fortalece los músculos.</li><li>Mejora la concentración.</li>
+</ul>
+</article>
+<article class="info-card rosa">
+<h3>🛡️ Recomendaciones de seguridad</h3>
+<ul>
+<li>Realizar calentamiento.</li><li>Usar tenis adecuados.</li><li>Revisar el estado de la cancha.</li><li>Evitar empujones.</li><li>Hidratarse durante los descansos.</li>
+</ul>
+</article>
+<article class="info-card azul completo">
+<h3>⭐ Dato interesante</h3>
+<p>El básquetbol se juega con cinco participantes por equipo dentro de la cancha.</p>
+</article>
+</div>
+<div class="consejo">
+<h3>💙 Recomendación deportiva</h3>
+<p>Practica los pases y lanzamientos con técnica adecuada y respeta las reglas.</p>
+</div>
+</article>
+
+<!-- NATACIÓN -->
+<article id="natacion">
+<div class="portada">
+<div class="icono">🏊</div>
+<div>
+<span class="etiqueta">CONOCE EL DEPORTE</span>
+<h2>Natación</h2>
+<p>Actividad deportiva que consiste en desplazarse por el agua utilizando diferentes estilos de nado.</p>
+</div>
+</div>
+<div class="datos">
+<div class="dato-card"><span>👥</span><h4>Participantes</h4><p>Individual o relevos</p></div>
+<div class="dato-card"><span>⏱️</span><h4>Duración</h4><p>Depende de la prueba</p></div>
+<div class="dato-card"><span>📍</span><h4>Espacio</h4><p>Alberca</p></div>
+</div>
+<div class="info-grid">
+<article class="info-card azul">
+<h3>📖 Reglas del deporte</h3>
+<ul>
+<li>Respetar el carril asignado.</li><li>Existen cuatro estilos principales: libre, espalda, pecho y mariposa.</li><li>Respetar las señales de salida.</li><li>No interferir con otros nadadores.</li><li>Completar la distancia establecida.</li>
+</ul>
+</article>
+<article class="info-card lila">
+<h3>🎽 Equipamiento necesario</h3>
+<ul>
+<li>Traje de baño.</li><li>Goggles de natación.</li><li>Gorro de natación.</li><li>Toalla.</li><li>Sandalias.</li>
+</ul>
+</article>
+<article class="info-card verde">
+<h3>💪 Beneficios</h3>
+<ul>
+<li>Fortalece diferentes músculos.</li><li>Mejora la resistencia.</li><li>Favorece la coordinación.</li><li>Desarrolla habilidades acuáticas.</li>
+</ul>
+</article>
+<article class="info-card rosa">
+<h3>🛡️ Recomendaciones de seguridad</h3>
+<ul>
+<li>Nadar bajo supervisión.</li><li>No correr alrededor de la alberca.</li><li>Respetar la profundidad.</li><li>No entrar a zonas no autorizadas.</li><li>Seguir al instructor.</li>
+</ul>
+</article>
+<article class="info-card azul completo">
+<h3>⭐ Dato interesante</h3>
+<p>Los cuatro estilos principales son libre, espalda, pecho y mariposa.</p>
+</article>
+</div>
+<div class="consejo">
+<h3>💙 Recomendación deportiva</h3>
+<p>Aprende las técnicas de natación con un instructor y respeta siempre las medidas de seguridad.</p>
+</div>
+</article>
+
+<!-- BOXEO -->
+<article id="boxeo">
+<div class="portada">
+<div class="icono">🥊</div>
+<div>
+<span class="etiqueta">CONOCE EL DEPORTE</span>
+<h2>Boxeo</h2>
+<p>Deporte de combate en el que dos participantes utilizan técnicas reglamentadas con los puños.</p>
+</div>
+</div>
+<div class="datos">
+<div class="dato-card"><span>👥</span><h4>Participantes</h4><p>2 competidores</p></div>
+<div class="dato-card"><span>⏱️</span><h4>Duración</h4><p>Por asaltos</p></div>
+<div class="dato-card"><span>📍</span><h4>Espacio</h4><p>Cuadrilátero</p></div>
+</div>
+<div class="info-grid">
+<article class="info-card azul">
+<h3>📖 Reglas del deporte</h3>
+<ul>
+<li>Utilizar guantes reglamentarios.</li><li>Respetar al árbitro.</li><li>Los combates se dividen en asaltos.</li><li>Se prohíben los golpes ilegales.</li><li>Existen categorías según el peso.</li>
+</ul>
+</article>
+<article class="info-card lila">
+<h3>🎽 Equipamiento necesario</h3>
+<ul>
+<li>Guantes de boxeo.</li><li>Vendas para las manos.</li><li>Protector bucal.</li><li>Uniforme deportivo.</li><li>Equipo de protección.</li>
+</ul>
+</article>
+<article class="info-card verde">
+<h3>💪 Beneficios</h3>
+<ul>
+<li>Mejora la coordinación.</li><li>Desarrolla la resistencia.</li><li>Favorece la concentración.</li><li>Fomenta la disciplina.</li>
+</ul>
+</article>
+<article class="info-card rosa">
+<h3>🛡️ Recomendaciones de seguridad</h3>
+<ul>
+<li>Entrenar con un instructor.</li><li>Utilizar equipo de protección.</li><li>Calentar antes de practicar.</li><li>Respetar los límites personales.</li><li>Evitar combates sin supervisión.</li>
+</ul>
+</article>
+<article class="info-card azul completo">
+<h3>⭐ Dato interesante</h3>
+<p>Los guantes se clasifican por onzas según la modalidad y el reglamento.</p>
+</article>
+</div>
+<div class="consejo">
+<h3>💙 Recomendación deportiva</h3>
+<p>Practica boxeo con supervisión y protección, aprendiendo coordinación y técnica.</p>
+</div>
+</article>
+
+<!-- TAEKWONDO -->
+<article id="taekwondo">
+<div class="portada">
+<div class="icono">🥋</div>
+<div>
+<span class="etiqueta">CONOCE EL DEPORTE</span>
+<h2>Taekwondo</h2>
+<p>Arte marcial de origen coreano que utiliza técnicas de piernas, movimientos de defensa y disciplina.</p>
+</div>
+</div>
+<div class="datos">
+<div class="dato-card"><span>👥</span><h4>Participantes</h4><p>Individual o combate</p></div>
+<div class="dato-card"><span>⏱️</span><h4>Duración</h4><p>Por asaltos</p></div>
+<div class="dato-card"><span>📍</span><h4>Espacio</h4><p>Área de combate</p></div>
+</div>
+<div class="info-grid">
+<article class="info-card azul">
+<h3>📖 Reglas del deporte</h3>
+<ul>
+<li>Respetar las indicaciones del árbitro.</li><li>Utilizar el equipo de protección.</li><li>Aplicar técnicas permitidas.</li><li>Evitar acciones peligrosas.</li><li>Respetar al oponente.</li>
+</ul>
+</article>
+<article class="info-card lila">
+<h3>🎽 Equipamiento necesario</h3>
+<ul>
+<li>Dobok o uniforme.</li><li>Cinturón según el grado.</li><li>Protector de tronco.</li><li>Protector de cabeza.</li><li>Protecciones para brazos y piernas.</li>
+</ul>
+</article>
+<article class="info-card verde">
+<h3>💪 Beneficios</h3>
+<ul>
+<li>Mejora la flexibilidad.</li><li>Desarrolla la coordinación.</li><li>Favorece el equilibrio.</li><li>Fortalece los músculos.</li><li>Fomenta la disciplina.</li>
+</ul>
+</article>
+<article class="info-card rosa">
+<h3>🛡️ Recomendaciones de seguridad</h3>
+<ul>
+<li>Entrenar con un instructor.</li><li>Realizar calentamiento.</li><li>Utilizar protecciones.</li><li>Practicar progresivamente.</li><li>Respetar a los compañeros.</li>
+</ul>
+</article>
+<article class="info-card azul completo">
+<h3>⭐ Dato interesante</h3>
+<p>El taekwondo es una disciplina de origen coreano que destaca por sus técnicas de piernas.</p>
+</article>
+</div>
+<div class="consejo">
+<h3>💙 Recomendación deportiva</h3>
+<p>Aprende las técnicas con un instructor y desarrolla tus habilidades progresivamente.</p>
+</div>
+</article>
+
+<!-- VOLEIBOL -->
+<article id="voleibol">
+<div class="portada">
+<div class="icono">🏐</div>
+<div>
+<span class="etiqueta">CONOCE EL DEPORTE</span>
+<h2>Voleibol</h2>
+<p>Deporte de equipo en el que dos conjuntos separados por una red intentan pasar el balón al campo contrario.</p>
+</div>
+</div>
+<div class="datos">
+<div class="dato-card"><span>👥</span><h4>Participantes</h4><p>6 por equipo</p></div>
+<div class="dato-card"><span>⏱️</span><h4>Duración</h4><p>Por sets</p></div>
+<div class="dato-card"><span>📍</span><h4>Espacio</h4><p>Cancha</p></div>
+</div>
+<div class="info-grid">
+<article class="info-card azul">
+<h3>📖 Reglas del deporte</h3>
+<ul>
+<li>Participan seis jugadores por equipo.</li><li>Cada equipo dispone de hasta tres toques para devolver el balón.</li><li>El balón no debe caer dentro del propio campo.</li><li>Los partidos se juegan por sets.</li><li>Se deben respetar las rotaciones.</li>
+</ul>
+</article>
+<article class="info-card lila">
+<h3>🎽 Equipamiento necesario</h3>
+<ul>
+<li>Balón de voleibol.</li><li>Red.</li><li>Rodilleras.</li><li>Tenis deportivos.</li><li>Uniforme cómodo.</li>
+</ul>
+</article>
+<article class="info-card verde">
+<h3>💪 Beneficios</h3>
+<ul>
+<li>Mejora la coordinación.</li><li>Desarrolla los reflejos.</li><li>Fortalece brazos y piernas.</li><li>Fomenta el trabajo en equipo.</li>
+</ul>
+</article>
+<article class="info-card rosa">
+<h3>🛡️ Recomendaciones de seguridad</h3>
+<ul>
+<li>Calentar antes de jugar.</li><li>Utilizar rodilleras cuando sea necesario.</li><li>Revisar la cancha.</li><li>Evitar choques con compañeros.</li><li>Respetar las reglas.</li>
+</ul>
+</article>
+<article class="info-card azul completo">
+<h3>⭐ Dato interesante</h3>
+<p>El voleibol se juega con seis participantes por equipo dentro de la cancha.</p>
+</article>
+</div>
+<div class="consejo">
+<h3>💙 Recomendación deportiva</h3>
+<p>Practica saques, pases y recepciones con técnica adecuada y buena comunicación.</p>
+</div>
+</article>
+
+<!-- FRONTÓN -->
+<article id="fronton">
+<div class="portada">
+<div class="icono">🟢</div>
+<div>
+<span class="etiqueta">CONOCE EL DEPORTE</span>
+<h2>Frontón</h2>
+<p>Deporte de pelota en el que los jugadores golpean una pelota contra una pared llamada frontis.</p>
+</div>
+</div>
+<div class="datos">
+<div class="dato-card"><span>👥</span><h4>Participantes</h4><p>Individual o parejas</p></div>
+<div class="dato-card"><span>⏱️</span><h4>Duración</h4><p>Según la modalidad</p></div>
+<div class="dato-card"><span>📍</span><h4>Espacio</h4><p>Cancha con frontis</p></div>
+</div>
+<div class="info-grid">
+<article class="info-card azul">
+<h3>📖 Reglas del deporte</h3>
+<ul>
+<li>En la modalidad a mano se golpea la pelota con la mano.</li><li>La pelota debe impactar en la zona válida de la pared frontal.</li><li>Se alternan los turnos de juego.</li><li>Se debe respetar el área de juego.</li><li>Gana quien consigue los puntos establecidos.</li>
+</ul>
+</article>
+<article class="info-card lila">
+<h3>🎽 Equipamiento necesario</h3>
+<ul>
+<li>Pelota de frontón.</li><li>Protección adecuada para las manos.</li><li>Calzado deportivo.</li><li>Ropa cómoda.</li><li>Cancha con pared frontal.</li>
+</ul>
+</article>
+<article class="info-card verde">
+<h3>💪 Beneficios</h3>
+<ul>
+<li>Mejora la coordinación entre manos y ojos.</li><li>Desarrolla los reflejos.</li><li>Favorece la agilidad.</li><li>Mejora la concentración.</li>
+</ul>
+</article>
+<article class="info-card rosa">
+<h3>🛡️ Recomendaciones de seguridad</h3>
+<ul>
+<li>Calentar antes de jugar.</li><li>Utilizar protección adecuada para las manos.</li><li>Respetar los turnos.</li><li>Mantener distancia de otros jugadores.</li><li>Practicar en una cancha apropiada.</li>
+</ul>
+</article>
+<article class="info-card azul completo">
+<h3>⭐ Dato interesante</h3>
+<p>En el frontón a mano, los jugadores utilizan sus manos para golpear una pelota contra el frontis.</p>
+</article>
+</div>
+<div class="consejo">
+<h3>💙 Recomendación deportiva</h3>
+<p>Aprende las reglas y la técnica con supervisión y utiliza protección adecuada.</p>
+</div>
+</article>
+
+<!-- ATLETISMO -->
+<article id="atletismo">
+<div class="portada">
+<div class="icono">🏃</div>
+<div>
+<span class="etiqueta">CONOCE EL DEPORTE</span>
+<h2>Atletismo</h2>
+<p>Disciplina deportiva que reúne carreras, saltos y lanzamientos, poniendo a prueba diferentes habilidades físicas.</p>
+</div>
+</div>
+<div class="datos">
+<div class="dato-card"><span>👥</span><h4>Participantes</h4><p>Individual o relevos</p></div>
+<div class="dato-card"><span>⏱️</span><h4>Duración</h4><p>Depende de la prueba</p></div>
+<div class="dato-card"><span>📍</span><h4>Espacio</h4><p>Pista y campo</p></div>
+</div>
+<div class="info-grid">
+<article class="info-card azul">
+<h3>📖 Reglas del deporte</h3>
+<ul>
+<li>Respetar las señales de salida.</li><li>En las carreras, mantenerse dentro del carril cuando la prueba lo establece.</li><li>En los saltos, respetar la zona de impulso y caída.</li><li>En los lanzamientos, utilizar las áreas establecidas.</li><li>Seguir las indicaciones de los jueces.</li>
+</ul>
+</article>
+<article class="info-card lila">
+<h3>🎽 Equipamiento necesario</h3>
+<ul>
+<li>Ropa deportiva cómoda.</li><li>Tenis deportivos adecuados.</li><li>Pista de atletismo.</li><li>Conos y cronómetro para entrenamientos.</li><li>Material deportivo según la prueba.</li>
+</ul>
+</article>
+<article class="info-card verde">
+<h3>💪 Beneficios</h3>
+<ul>
+<li>Mejora la resistencia física.</li><li>Desarrolla la coordinación.</li><li>Favorece la velocidad y agilidad.</li><li>Fortalece los músculos.</li><li>Mejora la concentración y disciplina.</li>
+</ul>
+</article>
+<article class="info-card rosa">
+<h3>🛡️ Recomendaciones de seguridad</h3>
+<ul>
+<li>Realizar calentamiento antes de practicar.</li><li>Utilizar calzado adecuado.</li><li>Hidratarse durante la actividad.</li><li>Respetar las zonas de entrenamiento.</li><li>Practicar con supervisión y de manera progresiva.</li>
+</ul>
+</article>
+<article class="info-card azul completo">
+<h3>⭐ Dato interesante</h3>
+<p>El atletismo es uno de los deportes más antiguos y forma parte de los Juegos Olímpicos modernos desde su primera edición en 1896.</p>
+</article>
+</div>
+<div class="consejo">
+<h3>💙 Recomendación deportiva</h3>
+<p>Practica atletismo de acuerdo con tus capacidades, realiza calentamientos, descansa e hidrátate correctamente.</p>
+</div>
+</article>
+
+<!-- PATINETA -->
+<article id="patineta">
+<div class="portada">
+<div class="icono">🛹</div>
+<div>
+<span class="etiqueta">CONOCE EL DEPORTE</span>
+<h2>Patineta (Skateboarding)</h2>
+<p>Deporte sobre una tabla con ruedas en el que se desarrollan habilidades de equilibrio, coordinación y control del movimiento.</p>
+</div>
+</div>
+<div class="datos">
+<div class="dato-card"><span>👥</span><h4>Participantes</h4><p>Individual</p></div>
+<div class="dato-card"><span>⏱️</span><h4>Duración</h4><p>Libre o por rondas</p></div>
+<div class="dato-card"><span>📍</span><h4>Espacio</h4><p>Skatepark</p></div>
+</div>
+<div class="info-grid">
+<article class="info-card azul">
+<h3>📖 Reglas del deporte</h3>
+<ul>
+<li>Utilizar las áreas destinadas para practicar.</li><li>Respetar los turnos de los demás participantes.</li><li>Usar casco y protecciones.</li><li>Respetar las indicaciones del lugar.</li><li>Aprender progresivamente.</li>
+</ul>
+</article>
+<article class="info-card lila">
+<h3>🎽 Equipamiento necesario</h3>
+<ul>
+<li>Patineta.</li><li>Casco protector.</li><li>Rodilleras.</li><li>Coderas.</li><li>Muñequeras.</li><li>Calzado adecuado.</li>
+</ul>
+</article>
+<article class="info-card verde">
+<h3>💪 Beneficios</h3>
+<ul>
+<li>Mejora el equilibrio.</li><li>Desarrolla la coordinación.</li><li>Favorece la concentración.</li><li>Mejora el control corporal.</li>
+</ul>
+</article>
+<article class="info-card rosa">
+<h3>🛡️ Recomendaciones de seguridad</h3>
+<ul>
+<li>Utilizar casco y protecciones.</li><li>Practicar en lugares adecuados.</li><li>Revisar que la patineta esté en buenas condiciones.</li><li>Contar con supervisión cuando sea necesario.</li><li>Aprender progresivamente.</li>
+</ul>
+</article>
+<article class="info-card azul completo">
+<h3>⭐ Dato interesante</h3>
+<p>El skateboarding forma parte de los Juegos Olímpicos desde Tokio 2020.</p>
+</article>
+</div>
+<div class="consejo">
+<h3>💙 Recomendación deportiva</h3>
+<p>Practica de manera progresiva, utiliza protecciones y respeta las zonas destinadas para esta actividad.</p>
+</div>
+</article>
+
+</div>
+</main>
+
+<!-- BOTÓN VOLVER: SOLO SE MUESTRA EN EL INICIO -->
+<div class="contenedor-volver" id="contenedorVolver">
+<a class="boton-volver" href="{{ url_for('opciones') }}">
+← Volver
+</a>
+</div>
+
+<footer>
+<h3>💙 VIVE Y ACTÍVATE</h3>
+<p>¡Muévete, disfruta y mantén una vida saludable!</p>
+<p>Deporte, bienestar y diversión.</p>
+<p>© 2026 Vive y Actívate</p>
+</footer>
+
+<script>
+
+// BUSCADOR
+function filtrar(){
+
+const texto=document.getElementById("buscar").value.toLowerCase();
+
+document.querySelectorAll(".tarjeta").forEach(tarjeta=>{
+
+tarjeta.style.display=
+tarjeta.innerText.toLowerCase().includes(texto)
+?"block":"none";
+
+});
+
+}
+
+// ABRIR INFORMACIÓN DEL DEPORTE
+function abrir(id){
+
+const ficha=document.getElementById(id);
+
+if(!ficha)return;
+
+// OCULTAR EL INICIO
+document.getElementById("inicio").style.display="none";
+
+// MOSTRAR LA INFORMACIÓN DEL DEPORTE
+document.getElementById("detalle").style.display="block";
+
+// OCULTAR EL BOTÓN VOLVER DEL INICIO
+document.getElementById("contenedorVolver").style.display="none";
+
+// CARGAR LA INFORMACIÓN
+document.getElementById("contenido-detalle").innerHTML=
+ficha.innerHTML;
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+// REGRESAR AL CATÁLOGO
+function regresar(){
+
+// OCULTAR LA INFORMACIÓN DEL DEPORTE
+document.getElementById("detalle").style.display="none";
+
+// MOSTRAR EL CATÁLOGO
+document.getElementById("inicio").style.display="block";
+
+// MOSTRAR NUEVAMENTE EL BOTÓN VOLVER
+document.getElementById("contenedorVolver").style.display="flex";
+
+// LIMPIAR EL BUSCADOR
+document.getElementById("buscar").value="";
+
+filtrar();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>

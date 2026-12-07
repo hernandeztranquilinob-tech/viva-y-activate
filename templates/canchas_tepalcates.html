@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deportivo Tepalcates</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eaf2f8;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #145a32;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.boton {
+    background-color: #d5f5e3;
+    color: #145a32;
+    border: 2px solid #145a32;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: .3s;
+}
+
+.boton:hover {
+    background-color: #abebc6;
+    transform: scale(1.03);
+}
+
+.boton-menu {
+    background-color: #145a32;
+    color: white;
+    border: 2px solid white;
+    padding: 14px 30px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 20px auto;
+    transition: .3s;
+}
+
+.boton-menu:hover {
+    background-color: #229954;
+}
+
+.introduccion, .consulta, .titulo-principal {
+    background-color: white;
+    width: 85%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px #999;
+    text-align: center;
+}
+
+h2 {
+    color: #145a32;
+}
+
+.introduccion p, .titulo-principal p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.deportes {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.deporte {
+    background-color: white;
+    width: 30%;
+    min-width: 260px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 8px #aaa;
+    text-align: center;
+}
+
+.deporte h2 {
+    color: #145a32;
+}
+
+.deporte p {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* IMAGENES DE DEPORTES */
+
+.imagen {
+    width: 100%;
+    height: 180px;
+    background-color: #d5dbdb;
+    border: 2px dashed #145a32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+.imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* SECCION DE HORARIOS */
+
+.contenedor-horarios {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.horario-deporte {
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 8px #aaa;
+}
+
+.informacion {
+    width: 60%;
+}
+
+.informacion h2 {
+    margin-top: 0;
+}
+
+.informacion p {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.imagen-horario {
+    width: 35%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid #145a32;
+    background-color: #d5dbdb;
+}
+
+.imagen-horario img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nota {
+    background-color: #d5f5e3;
+    padding: 12px;
+    border-radius: 8px;
+    color: #145a32 !important;
+}
+
+/* BOTON FINAL REGRESAR AL MENU */
+
+.regresar-menu-final {
+    text-align: center;
+    background-color: white;
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 8px #aaa;
+}
+
+.regresar-menu-final h2 {
+    margin-top: 0;
+}
+
+footer {
+    background-color: #145a32;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 35px;
+}
+
+.oculto {
+    display: none;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media(max-width: 650px) {
+
+    .deporte {
+        width: 100%;
+    }
+
+    .horario-deporte {
+        flex-direction: column;
+    }
+
+    .informacion {
+        width: 100%;
+    }
+
+    .imagen-horario {
+        width: 100%;
+        height: 200px;
+    }
+
+    .regresar-menu-final {
+        width: 90%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================================= -->
+<!-- PRIMERA VENTANA: DEPORTES -->
+<!-- ================================= -->
+
+<section id="paginaDeportes">
+
+<header>
+
+    <h1>DEPORTIVO TEPALCATES</h1>
+
+    <p style="color:white;">
+        Actividad física, deporte y convivencia
+    </p>
+
+    <!-- REGRESAR AL MENU -->
+
+    <button class="boton"
+    onclick="window.location.href='/informacion_tepalcates'">
+        ← REGRESAR AL MENÚ
+    </button>
+
+</header>
+
+<div class="introduccion">
+
+    <h2>CONOCE LOS DEPORTES DEL DEPORTIVO TEPALCATES</h2>
+
+    <p>
+        En el Deportivo Tepalcates contamos con diferentes
+        canchas y espacios para fomentar la actividad física
+        y desarrollar habilidades deportivas.
+    </p>
+
+    <p>
+        Conoce algunos deportes y disciplinas que forman
+        parte de nuestra comunidad.
+    </p>
+
+</div>
+
+<div class="deportes">
+
+    <!-- FUTBOL -->
+
+    <div class="deporte">
+        <h2>FÚTBOL</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='futbol.jpg') }}"
+                 alt="Fútbol">
+        </div>
+
+        <p>
+            El fútbol es un deporte de equipo que ayuda
+            a desarrollar la coordinación, la velocidad
+            y el trabajo en equipo.
+        </p>
+    </div>
+
+    <!-- BOXEO -->
+
+    <div class="deporte">
+        <h2>BOXEO</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='boxeotepalcates.jpg') }}"
+                 alt="Boxeo">
+        </div>
+
+        <p>
+            El boxeo es una disciplina deportiva que
+            desarrolla la coordinación, la concentración
+            y la condición física.
+        </p>
+    </div>
+
+    <!-- NATACION -->
+
+    <div class="deporte">
+        <h2>NATACIÓN</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='piscina_tepalcates.jpeg') }}"
+                 alt="Natación">
+        </div>
+
+        <p>
+            La natación es una actividad acuática que
+            ayuda a desarrollar la resistencia y la
+            coordinación. El complejo cuenta con alberca.
+        </p>
+    </div>
+
+    <!-- BASQUETBOL -->
+
+    <div class="deporte">
+        <h2>BASQUETBOL</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='basquettepalcates.jpeg') }}"
+                 alt="Basquetbol">
+        </div>
+
+        <p>
+            El basquetbol consiste en encestar un balón
+            en una canasta. Fomenta la agilidad,
+            la coordinación y la colaboración.
+        </p>
+    </div>
+
+    <!-- FRONTON -->
+
+    <div class="deporte">
+        <h2>FRONTÓN</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='fronton.webp') }}"
+                 alt="Frontón">
+        </div>
+
+        <p>
+            El frontón es un deporte en el que se golpea
+            una pelota contra una pared. Ayuda a mejorar
+            la coordinación y la concentración.
+        </p>
+    </div>
+
+    <!-- PATINETAS -->
+
+    <div class="deporte">
+        <h2>PATINETAS</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='patinetacomi.jpg') }}"
+                 alt="Patinetas">
+        </div>
+
+        <p>
+            El uso de patinetas permite desarrollar
+            el equilibrio, la coordinación y la
+            concentración.
+        </p>
+    </div>
+
+    <!-- ATLETISMO -->
+
+    <div class="deporte">
+        <h2>ATLETISMO</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='atletismo_tepalcates.jpeg') }}"
+                 alt="Atletismo">
+        </div>
+
+        <p>
+            El atletismo reúne actividades como correr
+            y realizar ejercicios físicos para mejorar
+            la resistencia.
+        </p>
+    </div>
+
+    <!-- VOLEIBOL -->
+
+    <div class="deporte">
+        <h2>VOLEIBOL</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='voleibol_tepalcates.jpeg') }}"
+                 alt="Voleibol">
+        </div>
+
+        <p>
+            El voleibol es un deporte de equipo que
+            fomenta la comunicación, la coordinación
+            y el trabajo en conjunto.
+        </p>
+    </div>
+
+    <!-- TAEKWONDO -->
+
+    <div class="deporte">
+        <h2>TAEKWONDO</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='Taekwondo_tepalcates.jpg') }}"
+                 alt="Taekwondo">
+        </div>
+
+        <p>
+            El taekwondo es un arte marcial que fomenta
+            la disciplina, el respeto y la concentración.
+        </p>
+    </div>
+
+    <!-- GIMNASIA -->
+
+    <div class="deporte">
+        <h2>GIMNASIA</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='gimnacia_tepalcates.webp') }}"
+                 alt="Gimnasia">
+        </div>
+
+        <p>
+            La gimnasia ayuda a desarrollar la flexibilidad,
+            el equilibrio y la coordinación del cuerpo.
+        </p>
+    </div>
+
+    <!-- KARATE -->
+
+    <div class="deporte">
+        <h2>KARATE</h2>
+
+        <div class="imagen">
+            <img src="{{ url_for('static', filename='karate_tepalcates.jpeg') }}"
+                 alt="Karate">
+        </div>
+
+        <p>
+            El karate es un arte marcial que promueve
+            la disciplina, el respeto y el autocontrol.
+        </p>
+    </div>
+
+</div>
+
+<!-- CONSULTAR HORARIOS -->
+
+<div class="consulta">
+
+    <h2>
+        CONSULTA LOS HORARIOS Y COSTOS DE LAS CANCHAS
+        DEL DEPORTIVO TEPALCATES
+    </h2>
+
+    <button class="boton" onclick="mostrarHorarios()">
+        VER HORARIOS
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- SEGUNDA VENTANA: HORARIOS Y COSTOS -->
+<!-- ================================= -->
+
+<section id="paginaHorarios" class="oculto">
+
+<header>
+
+    <h1>DEPORTIVO TEPALCATES</h1>
+
+    <p style="color:white;">
+        Actividad física, deporte y convivencia
+    </p>
+
+    <button class="boton" onclick="regresarDeportes()">
+        ← REGRESAR A LOS DEPORTES
+    </button>
+
+</header>
+
+<div class="titulo-principal">
+
+    <h2>CONOCE LOS HORARIOS Y COSTOS DEL DEPORTIVO TEPALCATES</h2>
+
+    <p>
+        Consulta la información de los deportes,
+        sus horarios de atención y los costos
+        de las actividades deportivas.
+    </p>
+
+    <p>
+        Los horarios y costos pueden cambiar de acuerdo
+        con los grupos, las actividades y la disponibilidad.
+    </p>
+
+</div>
+
+<div class="contenedor-horarios">
+
+    <!-- FUTBOL -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>FÚTBOL</h2>
+            <p>
+                <strong>Horario general:</strong>
+                Lunes a viernes de 6:00 a 22:00 horas,
+                sábados de 6:00 a 20:00 horas y domingos
+                de 6:00 a 17:00 horas.
+            </p>
+            <p><strong>Costo:</strong> $50 MXN por día.</p>
+            <p>
+                El horario específico debe consultarse
+                con el personal deportivo.
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='futbol.jpg') }}"
+                 alt="Fútbol">
+        </div>
+    </div>
+
+    <!-- BOXEO -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>BOXEO</h2>
+            <p>
+                <strong>Horario:</strong>
+                Depende de los grupos y actividades
+                programadas por el instituto deportivo.
+            </p>
+            <p><strong>Costo:</strong> $30 MXN por día.</p>
+            <p>
+                Consulta la disponibilidad directamente
+                en el deportivo.
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='boxeotepalcates.jpg') }}"
+                 alt="Boxeo">
+        </div>
+    </div>
+
+    <!-- NATACION -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>NATACIÓN</h2>
+            <p>
+                <strong>Horario del complejo:</strong>
+                De lunes a domingo de 7:00 a 19:00 horas.
+            </p>
+            <p>
+                <strong>Costo:</strong>
+                Se reporta una cuota desde $240 MXN al mes,
+                más credencial o trámites.
+            </p>
+            <p class="nota">
+                Las clases pueden tener horarios matutinos
+                y vespertinos. Consulta los horarios
+                y requisitos de inscripción.
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='piscina_tepalcates.jpeg') }}"
+                 alt="Natación">
+        </div>
+    </div>
+
+    <!-- BASQUETBOL -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>BASQUETBOL</h2>
+            <p>
+                <strong>Horario:</strong>
+                Entrenamientos asignados por categoría
+                y grupo.
+            </p>
+            <p><strong>Costo:</strong> $30 MXN por día.</p>
+            <p>
+                Las actividades están dirigidas a diferentes
+                categorías a partir de los 6 años.
+                La inscripción se gestiona con el profesor.
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='basquettepalcates.jpeg') }}"
+                 alt="Basquetbol">
+        </div>
+    </div>
+
+    <!-- FRONTON -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>FRONTÓN</h2>
+            <p>
+                <strong>Horario:</strong>
+                Puedes utilizar la cancha en tu tiempo libre,
+                de acuerdo con el tiempo que tengas disponible.
+                No hay límite de uso de la cancha.
+            </p>
+            <p>
+                <strong>Costo:</strong>
+                No hay ningún costo por utilizar la cancha.
+                El uso es completamente gratuito ($0 MXN).
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='fronton.webp') }}"
+                 alt="Frontón">
+        </div>
+    </div>
+
+    <!-- PATINETAS -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>PATINETAS</h2>
+            <p>
+                <strong>Horario:</strong>
+                Puedes utilizar el espacio en tu tiempo libre,
+                de acuerdo con el tiempo que tengas disponible.
+                No hay límite de uso.
+            </p>
+            <p>
+                <strong>Costo:</strong>
+                No hay ningún costo por utilizar el espacio.
+                El uso es completamente gratuito ($0 MXN).
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='patinetacomi.jpg') }}"
+                 alt="Patinetas">
+        </div>
+    </div>
+
+    <!-- ATLETISMO -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>ATLETISMO</h2>
+            <p>
+                <strong>Horario:</strong>
+                Puedes realizar esta actividad en tu tiempo libre.
+                De lunes a viernes de 6:00 a 10:00 horas,
+                sábados de 6:00 a 8:00 horas y domingos
+                de 6:00 a 17:00 horas.
+            </p>
+            <p>
+                <strong>Costo:</strong>
+                Sin costo. Es completamente gratuito ($0 MXN).
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='atletismo_tepalcates.jpeg') }}"
+                 alt="Atletismo">
+        </div>
+    </div>
+
+    <!-- VOLEIBOL -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>VOLEIBOL</h2>
+            <p>
+                <strong>Horario:</strong>
+                De lunes a viernes de 6:00 a 22:00 horas,
+                sábados de 6:00 a 20:00 horas y domingos
+                de 6:00 a 17:00 horas.
+            </p>
+            <p>
+                <strong>Costo de inscripción:</strong>
+                Gratuito ($0 MXN) en las clases del instituto.
+            </p>
+            <p>
+                Para inscribirte, consulta los requisitos
+                directamente con el profesor o en las oficinas
+                del deportivo.
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='voleibol_tepalcates.jpeg') }}"
+                 alt="Voleibol">
+        </div>
+    </div>
+
+    <!-- TAEKWONDO -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>TAEKWONDO</h2>
+            <p>
+                <strong>Horario general del deportivo:</strong>
+                De lunes a viernes de 6:00 a 22:00 horas,
+                sábados de 6:00 a 20:00 horas y domingos
+                de 6:00 a 17:00 horas.
+            </p>
+            <p>
+                <strong>Costo de inscripción:</strong>
+                Gratuito en las disciplinas del instituto,
+                sujeto a confirmación en ventanilla o con el profesor.
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='Taekwondo_tepalcates.jpg') }}"
+                 alt="Taekwondo">
+        </div>
+    </div>
+
+    <!-- GIMNASIA -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>GIMNASIA</h2>
+            <p>
+                <strong>Horario general del deportivo:</strong>
+                De lunes a viernes de 6:00 a 22:00 horas,
+                sábados de 6:00 a 20:00 horas y domingos
+                de 6:00 a 17:00 horas.
+            </p>
+            <p>
+                <strong>Costo de inscripción:</strong>
+                Gratuito en las disciplinas del instituto,
+                sujeto a confirmación en ventanilla o con el profesor.
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='gimnacia_tepalcates.webp') }}"
+                 alt="Gimnasia">
+        </div>
+    </div>
+
+    <!-- KARATE -->
+
+    <div class="horario-deporte">
+        <div class="informacion">
+            <h2>KARATE</h2>
+            <p>
+                <strong>Horario general del deportivo:</strong>
+                De lunes a viernes de 6:00 a 22:00 horas,
+                sábados de 6:00 a 20:00 horas y domingos
+                de 6:00 a 17:00 horas.
+            </p>
+            <p>
+                <strong>Costo de inscripción:</strong>
+                Gratuito en las disciplinas del instituto,
+                sujeto a confirmación en ventanilla o con el profesor.
+            </p>
+        </div>
+
+        <div class="imagen-horario">
+            <img src="{{ url_for('static', filename='karate_tepalcates.jpeg') }}"
+                 alt="Karate">
+        </div>
+    </div>
+
+</div>
+
+<!-- ================================= -->
+<!-- BOTON FINAL DE REGRESAR AL MENU -->
+<!-- ================================= -->
+
+<div class="regresar-menu-final">
+
+    <h2>¿DESEAS REGRESAR AL MENÚ PRINCIPAL?</h2>
+
+    <p style="text-align:center;">
+        Gracias por conocer los deportes, horarios
+        y costos del Deportivo Tepalcates.
+    </p>
+
+    <button class="boton-menu"
+    onclick="window.location.href='/informacion_tepalcates'">
+
+        ← REGRESAR AL MENÚ
+
+    </button>
+
+</div>
+
+</section>
+
+<!-- PIE DE PAGINA -->
+
+<footer>
+
+    <p style="color:white; text-align:center;">
+        DEPORTIVO TEPALCATES - ¡VIVE, DISFRUTA Y ACTÍVATE!
+    </p>
+
+</footer>
+
+<!-- FUNCIONES -->
+
+<script>
+
+function mostrarHorarios() {
+
+    document.getElementById("paginaDeportes").classList.add("oculto");
+
+    document.getElementById("paginaHorarios").classList.remove("oculto");
+
+    window.scrollTo(0, 0);
+
+}
+
+function regresarDeportes() {
+
+    document.getElementById("paginaHorarios").classList.add("oculto");
+
+    document.getElementById("paginaDeportes").classList.remove("oculto");
+
+    window.scrollTo(0, 0);
+
+}
+
+</script>
+
+</body>
+</html>

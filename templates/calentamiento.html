@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calentamiento Deportivo | Vive y Actívate</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --azul:#398bc1;
+ --azul-oscuro:#28658f;
+ --cielo:#dff1ff;
+ --lila:#e9e3ff;
+ --rosa:#fbe4f0;
+ --verde:#e0f4e9;
+ --fondo:#f3f8ff;
+ --texto:#536b80;
+ --blanco:#ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ font-family:'Nunito',sans-serif;
+ background:var(--fondo);
+ color:var(--texto);
+}
+
+header{
+ background:linear-gradient(120deg,#bce5ff,#dcdcff,#f5ddeb);
+ text-align:center;
+ padding:35px 15px;
+}
+
+.logo{
+ font-size:13px;
+ font-weight:900;
+ letter-spacing:4px;
+ color:var(--azul-oscuro);
+}
+
+header h1{
+ color:#286b9e;
+ font-size:clamp(27px,5vw,42px);
+ margin:10px 0;
+}
+
+header p{font-size:15px}
+
+.navegacion-header{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:45px;
+ margin-top:25px;
+}
+
+.navegacion-header a{
+ color:#536b80;
+ text-decoration:none;
+ font-size:19px;
+ font-weight:900;
+ transition:.3s;
+}
+
+.navegacion-header a:hover{
+ color:#398bc1;
+ transform:translateY(-2px);
+}
+
+main{
+ max-width:1150px;
+ margin:auto;
+ padding:30px 20px;
+}
+
+.intro{
+ text-align:center;
+ margin-bottom:25px;
+}
+
+.etiqueta{
+ display:inline-block;
+ background:var(--lila);
+ color:#7969b5;
+ padding:7px 16px;
+ border-radius:25px;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:1px;
+ margin-bottom:12px;
+}
+
+h2,h3{color:var(--azul-oscuro)}
+
+.intro h2{font-size:29px}
+
+.intro p{
+ line-height:1.8;
+ margin-top:9px;
+}
+
+.buscador{
+ max-width:650px;
+ margin:25px auto;
+ display:flex;
+ gap:10px;
+}
+
+.buscador input{
+ flex:1;
+ min-width:0;
+ padding:14px 20px;
+ border:2px solid #c9e5fa;
+ border-radius:30px;
+ font-family:inherit;
+ font-size:15px;
+ outline:none;
+ background:white;
+}
+
+.buscador input:focus{border-color:var(--azul)}
+
+.boton{
+ border:none;
+ border-radius:25px;
+ padding:12px 22px;
+ background:linear-gradient(110deg,#398bc1,#8b91df);
+ color:white;
+ font-family:inherit;
+ font-weight:900;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.boton:hover{transform:translateY(-2px)}
+
+#mensaje{
+ text-align:center;
+ min-height:25px;
+ font-weight:800;
+ color:#9b75b4;
+}
+
+.catalogo{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:20px;
+}
+
+.deporte{
+ background:white;
+ border-radius:22px;
+ overflow:hidden;
+ border:1px solid #dceafa;
+ box-shadow:0 7px 22px #4c7ca615;
+ transition:.3s;
+}
+
+.deporte:hover{transform:translateY(-5px)}
+
+.deporte img{
+ width:100%;
+ height:175px;
+ object-fit:cover;
+ display:block;
+}
+
+.contenido{padding:19px}
+
+.contenido h3{
+ font-size:20px;
+ margin-bottom:8px;
+}
+
+.contenido p{
+ font-size:13px;
+ line-height:1.7;
+ min-height:45px;
+ margin-bottom:14px;
+}
+
+.sin-resultados{
+ display:none;
+ text-align:center;
+ background:white;
+ padding:30px;
+ border-radius:20px;
+}
+
+#detalle{display:none}
+
+.portada{
+ background:linear-gradient(120deg,#c9eaff,#e4ddff);
+ padding:25px;
+ border-radius:23px;
+ display:flex;
+ align-items:center;
+ gap:20px;
+ margin-bottom:25px;
+}
+
+.portada-icono{
+ width:85px;
+ height:85px;
+ flex-shrink:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#ffffffb9;
+ border-radius:23px;
+ font-size:45px;
+}
+
+.portada h2{font-size:29px}
+
+.portada p{
+ margin-top:7px;
+ line-height:1.8;
+}
+
+.datos{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:17px;
+ margin-bottom:25px;
+}
+
+.dato{
+ background:white;
+ border-radius:18px;
+ padding:18px;
+ text-align:center;
+ border:1px solid #e0eafa;
+}
+
+.dato strong{
+ display:block;
+ color:var(--azul);
+ font-size:22px;
+}
+
+.dato span{font-size:13px}
+
+.subtitulo{
+ margin:28px 0 15px;
+ font-size:23px;
+}
+
+.ejercicios{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:17px;
+}
+
+.ejercicio{
+ background:white;
+ border-radius:20px;
+ padding:21px;
+ border:1px solid #e0eafa;
+ box-shadow:0 5px 18px #4c7ca610;
+}
+
+.ejercicio:nth-child(4n+1){border-top:5px solid #79bce8}
+.ejercicio:nth-child(4n+2){border-top:5px solid #b9a8eb}
+.ejercicio:nth-child(4n+3){border-top:5px solid #eeb8d4}
+.ejercicio:nth-child(4n){border-top:5px solid #9bcfbd}
+
+.ejercicio .numero{
+ display:inline-block;
+ background:#e4f2ff;
+ color:#398bc1;
+ border-radius:20px;
+ padding:5px 12px;
+ font-size:12px;
+ font-weight:900;
+ margin-bottom:12px;
+}
+
+.ejercicio h3{
+ font-size:18px;
+ margin-bottom:9px;
+}
+
+.ejercicio p{
+ font-size:14px;
+ line-height:1.8;
+}
+
+.duracion{
+ display:inline-block;
+ margin-top:12px;
+ background:#e8e2ff;
+ color:#7969b5;
+ border-radius:20px;
+ padding:6px 12px;
+ font-size:12px;
+ font-weight:900;
+}
+
+.recomendaciones{
+ background:linear-gradient(110deg,#d9edff,#e9e4ff);
+ padding:23px;
+ border-radius:20px;
+ margin-top:25px;
+}
+
+.recomendaciones h3{margin-bottom:10px}
+
+.recomendaciones ul{
+ padding-left:20px;
+ line-height:2;
+ font-size:14px;
+}
+
+.beneficios{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin-top:18px;
+}
+
+.beneficio{
+ background:white;
+ padding:20px;
+ border-radius:18px;
+ text-align:center;
+}
+
+.beneficio span{font-size:30px}
+
+.beneficio h3{
+ font-size:16px;
+ margin:8px 0;
+}
+
+.beneficio p{
+ font-size:13px;
+ line-height:1.7;
+}
+
+/* BOTONES INFERIORES */
+.volver-pagina{
+ display:block;
+ width:fit-content;
+ margin:35px auto 25px;
+ padding:12px 35px;
+ border:none;
+ border-radius:30px;
+ background:linear-gradient(110deg,#398bc1,#8b91df);
+ color:white;
+ font-family:'Nunito',sans-serif;
+ font-size:17px;
+ font-weight:900;
+ text-decoration:none;
+ cursor:pointer;
+ box-shadow:0 5px 13px #536b8030;
+ transition:.3s;
+}
+
+.volver-pagina:hover{transform:translateY(-3px)}
+
+/* El botón Regresar del detalle inicia oculto */
+#regresarDetalle{display:none}
+
+/* El botón Volver a opciones se oculta al abrir un deporte */
+#volverOpciones.oculto{display:none}
+
+footer{
+ margin-top:35px;
+ padding:28px 15px;
+ text-align:center;
+ background:linear-gradient(120deg,#c7e7ff,#ded9f6);
+ color:#39729f;
+}
+
+footer h3{font-size:21px}
+
+footer p{
+ margin-top:6px;
+ font-size:14px;
+}
+
+@media(max-width:800px){
+ .catalogo{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:550px){
+ .catalogo,.ejercicios{grid-template-columns:1fr}
+ .datos{grid-template-columns:1fr 1fr}
+ .beneficios{grid-template-columns:1fr}
+ .buscador{flex-direction:column}
+ .portada{padding:17px}
+ .portada-icono{
+  width:65px;
+  height:65px;
+  font-size:35px;
+ }
+ .portada h2{font-size:23px}
+ .navegacion-header{gap:15px}
+ .navegacion-header a{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">VIVE Y ACTÍVATE</div>
+
+ <h1>🔥 Calentamiento Deportivo</h1>
+
+ <p>Prepara tu cuerpo, activa tu energía y disfruta cada movimiento.</p>
+
+ <nav class="navegacion-header">
+  <a href="{{ url_for('comida') }}">Comida</a>
+  <a href="{{ url_for('horarios') }}">Horarios</a>
+  <a href="{{ url_for('ubicaciones') }}">Ubicaciones</a>
+  <a href="{{ url_for('catalogo') }}">Catálogo</a>
+ </nav>
+</header>
+
+<main>
+
+<section id="inicio">
+
+ <div class="intro">
+  <span class="etiqueta">ACTIVIDAD FÍSICA Y BIENESTAR</span>
+  <h2>Prepara tu cuerpo para comenzar</h2>
+  <p>Selecciona un deporte y descubre los ejercicios de calentamiento que puedes realizar antes de practicarlo.</p>
+ </div>
+
+ <div class="buscador">
+  <input type="text" id="buscar"
+   placeholder="🔎 Busca un deporte..."
+   autocomplete="off">
+  <button class="boton" onclick="buscarDeporte()">Buscar</button>
+ </div>
+
+ <p id="mensaje"></p>
+
+ <div class="catalogo" id="catalogo">
+
+  <article class="deporte" data-clave="futbol">
+   <img src="{{ url_for('static', filename='futbolcalentamiento.webp') }}" alt="Fútbol">
+   <div class="contenido">
+    <span class="numero">DEPORTE 1</span>
+    <h3>⚽ Fútbol</h3>
+    <p>Calentamiento para carreras, pases y movimientos con balón.</p>
+    <button class="boton" onclick="abrirDeporte('futbol')">Ver calentamiento →</button>
+   </div>
+  </article>
+
+  <article class="deporte" data-clave="basquetbol">
+   <img src="{{ url_for('static', filename='basquetcalentamiento.webp') }}" alt="Básquetbol">
+   <div class="contenido">
+    <span class="numero">DEPORTE 2</span>
+    <h3>🏀 Básquetbol</h3>
+    <p>Preparación para saltos, desplazamientos y manejo del balón.</p>
+    <button class="boton" onclick="abrirDeporte('basquetbol')">Ver calentamiento →</button>
+   </div>
+  </article>
+
+  <article class="deporte" data-clave="natacion">
+   <img src="{{ url_for('static', filename='natacioncalentamiento.webp') }}" alt="Natación">
+   <div class="contenido">
+    <span class="numero">DEPORTE 3</span>
+    <h3>🏊 Natación</h3>
+    <p>Movilidad para hombros, brazos y cuerpo antes de nadar.</p>
+    <button class="boton" onclick="abrirDeporte('natacion')">Ver calentamiento →</button>
+   </div>
+  </article>
+
+  <article class="deporte" data-clave="boxeo">
+   <img src="{{ url_for('static', filename='boxeocalentamiento.jpeg') }}" alt="Boxeo">
+   <div class="contenido">
+    <span class="numero">DEPORTE 4</span>
+    <h3>🥊 Boxeo</h3>
+    <p>Preparación para movimientos de brazos, piernas y coordinación.</p>
+    <button class="boton" onclick="abrirDeporte('boxeo')">Ver calentamiento →</button>
+   </div>
+  </article>
+
+  <article class="deporte" data-clave="taekwondo">
+   <img src="{{ url_for('static', filename='taewondocalentamiento.jpeg') }}" alt="Taekwondo">
+   <div class="contenido">
+    <span class="numero">DEPORTE 5</span>
+    <h3>🥋 Taekwondo</h3>
+    <p>Movilidad para piernas, brazos y coordinación corporal.</p>
+    <button class="boton" onclick="abrirDeporte('taekwondo')">Ver calentamiento →</button>
+   </div>
+  </article>
+
+  <article class="deporte" data-clave="voleibol">
+   <img src="{{ url_for('static', filename='voleivolcalentamiento.jpg') }}" alt="Voleibol">
+   <div class="contenido">
+    <span class="numero">DEPORTE 6</span>
+    <h3>🏐 Voleibol</h3>
+    <p>Preparación para saltos, desplazamientos y movimientos de brazos.</p>
+    <button class="boton" onclick="abrirDeporte('voleibol')">Ver calentamiento →</button>
+   </div>
+  </article>
+
+  <article class="deporte" data-clave="atletismo">
+   <img src="{{ url_for('static', filename='atletismocalentamiento.jpeg') }}" alt="Atletismo">
+   <div class="contenido">
+    <span class="numero">DEPORTE 7</span>
+    <h3>🏃 Atletismo</h3>
+    <p>Preparación para correr, saltar y realizar actividades de pista y campo.</p>
+    <button class="boton" onclick="abrirDeporte('atletismo')">Ver calentamiento →</button>
+   </div>
+  </article>
+
+  <article class="deporte" data-clave="fronton">
+   <img src="{{ url_for('static', filename='frontoncalentamiento.webp') }}" alt="Frontón">
+   <div class="contenido">
+    <span class="numero">DEPORTE 8</span>
+    <h3>🟢 Frontón</h3>
+    <p>Preparación para desplazamientos, coordinación y movimientos de brazos.</p>
+    <button class="boton" onclick="abrirDeporte('fronton')">Ver calentamiento →</button>
+   </div>
+  </article>
+
+  <article class="deporte" data-clave="patineta">
+   <img src="{{ url_for('static', filename='patinetascalentamiento.jpg') }}" alt="Patineta">
+   <div class="contenido">
+    <span class="numero">DEPORTE 9</span>
+    <h3>🛹 Patineta</h3>
+    <p>Preparación para equilibrio, movilidad y coordinación.</p>
+    <button class="boton" onclick="abrirDeporte('patineta')">Ver calentamiento →</button>
+   </div>
+  </article>
+
+ </div>
+
+ <div class="sin-resultados" id="sinResultados">
+  <h3>😕 No encontramos ese deporte</h3>
+  <p>Intenta buscar otro nombre.</p>
+ </div>
+
+ <div class="recomendaciones">
+  <h3>💙 ¿Por qué debemos calentar?</h3>
+  <p>El calentamiento prepara gradualmente el cuerpo para realizar actividad física. Ayuda a activar los músculos, mejorar la movilidad y comenzar el ejercicio de manera progresiva.</p>
+ </div>
+
+</section>
+
+<section id="detalle">
+
+ <div class="portada">
+  <div class="portada-icono" id="iconoDeporte"></div>
+  <div>
+   <span class="etiqueta">PREPARACIÓN DEPORTIVA</span>
+   <h2 id="nombreDeporte"></h2>
+   <div id="descripcion"></div>
+  </div>
+ </div>
+
+ <div class="datos">
+  <div class="dato">
+   <strong id="cantidad">0</strong>
+   <span>Ejercicios</span>
+  </div>
+  <div class="dato">
+   <strong id="tiempo">0 min</strong>
+   <span>Duración aproximada</span>
+  </div>
+ </div>
+
+ <h2 class="subtitulo">🔥 Rutina de calentamiento</h2>
+
+ <p style="line-height:1.8;margin-bottom:18px">
+  Realiza cada movimiento con tranquilidad y siguiendo las instrucciones.
+  Los tiempos son orientativos y deben adaptarse a tu edad y actividad.
+ </p>
+
+ <div class="ejercicios" id="listaEjercicios"></div>
+
+ <div class="recomendaciones">
+  <h3>⭐ Recomendaciones importantes</h3>
+  <ul id="listaConsejos"></ul>
+ </div>
+
+ <h2 class="subtitulo">💙 Beneficios del calentamiento</h2>
+
+ <div class="beneficios">
+
+  <div class="beneficio">
+   <span>💪</span>
+   <h3>Activa los músculos</h3>
+   <p>Prepara el cuerpo para realizar movimientos.</p>
+  </div>
+
+  <div class="beneficio">
+   <span>🧘</span>
+   <h3>Mejora la movilidad</h3>
+   <p>Ayuda a mover las articulaciones de forma progresiva.</p>
+  </div>
+
+  <div class="beneficio">
+   <span>⚡</span>
+   <h3>Prepara la energía</h3>
+   <p>Permite comenzar la actividad poco a poco.</p>
+  </div>
+
+ </div>
+
+ <!-- ESTE BOTÓN QUEDA HASTA ABAJO DEL CALENTAMIENTO -->
+ <button
+  type="button"
+  class="volver-pagina"
+  id="regresarDetalle"
+  onclick="regresar()">
+  ← Regresar
+ </button>
+
+</section>
+
+<!-- ESTE BOTÓN APARECE EN LA LISTA Y LLEVA A OPCIONES -->
+<a href="{{ url_for('opciones') }}"
+   class="volver-pagina"
+   id="volverOpciones">
+   ← Volver
+</a>
+
+</main>
+
+<footer>
+ <h3>💙 VIVE Y ACTÍVATE</h3>
+ <p>Muévete, aprende y cuida tu bienestar.</p>
+ <p>© 2026 Vive y Actívate</p>
+</footer>
+
+<script>
+
+const deportes = {
+
+ futbol:{
+  nombre:"Fútbol",
+  emoji:"⚽",
+  descripcion:"Prepara tus piernas, coordinación y desplazamientos antes de comenzar a jugar.",
+  ejercicios:[
+   {nombre:"Caminata activa",descripcion:"Camina por el espacio moviendo los brazos de manera natural.",tiempo:1},
+   {nombre:"Trote suave",descripcion:"Trota a un ritmo cómodo por un espacio seguro.",tiempo:2},
+   {nombre:"Movilidad de tobillos",descripcion:"Realiza círculos suaves con cada tobillo.",tiempo:1},
+   {nombre:"Elevación de rodillas",descripcion:"Eleva alternadamente las rodillas mientras caminas.",tiempo:1},
+   {nombre:"Desplazamientos laterales",descripcion:"Da pasos hacia ambos lados manteniendo el control del cuerpo.",tiempo:1},
+   {nombre:"Toques de balón",descripcion:"Pasa el balón suavemente entre los pies y practica el control.",tiempo:2}
+  ],
+  consejos:[
+   "Utiliza calzado deportivo adecuado.",
+   "Realiza los movimientos de manera progresiva.",
+   "Practica en una superficie segura.",
+   "No fuerces las articulaciones."
+  ]
+ },
+
+ basquetbol:{
+  nombre:"Básquetbol",
+  emoji:"🏀",
+  descripcion:"Activa las piernas, brazos y coordinación antes de jugar básquetbol.",
+  ejercicios:[
+   {nombre:"Caminata activa",descripcion:"Camina moviendo los brazos y aumentando poco a poco el ritmo.",tiempo:1},
+   {nombre:"Círculos de hombros",descripcion:"Mueve los hombros suavemente hacia adelante y atrás.",tiempo:1},
+   {nombre:"Elevación de rodillas",descripcion:"Camina elevando alternadamente las rodillas.",tiempo:1},
+   {nombre:"Desplazamientos laterales",descripcion:"Realiza pasos controlados hacia ambos lados.",tiempo:1},
+   {nombre:"Movilidad de muñecas",descripcion:"Realiza círculos suaves con ambas muñecas.",tiempo:1},
+   {nombre:"Bote de balón",descripcion:"Bota el balón suavemente con cada mano.",tiempo:2}
+  ],
+  consejos:[
+   "Utiliza tenis deportivos adecuados.",
+   "Mantén el control de tus movimientos.",
+   "Practica los desplazamientos sin empujar a otros.",
+   "Comienza con movimientos suaves."
+  ]
+ },
+
+ natacion:{
+  nombre:"Natación",
+  emoji:"🏊",
+  descripcion:"Prepara los hombros y las articulaciones con movimientos suaves antes de entrar a la alberca.",
+  ejercicios:[
+   {nombre:"Caminata suave",descripcion:"Camina tranquilamente por una zona seca y segura.",tiempo:1},
+   {nombre:"Círculos de hombros",descripcion:"Realiza círculos pequeños y controlados con los hombros.",tiempo:1},
+   {nombre:"Rotación de brazos",descripcion:"Realiza movimientos circulares de brazos hacia adelante y atrás.",tiempo:1},
+   {nombre:"Movilidad de muñecas",descripcion:"Mueve las muñecas suavemente en círculos.",tiempo:1},
+   {nombre:"Movilidad de cuello",descripcion:"Gira suavemente la cabeza hacia ambos lados, sin forzar.",tiempo:1},
+   {nombre:"Patadas suaves",descripcion:"En el agua y bajo supervisión, realiza patadas suaves sujetándote del borde.",tiempo:2}
+  ],
+  consejos:[
+   "Realiza los movimientos en una zona segura.",
+   "No entres al agua sin supervisión adecuada.",
+   "No hagas movimientos bruscos.",
+   "Respeta las indicaciones del instructor."
+  ]
+ },
+
+ boxeo:{
+  nombre:"Boxeo",
+  emoji:"🥊",
+  descripcion:"Activa el cuerpo mediante movimientos controlados antes de comenzar la práctica.",
+  ejercicios:[
+   {nombre:"Marcha en el lugar",descripcion:"Camina sin desplazarte moviendo los brazos.",tiempo:1},
+   {nombre:"Círculos de hombros",descripcion:"Realiza movimientos circulares suaves con los hombros.",tiempo:1},
+   {nombre:"Movilidad de muñecas",descripcion:"Gira las muñecas lentamente hacia ambos lados.",tiempo:1},
+   {nombre:"Pasos laterales",descripcion:"Desplázate hacia los lados manteniendo una postura cómoda.",tiempo:1},
+   {nombre:"Movimiento de pies",descripcion:"Da pasos pequeños hacia adelante y atrás sin perder el equilibrio.",tiempo:1},
+   {nombre:"Sombra suave",descripcion:"Realiza movimientos técnicos lentos y controlados, sin golpear objetos ni personas.",tiempo:2}
+  ],
+  consejos:[
+   "Utiliza el equipo de protección indicado.",
+   "Practica con la orientación de un instructor.",
+   "Mantén movimientos controlados.",
+   "No realices ejercicios de contacto durante el calentamiento."
+  ]
+ },
+
+ taekwondo:{
+  nombre:"Taekwondo",
+  emoji:"🥋",
+  descripcion:"Prepara las articulaciones y el equilibrio antes de practicar los movimientos del taekwondo.",
+  ejercicios:[
+   {nombre:"Marcha activa",descripcion:"Camina en el lugar moviendo los brazos.",tiempo:1},
+   {nombre:"Círculos de tobillos",descripcion:"Realiza movimientos circulares suaves con los pies.",tiempo:1},
+   {nombre:"Movilidad de cadera",descripcion:"Realiza movimientos pequeños y controlados de cadera.",tiempo:1},
+   {nombre:"Elevación de rodillas",descripcion:"Eleva cada rodilla alternadamente sin forzar.",tiempo:1},
+   {nombre:"Movilidad de hombros",descripcion:"Realiza círculos suaves con los hombros.",tiempo:1},
+   {nombre:"Pasos de coordinación",descripcion:"Practica pasos sencillos hacia adelante y atrás.",tiempo:2}
+  ],
+  consejos:[
+   "Practica en un espacio despejado.",
+   "No fuerces la flexibilidad.",
+   "Sigue las indicaciones del profesor.",
+   "Realiza los movimientos de manera controlada."
+  ]
+ },
+
+ voleibol:{
+  nombre:"Voleibol",
+  emoji:"🏐",
+  descripcion:"Activa las piernas, hombros y manos antes de comenzar a jugar voleibol.",
+  ejercicios:[
+   {nombre:"Caminata activa",descripcion:"Camina moviendo los brazos de manera natural.",tiempo:1},
+   {nombre:"Círculos de hombros",descripcion:"Mueve los hombros hacia adelante y atrás.",tiempo:1},
+   {nombre:"Movilidad de muñecas",descripcion:"Realiza movimientos circulares con las muñecas.",tiempo:1},
+   {nombre:"Elevación de rodillas",descripcion:"Camina elevando las rodillas alternadamente.",tiempo:1},
+   {nombre:"Desplazamientos laterales",descripcion:"Realiza pasos suaves de un lado al otro.",tiempo:1},
+   {nombre:"Toques de balón",descripcion:"Practica pases suaves con el balón sin realizar movimientos bruscos.",tiempo:2}
+  ],
+  consejos:[
+   "Utiliza calzado adecuado para la cancha.",
+   "Respeta el espacio de tus compañeros.",
+   "Evita movimientos bruscos.",
+   "Comienza con pases suaves."
+  ]
+ },
+
+ atletismo:{
+  nombre:"Atletismo",
+  emoji:"🏃",
+  descripcion:"El atletismo reúne actividades como carreras, saltos y lanzamientos. Este calentamiento prepara el cuerpo para mejorar la movilidad, coordinación y desplazamiento antes de practicarlo.",
+  ejercicios:[
+   {nombre:"Caminata activa",descripcion:"Camina a un ritmo cómodo moviendo los brazos para comenzar a activar el cuerpo.",tiempo:2},
+   {nombre:"Trote suave",descripcion:"Realiza un trote ligero en un espacio seguro, manteniendo un ritmo cómodo.",tiempo:2},
+   {nombre:"Movilidad de tobillos",descripcion:"Realiza círculos suaves con ambos tobillos para preparar las articulaciones.",tiempo:1},
+   {nombre:"Elevación de rodillas",descripcion:"Camina elevando alternadamente las rodillas y coordinando el movimiento de los brazos.",tiempo:1},
+   {nombre:"Talones hacia atrás",descripcion:"Camina llevando suavemente los talones hacia atrás, sin forzar las piernas.",tiempo:1},
+   {nombre:"Desplazamientos laterales",descripcion:"Da pasos controlados hacia ambos lados para activar las piernas y mejorar la coordinación.",tiempo:1},
+   {nombre:"Balanceo de piernas",descripcion:"Sujétate de un apoyo estable y mueve una pierna hacia adelante y atrás de forma controlada. Cambia de pierna.",tiempo:1},
+   {nombre:"Aceleraciones progresivas",descripcion:"Realiza desplazamientos cortos aumentando ligeramente el ritmo, sin llegar a correr al máximo.",tiempo:2}
+  ],
+  consejos:[
+   "Utiliza ropa y calzado deportivo cómodos.",
+   "Realiza el calentamiento en una pista o superficie segura.",
+   "Comienza caminando y aumenta el ritmo poco a poco.",
+   "No fuerces las piernas ni realices movimientos bruscos.",
+   "Mantente hidratado.",
+   "Respeta tus posibilidades y descansa cuando lo necesites."
+  ]
+ },
+
+ fronton:{
+  nombre:"Frontón",
+  emoji:"🟢",
+  descripcion:"Activa piernas, hombros y muñecas antes de jugar frontón.",
+  ejercicios:[
+   {nombre:"Caminata activa",descripcion:"Camina por el espacio moviendo los brazos.",tiempo:1},
+   {nombre:"Movilidad de hombros",descripcion:"Realiza círculos suaves con los hombros.",tiempo:1},
+   {nombre:"Movilidad de muñecas",descripcion:"Realiza giros controlados de muñecas.",tiempo:1},
+   {nombre:"Desplazamientos laterales",descripcion:"Da pasos suaves hacia ambos lados.",tiempo:1},
+   {nombre:"Elevación de rodillas",descripcion:"Eleva las rodillas alternadamente mientras caminas.",tiempo:1},
+   {nombre:"Práctica de coordinación",descripcion:"Realiza movimientos suaves de brazos simulando el gesto deportivo sin golpear objetos.",tiempo:2}
+  ],
+  consejos:[
+   "Revisa que el espacio esté despejado.",
+   "Utiliza el equipo deportivo adecuado.",
+   "Evita movimientos bruscos.",
+   "Respeta el espacio de los demás jugadores."
+  ]
+ },
+
+ patineta:{
+  nombre:"Patineta",
+  emoji:"🛹",
+  descripcion:"Prepara las piernas, tobillos y equilibrio antes de utilizar la patineta.",
+  ejercicios:[
+   {nombre:"Caminata activa",descripcion:"Camina suavemente moviendo los brazos.",tiempo:1},
+   {nombre:"Movilidad de tobillos",descripcion:"Realiza círculos controlados con los tobillos.",tiempo:1},
+   {nombre:"Movilidad de rodillas",descripcion:"Flexiona ligeramente las rodillas y regresa a una postura cómoda.",tiempo:1},
+   {nombre:"Círculos de hombros",descripcion:"Realiza círculos pequeños hacia adelante y atrás.",tiempo:1},
+   {nombre:"Equilibrio sencillo",descripcion:"Practica mantener el equilibrio sobre ambos pies y luego cambia suavemente el apoyo.",tiempo:1},
+   {nombre:"Pasos de coordinación",descripcion:"Realiza pasos hacia adelante y hacia los lados en una superficie segura.",tiempo:1}
+  ],
+  consejos:[
+   "Utiliza casco y equipo de protección.",
+   "Practica en una superficie plana y despejada.",
+   "Comienza con movimientos sencillos.",
+   "Realiza la actividad bajo supervisión adecuada."
+  ]
+ }
+
+};
+
+function buscarDeporte(){
+
+ const texto=document.getElementById("buscar").value
+ .trim()
+ .toLowerCase()
+ .normalize("NFD")
+ .replace(/[\u0300-\u036f]/g,"");
+
+ let encontrados=0;
+
+ document.querySelectorAll(".deporte").forEach(tarjeta=>{
+
+  const nombre=tarjeta.dataset.clave
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"");
+
+  const coincide=nombre.includes(texto);
+
+  tarjeta.style.display=coincide?"":"none";
+
+  if(coincide) encontrados++;
+
+ });
+
+ document.getElementById("sinResultados").style.display=
+ encontrados===0?"block":"none";
+
+ document.getElementById("mensaje").textContent=
+ texto?encontrados+" deporte(s) encontrado(s).":"";
+
+}
+
+function abrirDeporte(clave){
+
+ const d=deportes[clave];
+
+ if(!d)return;
+
+ document.getElementById("inicio").style.display="none";
+ document.getElementById("detalle").style.display="block";
+
+ // Ocultar Volver a opciones mientras se consulta un calentamiento
+ document.getElementById("volverOpciones").classList.add("oculto");
+
+ // Mostrar Regresar al final del calentamiento
+ document.getElementById("regresarDetalle").style.display="block";
+
+ document.getElementById("iconoDeporte").textContent=d.emoji;
+ document.getElementById("nombreDeporte").textContent=d.nombre;
+
+ document.getElementById("descripcion").innerHTML=
+ "<p>"+d.descripcion+"</p>";
+
+ document.getElementById("cantidad").textContent=
+ d.ejercicios.length;
+
+ const total=d.ejercicios.reduce(
+  (suma,e)=>suma+e.tiempo,0
+ );
+
+ document.getElementById("tiempo").textContent=
+ total+" min";
+
+ document.getElementById("listaEjercicios").innerHTML=
+ d.ejercicios.map((e,i)=>`
+
+  <article class="ejercicio">
+
+   <span class="numero">
+    EJERCICIO ${String(i+1).padStart(2,"0")}
+   </span>
+
+   <h3>${e.nombre}</h3>
+
+   <p>${e.descripcion}</p>
+
+   <span class="duracion">
+    ⏱ ${e.tiempo} ${e.tiempo===1?"minuto":"minutos"}
+   </span>
+
+  </article>
+
+ `).join("");
+
+ document.getElementById("listaConsejos").innerHTML=
+ d.consejos.map(consejo=>`
+  <li>${consejo}</li>
+ `).join("");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+function regresar(){
+
+ // Ocultar el detalle del deporte
+ document.getElementById("detalle").style.display="none";
+
+ // Mostrar nuevamente todos los deportes
+ document.getElementById("inicio").style.display="block";
+
+ // Ocultar el botón Regresar del detalle
+ document.getElementById("regresarDetalle").style.display="none";
+
+ // Mostrar nuevamente el botón Volver a opciones
+ document.getElementById("volverOpciones").classList.remove("oculto");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+document.getElementById("buscar")
+.addEventListener("input",buscarDeporte);
+
+document.getElementById("buscar")
+.addEventListener("keydown",function(e){
+
+ if(e.key==="Enter"){
+  buscarDeporte();
+ }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios Deportivos | Vive y Actívate</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #edf6ff;
+        }
+
+        header {
+            background: #15569b;
+            padding: 30px 5%;
+            text-align: center;
+        }
+
+        header h1 {
+            color: white;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #dceeff;
+            font-size: 17px;
+        }
+
+        /* MENÚ DE NAVEGACIÓN */
+        nav {
+            background: #0f4279;
+            text-align: center;
+            padding: 18px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #2985d5;
+            color: white;
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #15569b;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #445b72;
+            margin-bottom: 30px;
+        }
+
+        h3.deporte {
+            color: #15569b;
+            font-size: 24px;
+            margin: 35px 0 15px 0;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th {
+            background: #2985d5;
+            color: white;
+            padding: 14px;
+            text-align: center;
+        }
+
+        table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #c7e2f8;
+            background: #edf6ff;
+        }
+
+        .mensaje {
+            background: #e8f3ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .mensaje h3 {
+            color: #15569b;
+            margin-bottom: 8px;
+        }
+
+        /* BOTÓN VOLVER */
+        .contenedor-volver {
+            text-align: center;
+            margin: 40px 0 10px;
+        }
+
+        .btn-volver {
+            display: inline-block;
+            background: linear-gradient(120deg, #159acb, #7183d1);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 19px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(21, 86, 155, 0.20);
+            transition: 0.3s;
+        }
+
+        .btn-volver:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(120deg, #087eb3, #5368bd);
+        }
+
+        footer {
+            background: #15569b;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        /* ADAPTACIÓN PARA CELULARES */
+        @media (max-width: 700px) {
+
+            .contenedor {
+                margin: 20px 10px;
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                gap: 5px;
+            }
+
+            nav a {
+                font-size: 14px;
+                padding: 9px 12px;
+            }
+
+            table {
+                min-width: 550px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <h1>VIVA Y ACTÍVATE</h1>
+        <p>¡Nuestra comunidad en movimiento!</p>
+    </header>
+
+    <!-- MENÚ SUPERIOR -->
+    <nav>
+        <a href="{{ url_for('catalogo') }}">Catálogo</a>
+
+        <a href="{{ url_for('comida') }}">Comida</a>
+
+        <a href="{{ url_for('ubicaciones') }}">Ubicación</a>
+
+        <a href="{{ url_for('calentamiento') }}">Calentamiento</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <h2>Horarios de Actividades Deportivas</h2>
+
+        <p class="subtitulo">
+            Consulta los horarios de cada deporte en las 5 ubicaciones
+        </p>
+
+        <!-- FÚTBOL -->
+        <h3 class="deporte">⚽ Fútbol</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ubicación</th>
+                    <th>Días</th>
+                    <th>Horario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Deportivo Tepalcates</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+                <tr><td>Deportivo Herreros</td><td>Lunes a Domingo</td><td>7:00 Am - 20:00 Pm</td></tr>
+                <tr><td>Deportivo La Laguna</td><td>Martes a Domingo</td><td>6:00 Am - 18:00 Pm</td></tr>
+                <tr><td>Plaza de los Mártires</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+                <tr><td>Deportivo Tlatel</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+            </tbody>
+        </table>
+
+        <!-- BÁSQUETBOL -->
+        <h3 class="deporte">🏀 Básquetbol</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ubicación</th>
+                    <th>Días</th>
+                    <th>Horario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Deportivo Tepalcates</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+                <tr><td>Deportivo Herreros</td><td>Lunes a Domingo</td><td>7:00 Am - 20:00 Pm</td></tr>
+                <tr><td>Deportivo La Laguna</td><td>Martes a Domingo</td><td>6:00 Am - 18:00 Pm</td></tr>
+                <tr><td>Plaza de los Mártires</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+                <tr><td>Deportivo Tlatel</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+            </tbody>
+        </table>
+
+        <!-- BOX -->
+        <h3 class="deporte">🥊 Box</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ubicación</th>
+                    <th>Días</th>
+                    <th>Horario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Deportivo Tepalcates</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+                <tr><td>Deportivo Herreros</td><td>Lunes a Domingo</td><td>7:00 Am - 20:00 Pm</td></tr>
+                <tr><td>Deportivo La Laguna</td><td>Martes a Domingo</td><td>6:00 Am - 18:00 Pm</td></tr>
+                <tr><td>Plaza de los Mártires</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+                <tr><td>Deportivo Tlatel</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+            </tbody>
+        </table>
+
+        <!-- NATACIÓN -->
+        <h3 class="deporte">🏊 Natación</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ubicación</th>
+                    <th>Días</th>
+                    <th>Horario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Deportivo Tepalcates</td><td>Lunes a Viernes</td><td>7:00 Am - 13:00 Pm</td></tr>
+                <tr><td>Deportivo La Laguna</td><td>Martes a Domingo</td><td>7:00 Am - 16:30 Pm</td></tr>
+                <tr><td>Alberca Noe Hernández</td><td>Lunes a Sabado</td><td>8:00 Am - 20:00 Pm</td></tr>
+            </tbody>
+        </table>
+
+        <!-- TAEKWONDO -->
+        <h3 class="deporte">🥋 Taekwondo</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ubicación</th>
+                    <th>Días</th>
+                    <th>Horario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Deportivo Tepalcates</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+                <tr><td>Deportivo Herreros</td><td>Lunes a Domingo</td><td>7:00 Am - 20:00 Pm</td></tr>
+                <tr><td>Deportivo La Laguna</td><td>Martes a Domingo</td><td>6:00 Am - 18:00 Pm</td></tr>
+                <tr><td>Plaza de los Mártires</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+                <tr><td>Deportivo Tlatel</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+            </tbody>
+        </table>
+
+        <!-- VOLEIBOL -->
+        <h3 class="deporte">🏐 Voleibol</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ubicación</th>
+                    <th>Días</th>
+                    <th>Horario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Deportivo Tepalcates</td><td>Lunes a Sabado</td><td>7:00 Am - 23:00 Pm</td></tr>
+                <tr><td>Deportivo Herreros</td><td>Lunes a Domingo</td><td>7:00 Am - 20:00 Pm</td></tr>
+                <tr><td>Deportivo La Laguna</td><td>Martes a Domingo</td><td>6:00 Am - 18:00 Pm</td></tr>
+                <tr><td>Plaza de los Mártires</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+                <tr><td>Deportivo Tlatel</td><td>Lunes a Domingo</td><td>7:00 Am - 23:00 Pm</td></tr>
+            </tbody>
+        </table>
+
+        <!-- FRONTÓN -->
+        <h3 class="deporte">🎾 Frontón</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ubicación</th>
+                    <th>Días</th>
+                    <th>Horario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Deportivo Tepalcates</td><td>Lunes a Domingo</td><td>Las 24 horas</td></tr>
+            </tbody>
+        </table>
+
+        <!-- SKATE PARK -->
+        <h3 class="deporte">🛹 Skate Park</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ubicación</th>
+                    <th>Días</th>
+                    <th>Horario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Deportivo Tepalcates</td><td>Lunes a Domingo</td><td>Las 24 horas</td></tr>
+            </tbody>
+        </table>
+
+        <!-- ATLETISMO -->
+        <h3 class="deporte">🏃 Atletismo</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ubicación</th>
+                    <th>Días</th>
+                    <th>Horario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Deportivo Tepalcates</td><td>Lunes a Jueves</td><td>6:00 Am - 22:00 Pm</td></tr>
+                <tr><td>Deportivo Tepalcates</td><td>Viernes</td><td>6:00 Am - 22:00 Pm</td></tr>
+                <tr><td>Deportivo Tepalcates</td><td>Sábado</td><td>6:00 Am - 20:00 Pm</td></tr>
+                <tr><td>Deportivo Tepalcates</td><td>Domingo</td><td>6:00 Am - 17:00 Pm</td></tr>
+            </tbody>
+        </table>
+
+        <!-- MENSAJE -->
+        <div class="mensaje">
+            <h3>Vive y Actívate</h3>
+            <p>
+                Organiza tu tiempo y asiste a la actividad deportiva
+                en el horario y la ubicación que mejor se adapten a ti.
+            </p>
+        </div>
+
+        <!-- BOTÓN VOLVER A OPCIONES -->
+        <div class="contenedor-volver">
+            <a href="{{ url_for('opciones') }}" class="btn-volver">
+                ← Volver
+            </a>
+        </div>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        VIVA Y ACTÍVATE | Nuestra comunidad en movimiento
+    </footer>
+
+</body>
+</html>

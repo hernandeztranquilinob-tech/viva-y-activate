@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alimentación Deportiva | Vive y Actívate</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Nunito',sans-serif;
+    background:#eff7ff;
+    color:#526b82;
+}
+
+header{
+    text-align:center;
+    padding:35px 15px;
+    background:linear-gradient(120deg,#bde5ff,#dce7ff,#e9ddff);
+}
+
+.logo{
+    color:#3879a9;
+    font-size:14px;
+    font-weight:900;
+    letter-spacing:4px;
+    margin-bottom:10px;
+}
+
+header h1{
+    color:#286b9e;
+    font-size:clamp(27px,5vw,42px);
+}
+
+header p{
+    margin-top:8px;
+    color:#647f98;
+}
+
+.navegacion{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:38px;
+    max-width:1000px;
+    margin:28px auto 0;
+    padding:0 15px;
+}
+
+.navegacion a{
+    text-decoration:none;
+    color:#456b94;
+    font-size:20px;
+    font-weight:900;
+    transition:.3s;
+}
+
+.navegacion a:hover{
+    color:#286b9e;
+    transform:translateY(-2px);
+}
+
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:35px 20px;
+}
+
+.intro{
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.etiqueta{
+    display:inline-block;
+    padding:8px 18px;
+    border-radius:30px;
+    background:#e5ddff;
+    color:#7969b5;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:1px;
+    margin-bottom:12px;
+}
+
+.intro h2{
+    color:#286b9e;
+    font-size:30px;
+}
+
+.intro p{
+    margin-top:9px;
+    line-height:1.7;
+}
+
+.buscador{
+    max-width:650px;
+    margin:0 auto 35px;
+    display:flex;
+    gap:10px;
+}
+
+.buscador input{
+    width:100%;
+    padding:15px 20px;
+    border:2px solid #c9e5fa;
+    border-radius:30px;
+    outline:none;
+    font-family:inherit;
+    font-size:15px;
+    background:white;
+}
+
+.buscador input:focus{
+    border-color:#65b5e9;
+    box-shadow:0 0 0 4px #65b5e925;
+}
+
+.buscador button{
+    padding:0 22px;
+    border:none;
+    border-radius:30px;
+    background:#65b5e9;
+    color:white;
+    font-weight:900;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+#mensaje{
+    text-align:center;
+    color:#b46d8e;
+    margin:-18px 0 22px;
+    font-weight:700;
+    min-height:20px;
+}
+
+.deportes{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:24px;
+}
+
+.deporte{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid #dceafa;
+    box-shadow:0 8px 25px #4c7ca615;
+    transition:.3s;
+}
+
+.deporte:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 28px #4c7ca625;
+}
+
+.deporte img{
+    width:100%;
+    height:195px;
+    object-fit:cover;
+    display:block;
+}
+
+.deporte-contenido{
+    padding:21px;
+}
+
+.numero{
+    display:inline-block;
+    color:#8b83c5;
+    font-size:12px;
+    font-weight:900;
+    margin-bottom:7px;
+}
+
+.deporte h3{
+    color:#286b9e;
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.deporte p{
+    font-size:14px;
+    line-height:1.7;
+    margin-bottom:17px;
+}
+
+.btn{
+    border:none;
+    border-radius:30px;
+    padding:12px 23px;
+    background:linear-gradient(110deg,#65b8ed,#9299e6);
+    color:white;
+    font-family:inherit;
+    font-weight:900;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(.95);
+}
+
+.sin-resultados{
+    display:none;
+    text-align:center;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    color:#8b779f;
+}
+
+#detalle{
+    display:none;
+    animation:aparecer .4s ease;
+}
+
+@keyframes aparecer{
+    from{opacity:0;transform:translateY(12px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.portada{
+    background:linear-gradient(120deg,#c8eaff,#e2ddff);
+    border-radius:25px;
+    padding:28px;
+    margin-bottom:25px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.emoji{
+    background:#ffffffb8;
+    width:85px;
+    height:85px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:23px;
+    font-size:44px;
+}
+
+.portada h2{
+    color:#245e91;
+    font-size:clamp(23px,4vw,30px);
+}
+
+.portada p{
+    color:#5d7891;
+    line-height:1.7;
+    margin-top:6px;
+}
+
+.informacion-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:19px;
+}
+
+.info-card{
+    background:white;
+    border-radius:21px;
+    padding:24px;
+    border:1px solid #dfebf8;
+    box-shadow:0 6px 20px #4c7ca610;
+}
+
+.info-card h3{
+    color:#327bb5;
+    font-size:19px;
+    margin-bottom:14px;
+}
+
+.info-card ul{
+    padding-left:20px;
+    line-height:2;
+    font-size:14px;
+}
+
+.info-card p{
+    line-height:1.8;
+    font-size:14px;
+}
+
+.azul{border-top:5px solid #75c4ef;}
+.lila{border-top:5px solid #b9a8eb;}
+.rosa{border-top:5px solid #efb6d5;}
+.verde{border-top:5px solid #9bcfbd;}
+
+.amplio{
+    grid-column:1/-1;
+}
+
+.consejo-final{
+    background:linear-gradient(110deg,#d5edff,#e8e1ff);
+    border-radius:22px;
+    padding:25px;
+    margin-top:23px;
+}
+
+.consejo-final h3{
+    color:#286a9e;
+    margin-bottom:9px;
+}
+
+.consejo-final p{
+    color:#5b738c;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.zona-volver{
+    text-align:center;
+    margin:35px 0 10px;
+}
+
+.btn-volver,
+.btn-regresar{
+    display:inline-block;
+    text-decoration:none;
+    padding:12px 32px;
+    border-radius:30px;
+    border:none;
+    background:linear-gradient(110deg,#65b8ed,#9299e6,#b9a8eb);
+    color:white;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:0 5px 15px #729edb40;
+    transition:.3s;
+}
+
+.btn-regresar{
+    background:linear-gradient(110deg,#65b8ed,#9299e6);
+}
+
+.btn-volver:hover,
+.btn-regresar:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px #729edb55;
+}
+
+footer{
+    text-align:center;
+    background:linear-gradient(120deg,#c7e7ff,#ded9f6);
+    padding:28px 15px;
+    color:#39729f;
+}
+
+footer h3{
+    font-size:21px;
+    margin-bottom:7px;
+}
+
+footer p{
+    font-size:14px;
+    margin-top:5px;
+}
+
+@media(max-width:850px){
+    .deportes{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:550px){
+    .deportes,
+    .informacion-grid{
+        grid-template-columns:1fr;
+    }
+
+    .amplio{
+        grid-column:auto;
+    }
+
+    main{
+        padding:30px 15px;
+    }
+
+    .portada{
+        padding:20px;
+        gap:14px;
+    }
+
+    .emoji{
+        width:65px;
+        height:65px;
+        font-size:34px;
+    }
+
+    .buscador{
+        flex-direction:column;
+    }
+
+    .buscador button{
+        padding:13px;
+    }
+
+    .navegacion{
+        gap:18px 25px;
+        padding:0 10px;
+    }
+
+    .navegacion a{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VIVE Y ACTÍVATE</div>
+
+    <h1>🥗 Alimentación Deportiva</h1>
+
+    <p>Cuida tu alimentación y disfruta cada actividad.</p>
+    
+    <nav class="navegacion">
+        <a href="{{ url_for('catalogo') }}">🏆 Catálogo</a>
+        <a href="{{ url_for('horarios') }}">🕒 Horario</a>
+        <a href="{{ url_for('ubicaciones') }}">📍 Ubicación</a>
+        <a href="{{ url_for('calentamiento') }}">🏃 Calentamiento</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- CATÁLOGO DE DEPORTES -->
+
+<section id="inicio">
+
+    <div class="intro">
+        <span class="etiqueta">ALIMENTACIÓN Y BIENESTAR</span>
+
+        <h2>Conoce la alimentación de cada deporte</h2>
+
+        <p>
+            Descubre qué alimentos pueden acompañar tus actividades,
+            cómo mantenerte hidratado y cómo cuidar tu cuerpo.
+        </p>
+    </div>
+
+    <div class="buscador">
+        <input
+            type="text"
+            id="buscarDeporte"
+            placeholder="🔎 Escribe el nombre de un deporte..."
+            autocomplete="off"
+        >
+
+        <button onclick="buscar()">Buscar</button>
+    </div>
+
+    <p id="mensaje"></p>
+
+    <div class="deportes" id="listaDeportes">
+
+        <article class="deporte" data-nombre="futbol">
+            <img src="{{ url_for('static', filename='futbolcomi.jpeg') }}" alt="Fútbol">
+
+            <div class="deporte-contenido">
+                <span class="numero">DEPORTE 1</span>
+                <h3>⚽ Fútbol</h3>
+                <p>Deporte de equipo que requiere energía, resistencia, coordinación y trabajo en equipo.</p>
+                <button class="btn" onclick="abrirDeporte('futbol')">Ver alimentación →</button>
+            </div>
+        </article>
+
+        <article class="deporte" data-nombre="basquetbol">
+            <img src="{{ url_for('static', filename='basquetcomi.jpeg') }}" alt="Básquetbol">
+
+            <div class="deporte-contenido">
+                <span class="numero">DEPORTE 2</span>
+                <h3>🏀 Básquetbol</h3>
+                <p>Deporte de saltos, carreras, coordinación y movimientos rápidos.</p>
+                <button class="btn" onclick="abrirDeporte('basquetbol')">Ver alimentación →</button>
+            </div>
+        </article>
+
+        <article class="deporte" data-nombre="natacion">
+            <img src="{{ url_for('static', filename='natationcomi.webp') }}" alt="Natación">
+
+            <div class="deporte-contenido">
+                <span class="numero">DEPORTE 3</span>
+                <h3>🏊 Natación</h3>
+                <p>Actividad acuática que necesita coordinación, resistencia y energía.</p>
+                <button class="btn" onclick="abrirDeporte('natacion')">Ver alimentación →</button>
+            </div>
+        </article>
+
+        <article class="deporte" data-nombre="boxeo">
+            <img src="{{ url_for('static', filename='boxiocomi.jpeg') }}" alt="Boxeo">
+
+            <div class="deporte-contenido">
+                <span class="numero">DEPORTE 4</span>
+                <h3>🥊 Boxeo</h3>
+                <p>Actividad que combina coordinación, concentración, fuerza y resistencia.</p>
+                <button class="btn" onclick="abrirDeporte('boxeo')">Ver alimentación →</button>
+            </div>
+        </article>
+
+        <article class="deporte" data-nombre="taekwondo">
+            <img src="{{ url_for('static', filename='taewondocomi.jpeg') }}" alt="Taekwondo">
+
+            <div class="deporte-contenido">
+                <span class="numero">DEPORTE 5</span>
+                <h3>🥋 Taekwondo</h3>
+                <p>Arte marcial que desarrolla coordinación, concentración, equilibrio y disciplina.</p>
+                <button class="btn" onclick="abrirDeporte('taekwondo')">Ver alimentación →</button>
+            </div>
+        </article>
+
+        <article class="deporte" data-nombre="voleibol">
+            <img src="{{ url_for('static', filename='voleivolcomida.webp') }}" alt="Voleibol">
+
+            <div class="deporte-contenido">
+                <span class="numero">DEPORTE 6</span>
+                <h3>🏐 Voleibol</h3>
+                <p>Deporte de equipo que combina saltos, coordinación, velocidad y comunicación.</p>
+                <button class="btn" onclick="abrirDeporte('voleibol')">Ver alimentación →</button>
+            </div>
+        </article>
+
+        <article class="deporte" data-nombre="atletismo">
+            <img src="{{ url_for('static', filename='atletismocomi.jpeg') }}" alt="Atletismo">
+
+            <div class="deporte-contenido">
+                <span class="numero">DEPORTE 7</span>
+                <h3>🏃 Atletismo</h3>
+                <p>Disciplina deportiva que incluye carreras, saltos y lanzamientos, desarrollando velocidad, resistencia y coordinación.</p>
+                <button class="btn" onclick="abrirDeporte('atletismo')">Ver alimentación →</button>
+            </div>
+        </article>
+
+        <article class="deporte" data-nombre="fronton">
+            <img src="{{ url_for('static', filename='frontoncomi.avif') }}" alt="Frontón">
+
+            <div class="deporte-contenido">
+                <span class="numero">DEPORTE 8</span>
+                <h3>🟢 Frontón</h3>
+                <p>Deporte de pelota que necesita reflejos, velocidad, coordinación y concentración.</p>
+                <button class="btn" onclick="abrirDeporte('fronton')">Ver alimentación →</button>
+            </div>
+        </article>
+
+        <article class="deporte" data-nombre="skateboarding patineta">
+            <img src="{{ url_for('static', filename='patinetacomi.jpg') }}" alt="Skateboarding">
+
+            <div class="deporte-contenido">
+                <span class="numero">DEPORTE 9</span>
+                <h3>🛹 Skateboarding</h3>
+                <p>Actividad sobre patineta que desarrolla equilibrio, coordinación y control corporal.</p>
+                <button class="btn" onclick="abrirDeporte('skateboarding')">Ver alimentación →</button>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="sin-resultados" id="sinResultados">
+        <h3>😕 No encontramos ese deporte</h3>
+        <p>Intenta escribir otro nombre.</p>
+    </div>
+
+    <!-- ESTE BOTÓN SOLO APARECE EN EL CATÁLOGO -->
+
+    <div class="zona-volver">
+        <a class="btn-volver" href="{{ url_for('opciones') }}">
+            ← Volver
+        </a>
+    </div>
+
+</section>
+
+
+<!-- INFORMACIÓN DETALLADA -->
+
+<section id="detalle">
+
+    <div class="portada">
+        <div class="emoji" id="emojiDeporte"></div>
+
+        <div>
+            <span class="etiqueta">GUÍA DE ALIMENTACIÓN</span>
+            <h2 id="tituloDeporte"></h2>
+            <p id="descripcionDeporte"></p>
+        </div>
+    </div>
+
+    <div class="informacion-grid" id="contenidoDetalle"></div>
+
+    <div class="consejo-final">
+        <h3>💙 Recomendación para tu salud</h3>
+        <p id="consejoGeneral"></p>
+    </div>
+
+    <!-- ESTE BOTÓN SOLO APARECE AL VER LA ALIMENTACIÓN -->
+
+    <div class="zona-volver">
+        <button class="btn-regresar" onclick="regresar()">
+            ← Regresar
+        </button>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <h3>💙 VIVE Y ACTÍVATE</h3>
+    <p>Alimenta tu energía y disfruta una vida activa y saludable.</p>
+    <p>© 2026 Vive y Actívate</p>
+</footer>
+
+<script>
+
+// INFORMACIÓN DE LOS DEPORTES
+
+const deportes = {
+
+    futbol:{
+        nombre:"Fútbol",
+        emoji:"⚽",
+        descripcion:"Actividad que requiere energía, resistencia, coordinación y trabajo en equipo.",
+        antes:[
+            "Avena con leche y fruta.",
+            "Pan integral con queso.",
+            "Plátano o manzana.",
+            "Arroz o pasta.",
+            "Yogur natural con cereal."
+        ],
+        despues:[
+            "Pollo con arroz y verduras.",
+            "Huevo con tortillas.",
+            "Pescado con papas.",
+            "Frijoles con queso.",
+            "Yogur natural con fruta."
+        ],
+        alimentos:[
+            "Frutas como plátano, manzana y naranja.",
+            "Verduras variadas.",
+            "Arroz, pasta, avena y tortillas.",
+            "Huevo, pollo y pescado.",
+            "Frijoles, leche y yogur."
+        ],
+        evitar:[
+            "Comidas muy abundantes justo antes de jugar.",
+            "Alimentos muy grasosos si causan pesadez.",
+            "Comidas que provoquen molestias estomacales.",
+            "Bebidas energéticas.",
+            "Entrenar sin una alimentación suficiente."
+        ],
+        bebidas:[
+            "Agua durante el día.",
+            "Agua antes de jugar.",
+            "Pequeños sorbos durante los descansos.",
+            "Agua después del partido."
+        ],
+        consejo:"El fútbol utiliza energía durante carreras y movimientos constantes. Combina carbohidratos, proteínas, frutas y verduras. Mantén una alimentación suficiente y variada."
+    },
+
+    basquetbol:{
+        nombre:"Básquetbol",
+        emoji:"🏀",
+        descripcion:"Deporte de saltos, carreras, coordinación y movimientos rápidos.",
+        antes:[
+            "Avena con leche y fruta.",
+            "Sándwich de pollo.",
+            "Pan integral con queso.",
+            "Arroz con verduras.",
+            "Plátano o manzana."
+        ],
+        despues:[
+            "Pollo con papas y verduras.",
+            "Huevo con tortillas.",
+            "Yogur natural con fruta.",
+            "Pescado con arroz.",
+            "Frijoles con queso."
+        ],
+        alimentos:[
+            "Plátano, naranja y manzana.",
+            "Arroz, avena, pasta y pan.",
+            "Pollo, pescado y huevo.",
+            "Frijoles y lentejas.",
+            "Verduras y lácteos."
+        ],
+        evitar:[
+            "Comidas muy pesadas antes de jugar.",
+            "Exceso de frituras justo antes del entrenamiento.",
+            "Comidas que provoquen malestar.",
+            "Bebidas energéticas.",
+            "Entrenar sin comer adecuadamente."
+        ],
+        bebidas:[
+            "Agua antes de jugar.",
+            "Agua durante los descansos.",
+            "Agua después del partido.",
+            "Mantener una hidratación regular."
+        ],
+        consejo:"El básquetbol combina carreras, saltos y movimientos rápidos. Los carbohidratos aportan energía y las proteínas ayudan a la recuperación. Combina diferentes grupos de alimentos."
+    },
+
+    natacion:{
+        nombre:"Natación",
+        emoji:"🏊",
+        descripcion:"Actividad acuática que necesita coordinación, resistencia y energía.",
+        antes:[
+            "Avena con plátano.",
+            "Pan integral con huevo.",
+            "Fruta fresca.",
+            "Arroz o pasta.",
+            "Yogur con cereal."
+        ],
+        despues:[
+            "Pescado con arroz.",
+            "Pollo con verduras.",
+            "Huevo con tortillas.",
+            "Frijoles con queso.",
+            "Yogur natural con fruta."
+        ],
+        alimentos:[
+            "Frutas frescas.",
+            "Verduras de distintos colores.",
+            "Avena, arroz, pasta y pan.",
+            "Pollo, pescado y huevo.",
+            "Frijoles, leche y yogur."
+        ],
+        evitar:[
+            "Comidas muy abundantes justo antes de nadar.",
+            "Alimentos que provoquen pesadez.",
+            "Comidas que causen molestias estomacales.",
+            "Bebidas energéticas.",
+            "Entrenar sin una alimentación adecuada."
+        ],
+        bebidas:[
+            "Agua antes de entrar a la alberca.",
+            "Agua durante los descansos.",
+            "Agua al terminar de nadar.",
+            "Recuerda que también pierdes líquidos al nadar."
+        ],
+        consejo:"Aunque estés dentro del agua, tu cuerpo sigue necesitando líquidos. Mantén una alimentación completa y toma agua regularmente antes y después de nadar."
+    },
+
+    boxeo:{
+        nombre:"Boxeo",
+        emoji:"🥊",
+        descripcion:"Actividad que combina coordinación, concentración, fuerza y resistencia.",
+        antes:[
+            "Avena con plátano.",
+            "Pan integral con queso.",
+            "Yogur natural con fruta.",
+            "Arroz o pasta.",
+            "Sándwich de pollo."
+        ],
+        despues:[
+            "Pollo con arroz y verduras.",
+            "Huevo con tortillas.",
+            "Pescado con papas.",
+            "Frijoles con queso.",
+            "Yogur con fruta."
+        ],
+        alimentos:[
+            "Plátano, manzana y otras frutas.",
+            "Avena, arroz, pasta y tortillas.",
+            "Pollo, huevo y pescado.",
+            "Frijoles y lentejas.",
+            "Verduras y lácteos."
+        ],
+        evitar:[
+            "Comidas muy pesadas antes de entrenar.",
+            "Alimentos fritos en exceso si causan molestias.",
+            "Comidas que provoquen malestar estomacal.",
+            "Bebidas energéticas.",
+            "Entrenar sin una alimentación suficiente."
+        ],
+        bebidas:[
+            "Agua antes de entrenar.",
+            "Agua durante los descansos.",
+            "Agua después del ejercicio.",
+            "En sesiones prolongadas puede ser necesario reponer electrolitos."
+        ],
+        consejo:"El boxeo combina movimientos rápidos y esfuerzo físico. Procura comer de manera suficiente y variada. No necesitas dejar de comer ni seguir dietas restrictivas para practicar este deporte."
+    },
+
+    taekwondo:{
+        nombre:"Taekwondo",
+        emoji:"🥋",
+        descripcion:"Arte marcial que desarrolla coordinación, concentración, equilibrio y disciplina.",
+        antes:[
+            "Plátano o manzana.",
+            "Avena con leche.",
+            "Pan integral con queso.",
+            "Yogur natural con fruta.",
+            "Arroz o pasta."
+        ],
+        despues:[
+            "Pollo con arroz.",
+            "Huevo con tortillas.",
+            "Pescado con verduras.",
+            "Frijoles con queso.",
+            "Yogur natural con fruta."
+        ],
+        alimentos:[
+            "Frutas variadas.",
+            "Verduras frescas.",
+            "Arroz, avena, pasta y tortillas.",
+            "Huevo, pollo y pescado.",
+            "Frijoles, lentejas y lácteos."
+        ],
+        evitar:[
+            "Comidas muy pesadas antes de entrenar.",
+            "Alimentos fritos en exceso si causan pesadez.",
+            "Comidas que causen molestias estomacales.",
+            "Bebidas energéticas.",
+            "Entrenar sin una alimentación suficiente."
+        ],
+        bebidas:[
+            "Agua antes de practicar.",
+            "Agua durante los descansos.",
+            "Agua al terminar.",
+            "Mantener hidratación durante el día."
+        ],
+        consejo:"El taekwondo necesita energía para realizar movimientos y ejercicios de coordinación. Una alimentación variada y suficiente favorece el bienestar y la recuperación."
+    },
+
+    voleibol:{
+        nombre:"Voleibol",
+        emoji:"🏐",
+        descripcion:"Deporte de equipo que combina saltos, coordinación, velocidad y comunicación.",
+        antes:[
+            "Avena con fruta.",
+            "Sándwich de queso.",
+            "Plátano o manzana.",
+            "Yogur con cereal.",
+            "Pan integral."
+        ],
+        despues:[
+            "Pollo con arroz.",
+            "Huevo con tortillas.",
+            "Pescado con verduras.",
+            "Frijoles con queso.",
+            "Yogur con fruta."
+        ],
+        alimentos:[
+            "Frutas frescas.",
+            "Verduras variadas.",
+            "Avena, arroz, pasta y pan.",
+            "Huevo, pollo y pescado.",
+            "Frijoles y productos lácteos."
+        ],
+        evitar:[
+            "Comidas muy abundantes antes del partido.",
+            "Alimentos que provoquen pesadez.",
+            "Comidas que causen malestar.",
+            "Bebidas energéticas.",
+            "Entrenar sin una alimentación adecuada."
+        ],
+        bebidas:[
+            "Agua antes del entrenamiento.",
+            "Agua durante los descansos.",
+            "Agua después del partido.",
+            "Mantener hidratación durante el día."
+        ],
+        consejo:"El voleibol necesita energía para saltar, desplazarse y reaccionar. Una combinación de carbohidratos, proteínas, frutas y verduras ayuda a mantener una alimentación equilibrada."
+    },
+
+    atletismo:{
+        nombre:"Atletismo",
+        emoji:"🏃",
+        descripcion:"Disciplina deportiva que incluye carreras, saltos y lanzamientos. Requiere energía, resistencia, velocidad, fuerza y coordinación.",
+        antes:[
+            "Avena con leche y fruta.",
+            "Pan integral con queso.",
+            "Plátano o manzana.",
+            "Yogur natural con cereal.",
+            "Arroz o pasta."
+        ],
+        despues:[
+            "Pollo con arroz y verduras.",
+            "Huevo con tortillas.",
+            "Pescado con papas.",
+            "Frijoles con queso.",
+            "Yogur natural con fruta."
+        ],
+        alimentos:[
+            "Frutas como plátano, naranja y manzana.",
+            "Verduras variadas.",
+            "Avena, arroz, pasta, pan y tortillas.",
+            "Huevo, pollo, pescado y carne.",
+            "Frijoles, lentejas y productos lácteos."
+        ],
+        evitar:[
+            "Comidas muy abundantes justo antes de correr.",
+            "Alimentos muy grasosos si causan pesadez.",
+            "Comidas que provoquen molestias estomacales.",
+            "Bebidas energéticas.",
+            "Saltarse comidas o seguir dietas restrictivas."
+        ],
+        bebidas:[
+            "Agua durante el día.",
+            "Agua antes de entrenar.",
+            "Pequeños sorbos durante los descansos.",
+            "Agua después de correr o practicar."
+        ],
+        consejo:"El atletismo necesita energía para correr, saltar y realizar distintos ejercicios. Los carbohidratos ayudan a proporcionar energía y las proteínas contribuyen a la recuperación muscular. Mantén una alimentación suficiente, variada y una buena hidratación."
+    },
+
+    fronton:{
+        nombre:"Frontón",
+        emoji:"🟢",
+        descripcion:"Deporte de pelota que necesita reflejos, velocidad, coordinación y concentración.",
+        antes:[
+            "Avena con leche y fruta.",
+            "Plátano o manzana.",
+            "Pan integral con queso.",
+            "Yogur natural con cereal.",
+            "Arroz o pasta."
+        ],
+        despues:[
+            "Pollo con arroz.",
+            "Huevo con verduras.",
+            "Pescado con papas.",
+            "Frijoles con tortillas.",
+            "Yogur con fruta."
+        ],
+        alimentos:[
+            "Frutas frescas.",
+            "Verduras variadas.",
+            "Arroz, avena y pasta.",
+            "Pollo, huevo y pescado.",
+            "Frijoles y lácteos."
+        ],
+        evitar:[
+            "Comidas muy abundantes antes de jugar.",
+            "Alimentos muy grasosos si causan pesadez.",
+            "Comidas que provoquen molestias.",
+            "Bebidas energéticas.",
+            "Entrenar sin una alimentación adecuada."
+        ],
+        bebidas:[
+            "Agua antes de jugar.",
+            "Agua durante los descansos.",
+            "Agua después del partido.",
+            "Mantener hidratación durante el día."
+        ],
+        consejo:"El frontón requiere rapidez y coordinación. Una alimentación variada, con carbohidratos, proteínas y verduras, ayuda a acompañar la actividad física."
+    },
+
+    skateboarding:{
+        nombre:"Skateboarding (Patineta)",
+        emoji:"🛹",
+        descripcion:"Actividad sobre patineta que desarrolla equilibrio, coordinación y control corporal.",
+        antes:[
+            "Avena con fruta.",
+            "Sándwich de queso.",
+            "Plátano o manzana.",
+            "Yogur natural.",
+            "Pan integral."
+        ],
+        despues:[
+            "Pollo con arroz.",
+            "Huevo con tortillas.",
+            "Pescado con verduras.",
+            "Frijoles con queso.",
+            "Yogur con fruta."
+        ],
+        alimentos:[
+            "Frutas frescas.",
+            "Verduras variadas.",
+            "Avena, arroz y pan.",
+            "Pollo, huevo y pescado.",
+            "Frijoles y productos lácteos."
+        ],
+        evitar:[
+            "Comidas muy abundantes justo antes de practicar.",
+            "Alimentos que causen molestias.",
+            "Entrenar sin haber comido adecuadamente.",
+            "Bebidas energéticas.",
+            "Saltarse comidas."
+        ],
+        bebidas:[
+            "Agua antes de utilizar la patineta.",
+            "Agua durante los descansos.",
+            "Agua al terminar.",
+            "Mantener una hidratación regular."
+        ],
+        consejo:"El skateboarding requiere equilibrio y coordinación. Es importante alimentarse de forma suficiente, tomar agua y utilizar equipo de protección adecuado durante la práctica."
+    }
+
+};
+
+
+// ELEMENTOS DEL HTML
+
+const lista = document.getElementById("listaDeportes");
+const buscador = document.getElementById("buscarDeporte");
+const mensaje = document.getElementById("mensaje");
+const sinResultados = document.getElementById("sinResultados");
+
+
+// NORMALIZAR TEXTO
+
+function normalizar(texto){
+    return texto.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .trim();
+}
+
+
+// BUSCAR DEPORTES
+
+function mostrarDeportes(filtro=""){
+
+    const busqueda = normalizar(filtro);
+    const tarjetas = document.querySelectorAll(".deporte");
+
+    let encontrados = 0;
+
+    tarjetas.forEach(tarjeta => {
+
+        const nombre = normalizar(tarjeta.dataset.nombre);
+        const visible = nombre.includes(busqueda);
+
+        tarjeta.style.display = visible ? "block" : "none";
+
+        if(visible){
+            encontrados++;
+        }
+    });
+
+    sinResultados.style.display =
+        encontrados === 0 ? "block" : "none";
+
+    if(filtro.trim() !== ""){
+        mensaje.textContent = encontrados > 0
+            ? "Se encontraron " + encontrados + " deporte(s)."
+            : "No encontramos ese deporte. Intenta con otro nombre.";
+    }else{
+        mensaje.textContent = "";
+    }
+}
+
+
+// BOTÓN BUSCAR
+
+function buscar(){
+    mostrarDeportes(buscador.value);
+}
+
+buscador.addEventListener("input",function(){
+    mostrarDeportes(this.value);
+});
+
+buscador.addEventListener("keydown",function(event){
+    if(event.key === "Enter"){
+        buscar();
+    }
+});
+
+
+// CREAR LISTAS DE INFORMACIÓN
+
+function crearLista(titulo,emoji,elementos,clase){
+
+    const listaHTML = elementos
+        .map(elemento => `<li>${elemento}</li>`)
+        .join("");
+
+    return `
+        <article class="info-card ${clase}">
+            <h3>${emoji} ${titulo}</h3>
+            <ul>
+                ${listaHTML}
+            </ul>
+        </article>
+    `;
+}
+
+
+// ABRIR INFORMACIÓN DEL DEPORTE
+
+function abrirDeporte(id){
+
+    const deporte = deportes[id];
+
+    if(!deporte)return;
+
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("detalle").style.display = "block";
+
+    document.getElementById("emojiDeporte").textContent =
+        deporte.emoji;
+
+    document.getElementById("tituloDeporte").textContent =
+        deporte.nombre;
+
+    document.getElementById("descripcionDeporte").textContent =
+        deporte.descripcion;
+
+    document.getElementById("contenidoDetalle").innerHTML = `
+
+        ${crearLista(
+            "Qué comer antes de practicar",
+            "🥪",
+            deporte.antes,
+            "azul"
+        )}
+
+        ${crearLista(
+            "Qué comer después de practicar",
+            "🍗",
+            deporte.despues,
+            "lila"
+        )}
+
+        ${crearLista(
+            "Alimentos recomendados",
+            "🍎",
+            deporte.alimentos,
+            "verde"
+        )}
+
+        ${crearLista(
+            "Alimentos que conviene evitar antes de practicar",
+            "🚫",
+            deporte.evitar,
+            "rosa"
+        )}
+
+        ${crearLista(
+            "Hidratación y bebidas",
+            "💧",
+            deporte.bebidas,
+            "azul"
+        )}
+
+        <article class="info-card lila amplio">
+            <h3>✨ Recomendación especial</h3>
+            <p>${deporte.consejo}</p>
+        </article>
+    `;
+
+    document.getElementById("consejoGeneral").textContent =
+        deporte.consejo;
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+// BOTÓN REGRESAR: REGRESA AL CATÁLOGO
+
+function regresar(){
+
+    document.getElementById("detalle").style.display = "none";
+    document.getElementById("inicio").style.display = "block";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+// INICIAR
+
+mostrarDeportes();
+
+</script>
+
+</body>
+</html>

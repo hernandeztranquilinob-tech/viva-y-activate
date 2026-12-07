@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #cfccd5;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor {
+    background: #dfdce4;
+    width: 100%;
+    min-height: 100vh;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* TITULOS */
+
+h1 {
+    color: #0d3fb4;
+    font-size: clamp(35px, 5vw, 55px);
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #0d10cc;
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 20px;
+}
+
+/* IMAGEN O LOGO */
+
+.logo {
+    font-size: 100px;
+    margin: 20px;
+}
+
+/* TEXTOS */
+
+p {
+    color: #1f77c5;
+    font-size: 20px;
+    margin: 15px 0;
+    max-width: 650px;
+}
+
+/* CAMPOS */
+
+input {
+    width: 100%;
+    max-width: 600px;
+    padding: 18px;
+    margin: 12px 0;
+    border: 2px solid #ebe8ef;
+    border-radius: 25px;
+    outline: none;
+    font-size: 18px;
+}
+
+/* BOTONES */
+
+button {
+    width: 100%;
+    max-width: 600px;
+    padding: 18px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 30px;
+    background: #12b1d1;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #109c30;
+}
+
+/* BOTON SECUNDARIO */
+
+.secundario {
+    background: #12b1d1;
+    color: white;
+    border: none;
+}
+
+.secundario:hover {
+    background: #109c30;
+}
+
+/* ENLACES */
+
+a {
+    color: #ea2225;
+    font-weight: bold;
+}
+
+/* FORMULARIOS */
+
+form {
+    width: 100%;
+    max-width: 600px;
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px) {
+    .contenedor {
+        padding: 25px 18px;
+    }
+
+    .logo {
+        font-size: 75px;
+    }
+
+    button {
+        font-size: 17px;
+    }
+
+    input {
+        font-size: 16px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        
+        <img src="{{ url_for('static', filename='registro.jpg') }}"
+         alt="Imagen de registro"
+         width="300">
+
+        <h2>Crear Cuenta</h2>
+
+        <p>Regístrate en Vive y Actívate</p>
+        {% if error %}
+            <p style="color:red;">{{error}}</p>
+        {% endif %}
+        <!-- ✅ Formulario que envía la información a Flask -->
+        <form method="POST">
+
+            <input
+                type="text"
+                name="nombre"
+                placeholder="Nombre completo"
+                required>
+
+            <input
+                type="email"
+                name="correo"
+                placeholder="Correo electrónico"
+                required>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Contraseña"
+                required>
+
+            <button type="submit">
+                Registrarse
+            </button>
+
+        </form>
+
+        <button class="secundario"
+                onclick="location.href='/index'">
+            Volver al inicio
+        </button>
+
+        <p>
+            ¿Ya tienes cuenta?
+            <a href="/login">Inicia sesión</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

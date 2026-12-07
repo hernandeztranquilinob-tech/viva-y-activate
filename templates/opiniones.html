@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opiniones de usuarios</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dceeff, #a9d2ff);
+            text-align: center;
+            padding: 30px 15px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .contenedor {
+            background: white;
+            width: 450px;
+            max-width: 100%;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px #1769aa40;
+        }
+
+        h1 {
+            color: #1769aa;
+        }
+
+        h2 {
+            color: #1769aa;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #69b9ed;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .estrellas {
+            direction: rtl;
+            display: flex;
+            justify-content: center;
+            font-size: 35px;
+        }
+
+        .estrellas input {
+            display: none;
+        }
+
+        .estrellas label {
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .estrellas input:checked ~ label,
+        .estrellas label:hover,
+        .estrellas label:hover ~ label {
+            color: gold;
+        }
+
+        .botones {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #258bd0;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1769aa;
+        }
+
+        .boton-omitir {
+            background: #e02424;
+        }
+
+        .boton-omitir:hover {
+            background: #b91c1c;
+        }
+
+        .opinion {
+            background: #e6f2ff;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .calificacion {
+            color: #e5a000;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #c5e0f5;
+            margin: 25px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Opiniones de usuarios</h1>
+
+    <p>Comparte tu experiencia con nosotros.</p>
+
+    <!-- FORMULARIO PARA ENVIAR OPINIÓN -->
+    <form id="formOpinion"
+          action="{{ url_for('opiniones') }}"
+          method="POST">
+
+        <input type="text"
+               name="nombre"
+               placeholder="Nombre del usuario"
+               required>
+
+        <textarea name="comentario"
+                  placeholder="Escribe tu opinión..."
+                  required></textarea>
+
+        <h3>Califica nuestro servicio</h3>
+
+        <div class="estrellas">
+
+            <input type="radio" id="estrella5"
+                   name="estrellas" value="5" required>
+            <label for="estrella5">★</label>
+
+            <input type="radio" id="estrella4"
+                   name="estrellas" value="4">
+            <label for="estrella4">★</label>
+
+            <input type="radio" id="estrella3"
+                   name="estrellas" value="3">
+            <label for="estrella3">★</label>
+
+            <input type="radio" id="estrella2"
+                   name="estrellas" value="2">
+            <label for="estrella2">★</label>
+
+            <input type="radio" id="estrella1"
+                   name="estrellas" value="1">
+            <label for="estrella1">★</label>
+
+        </div>
+
+        <div class="botones">
+
+            <button type="submit">
+                Enviar opinión
+            </button>
+
+            <button type="button"
+                    class="boton-omitir"
+                    onclick="omitir()">
+                Omitir
+            </button>
+
+        </div>
+
+    </form>
+
+    <hr>
+
+    <h2>Opiniones de nuestros usuarios</h2>
+
+    {% for opinion in opiniones %}
+
+        <div class="opinion">
+
+            <strong>{{ opinion[1] }}</strong>
+
+            <p>{{ opinion[2] }}</p>
+
+            <div class="calificacion">
+
+                {% for i in range(opinion[3]) %}
+                    ★
+                {% endfor %}
+
+                {% for i in range(5 - opinion[3]) %}
+                    ☆
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <p>Aún no hay opiniones registradas.</p>
+
+    {% endfor %}
+
+</div>
+
+<script>
+
+    // ENVIAR OPINIÓN
+    document.getElementById("formOpinion").addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const formulario = this;
+
+        if (!formulario.reportValidity()) {
+            return;
+        }
+
+        alert("¡Gracias por tu opinión!");
+
+        formulario.submit();
+
+    });
+
+
+    // OMITIR OPINIÓN
+    function omitir() {
+
+        window.location.href = "{{ url_for('atencion') }}";
+
+    }
+
+</script>
+
+</body>
+</html>

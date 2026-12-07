@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mi perfil | Vive y Actívate</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --azul:#69b9ed;
+    --azul2:#3188c7;
+    --oscuro:#245d8d;
+    --fondo:#eff7ff;
+    --lila:#b9a9eb;
+    --rosa:#f3a8cf;
+    --verde:#68b99a;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    font-family:'Nunito',sans-serif;
+    background:var(--fondo);
+    color:var(--oscuro);
+    padding:18px;
+}
+
+.contenedor {
+    max-width:1100px;
+    margin:auto;
+}
+
+/* BOTÓN VOLVER A OPCIONES */
+
+.barra-volver {
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.boton-volver {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    background:linear-gradient(135deg,#3188c7,#69b9ed);
+    color:white;
+    padding:12px 23px;
+    border-radius:14px;
+    border:none;
+    text-decoration:none;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:900;
+    box-shadow:0 4px 12px #3188c733;
+    transition:all .25s ease;
+}
+
+.boton-volver:hover {
+    background:linear-gradient(135deg,#245d8d,#3188c7);
+    transform:translateX(-4px);
+    box-shadow:0 6px 15px #3188c744;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    background:linear-gradient(120deg,#69b9ed,#b9a9eb);
+    color:white;
+    padding:30px;
+    border-radius:24px;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.encabezado h1 {
+    font-size:30px;
+    font-weight:900;
+}
+
+.encabezado p {
+    margin-top:5px;
+}
+
+.tarjeta {
+    background:white;
+    border-radius:20px;
+    padding:22px;
+    margin-bottom:18px;
+    box-shadow:0 5px 18px #245d8d12;
+}
+
+h2 {
+    font-size:21px;
+    margin-bottom:12px;
+}
+
+h3 {
+    margin-bottom:10px;
+}
+
+p {
+    line-height:1.6;
+}
+
+label {
+    display:block;
+    font-weight:700;
+    margin-top:10px;
+}
+
+button {
+    border:none;
+    background:var(--azul2);
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    font-family:inherit;
+    font-weight:800;
+    cursor:pointer;
+    margin:5px 3px;
+    transition:.2s;
+}
+
+button:hover {
+    opacity:.88;
+    transform:translateY(-2px);
+}
+
+button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.boton-lila {
+    background:var(--lila);
+    color:#253d75;
+}
+
+.boton-rosa {
+    background:var(--rosa);
+    color:#713c63;
+}
+
+.boton-verde {
+    background:var(--verde);
+}
+
+input,select,textarea {
+    width:100%;
+    padding:12px;
+    border:1px solid #c9dff1;
+    border-radius:12px;
+    font-family:inherit;
+    font-size:15px;
+    margin:7px 0;
+    background:white;
+    color:var(--oscuro);
+}
+
+input[type="file"] {
+    border:none;
+}
+
+textarea {
+    min-height:100px;
+    resize:vertical;
+}
+
+/* PERFIL PERSONAL */
+
+.perfil-superior {
+    display:flex;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.contenedor-foto {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.foto {
+    width:145px;
+    height:145px;
+    min-width:145px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid #69b9ed;
+    background:#eff7ff;
+}
+
+.datos-perfil {
+    flex:1;
+    min-width:220px;
+}
+
+.datos-perfil label {
+    margin-top:5px;
+}
+
+.datos-perfil input {
+    min-height:48px;
+}
+
+.bloque-meta {
+    margin-top:25px;
+}
+
+.bloque-meta textarea {
+    min-height:110px;
+}
+
+/* DEPORTES */
+
+.panel-deportes {
+    display:none;
+    background:#f6faff;
+    border:1px solid #d9eafa;
+    border-radius:16px;
+    padding:18px;
+    margin-top:15px;
+}
+
+.lista-deportes {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.opcion {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#eff7ff;
+    border:1px solid #c8e3f8;
+    border-radius:12px;
+    padding:10px 13px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.deporte {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#eff7ff;
+    border:1px solid #c8e3f8;
+    border-radius:13px;
+    padding:10px 12px;
+    font-weight:800;
+}
+
+.eliminar {
+    background:#f5a9c7;
+    color:#713c63;
+    padding:7px 11px;
+    margin:0;
+}
+
+/* INFORMACIÓN DEPORTIVA */
+
+.botones-consulta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:12px 0;
+}
+
+.botones-consulta button {
+    flex:1;
+    min-width:140px;
+}
+
+.resultado {
+    display:none;
+    background:#f6faff;
+    border:1px solid #d7e9f8;
+    border-radius:16px;
+    padding:18px;
+    margin-top:15px;
+}
+
+.resultado h3 {
+    color:var(--azul2);
+}
+
+.lista-info {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;
+    margin-top:15px;
+}
+
+.info-item {
+    background:white;
+    border-radius:13px;
+    padding:15px;
+    line-height:1.5;
+}
+
+/* HORARIO DEPORTIVO */
+
+.horario {
+    background:#f6faff;
+    border:1px solid #d9eafa;
+    padding:22px;
+    border-radius:18px;
+    margin-top:15px;
+}
+
+.dias-semana {
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:12px;
+    margin-top:25px;
+}
+
+.dia-opcion {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:13px 8px;
+    border:1px solid #d9eafa;
+    border-radius:15px;
+    background:white;
+    cursor:pointer;
+    font-weight:800;
+    margin:0;
+    transition:.2s;
+}
+
+.dia-opcion input {
+    width:19px;
+    height:19px;
+    margin:0;
+    accent-color:#1599bd;
+    cursor:pointer;
+}
+
+.dia-opcion:has(input:checked) {
+    background:#e5f4fc;
+    border:1px solid #3188c7;
+    color:#245d8d;
+}
+
+.seccion-hora {
+    margin-top:30px;
+}
+
+.seccion-hora label {
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+.hora-deportiva {
+    width:100%;
+    max-width:100%;
+    min-height:55px;
+    font-size:17px;
+    padding:13px;
+    cursor:pointer;
+}
+
+.resumen-horario {
+    background:#f0f8ff;
+    border:1px solid #d9eafa;
+    border-radius:14px;
+    padding:16px;
+    margin-top:20px;
+    display:none;
+    line-height:1.9;
+}
+
+.resumen-horario strong {
+    color:#245d8d;
+}
+
+.resumen-horario p {
+    margin:3px 0;
+}
+
+.confirmar-horario {
+    margin-top:22px;
+    padding:15px 25px;
+    font-size:16px;
+    background:#119bb9;
+    border-radius:14px;
+}
+
+.estado-horario {
+    margin-top:15px;
+    font-weight:800;
+    color:#318c69;
+}
+
+/* VENTANA DE CONFIRMACIÓN */
+
+.modal-fondo {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.48);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:9999;
+}
+
+.modal-fondo.activo {
+    display:flex;
+}
+
+.modal {
+    background:linear-gradient(135deg,#fff2e9,#ffe1ec);
+    width:100%;
+    max-width:600px;
+    border-radius:28px;
+    padding:35px 25px;
+    text-align:center;
+    box-shadow:0 10px 35px #0002;
+    animation:aparecer .3s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity:0;
+        transform:scale(.9);
+    }
+    to {
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.modal h2 {
+    font-size:27px;
+    margin-bottom:20px;
+    color:#45677a;
+}
+
+.modal p {
+    font-size:17px;
+    margin-bottom:25px;
+    color:#71808c;
+}
+
+.modal-botones {
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.modal-botones button {
+    min-width:145px;
+    padding:15px 20px;
+    font-size:16px;
+}
+
+.modal-confirmar {
+    background:#22a9c5;
+}
+
+.modal-rechazar {
+    background:#f19bb7;
+    color:#713c63;
+}
+
+/* NOTIFICACIONES Y GUARDAR */
+
+.estado {
+    font-weight:800;
+    margin-top:12px;
+    color:var(--azul2);
+}
+
+.ayuda {
+    font-size:13px;
+    color:#6689a6;
+    margin-top:5px;
+}
+
+.pie {
+    text-align:center;
+    padding:25px;
+    color:#6c9dc5;
+    font-weight:800;
+}
+
+@media(max-width:800px) {
+    .dias-semana {
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:600px) {
+    body {
+        padding:10px;
+    }
+
+    .barra-volver {
+        margin-bottom:15px;
+    }
+
+    .boton-volver {
+        padding:11px 18px;
+        font-size:14px;
+    }
+
+    .encabezado {
+        padding:22px;
+    }
+
+    .encabezado h1 {
+        font-size:24px;
+    }
+
+    .tarjeta {
+        padding:16px;
+    }
+
+    .foto {
+        width:115px;
+        height:115px;
+        min-width:115px;
+    }
+
+    .dias-semana {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:9px;
+    }
+
+    .dia-opcion {
+        padding:12px 5px;
+        font-size:14px;
+    }
+
+    .modal {
+        padding:28px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<!-- BOTÓN VOLVER A OPCIONES -->
+
+<div class="barra-volver">
+    <a href="{{ url_for('opciones') }}" class="boton-volver">
+        <span>←</span>
+        <span>Volver a opciones</span>
+    </a>
+</div>
+
+<header class="encabezado">
+    <h1>💙 VIVE Y ACTÍVATE</h1>
+    <p>Mi perfil deportivo</p>
+</header>
+
+<!-- PERFIL PERSONAL Y FOTOGRAFÍA -->
+
+<section class="tarjeta">
+    <h2>👤 Mi información personal</h2>
+
+    <div class="perfil-superior">
+        <div class="contenedor-foto">
+            <img
+                id="fotoPerfil"
+                class="foto"
+                src="https://placehold.co/150x150/eaf5ff/3188c7?text=Mi+foto"
+                alt="Mi fotografía"
+            >
+
+            <input
+                type="file"
+                id="archivoFoto"
+                accept="image/png,image/jpeg,image/webp"
+                style="display:none"
+                onchange="subirFoto()"
+            >
+
+            <button type="button"
+                    onclick="document.getElementById('archivoFoto').click()">
+                📷 Cambiar foto
+            </button>
+        </div>
+
+        <div class="datos-perfil">
+            <label for="nombre">Nombre de usuario</label>
+            <input
+                type="text"
+                id="nombre"
+                value="{{ nombre_usuario }}"
+                readonly
+            >
+        </div>
+    </div>
+
+    <div class="bloque-meta">
+        <h3>💙 Recuerda tu meta</h3>
+        <textarea
+            id="meta"
+            readonly
+            disabled
+            placeholder="Tu meta aparecerá aquí"
+        >{{ meta_usuario }}</textarea>
+    </div>
+</section>
+
+<!-- DEPORTES FAVORITOS -->
+
+<section class="tarjeta">
+    <h2>🏅 Mis deportes favoritos</h2>
+
+    <p>
+        Puedes agregar varios deportes al mismo tiempo.
+        Selecciona todos los que te gusten.
+    </p>
+
+    <button type="button" onclick="abrirDeportes()">
+        + Agregar deportes
+    </button>
+
+    <div class="panel-deportes" id="panelDeportes">
+        <h3>Selecciona tus deportes:</h3>
+
+        <div class="lista-deportes" id="opcionesDeportes"></div>
+
+        <button type="button" onclick="agregarSeleccionados()">
+            Agregar seleccionados
+        </button>
+
+        <button type="button"
+                class="boton-lila"
+                onclick="cerrarDeportes()">
+            Cerrar
+        </button>
+    </div>
+
+    <h3 style="margin-top:20px">Mis deportes agregados:</h3>
+    <div class="lista-deportes" id="listaDeportes"></div>
+</section>
+
+<!-- INFORMACIÓN DEPORTIVA -->
+
+<section class="tarjeta">
+    <h2>📚 Información de mis deportes</h2>
+
+    <p>
+        Selecciona un deporte para consultar sus recomendaciones.
+    </p>
+
+    <select id="deporteConsulta" onchange="cambiarDeporte()">
+        <option value="">Selecciona un deporte</option>
+    </select>
+
+    <div id="opcionesConsulta" style="display:none">
+        <div class="botones-consulta">
+            <button type="button"
+                    onclick="mostrarInformacion('calentamiento')">
+                🔥 Ver calentamientos
+            </button>
+
+            <button type="button"
+                    class="boton-lila"
+                    onclick="mostrarInformacion('comida')">
+                🥗 Ver comida
+            </button>
+
+            <button type="button"
+                    class="boton-rosa"
+                    onclick="mostrarInformacion('hidratacion')">
+                💧 Ver hidratación
+            </button>
+        </div>
+
+        <div id="resultado" class="resultado"></div>
+    </div>
+</section>
+
+<!-- HORARIO DEPORTIVO -->
+
+<section class="tarjeta">
+    <h2>⏰ Mi horario deportivo</h2>
+
+    <p>
+        Selecciona los días en los que deseas realizar actividad física.
+    </p>
+
+    <div class="horario">
+        <div class="dias-semana">
+            <label class="dia-opcion">
+                <input type="checkbox" value="Lunes" class="dia-check">
+                Lunes
+            </label>
+
+            <label class="dia-opcion">
+                <input type="checkbox" value="Martes" class="dia-check">
+                Martes
+            </label>
+
+            <label class="dia-opcion">
+                <input type="checkbox" value="Miércoles" class="dia-check">
+                Miércoles
+            </label>
+
+            <label class="dia-opcion">
+                <input type="checkbox" value="Jueves" class="dia-check">
+                Jueves
+            </label>
+
+            <label class="dia-opcion">
+                <input type="checkbox" value="Viernes" class="dia-check">
+                Viernes
+            </label>
+
+            <label class="dia-opcion">
+                <input type="checkbox" value="Sábado" class="dia-check">
+                Sábado
+            </label>
+
+            <label class="dia-opcion">
+                <input type="checkbox" value="Domingo" class="dia-check">
+                Domingo
+            </label>
+        </div>
+
+        <div class="seccion-hora">
+            <label for="horaDeportiva">
+                Selecciona tu hora:
+            </label>
+
+            <input
+                type="time"
+                id="horaDeportiva"
+                class="hora-deportiva"
+            >
+        </div>
+
+        <div class="resumen-horario" id="resumenHorario">
+            <p>
+                <strong>Días:</strong>
+                <span id="diasElegidos"></span>
+            </p>
+
+            <p>
+                <strong>Hora:</strong>
+                <span id="horaElegida"></span>
+            </p>
+        </div>
+
+        <button
+            type="button"
+            class="confirmar-horario"
+            onclick="confirmarHorario()"
+        >
+            Confirmar horario
+        </button>
+
+        <p class="estado-horario" id="estadoHorario">
+            Todavía no has confirmado tu horario.
+        </p>
+    </div>
+</section>
+
+<!-- MODAL HORARIO CONFIRMADO -->
+
+<div class="modal-fondo" id="modalHorario">
+    <div class="modal">
+        <h2>¡Horario confirmado!</h2>
+
+        <p>
+            ¿Deseas recibir notificaciones para recordar tu
+            horario deportivo?
+        </p>
+
+        <div class="modal-botones">
+            <button
+                type="button"
+                class="modal-confirmar"
+                onclick="aceptarNotificaciones()"
+            >
+                Confirmar
+            </button>
+
+            <button
+                type="button"
+                class="modal-rechazar"
+                onclick="rechazarNotificaciones()"
+            >
+                Rechazar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFICACIONES -->
+
+<section class="tarjeta">
+    <h2>🔔 Recordatorios y notificaciones</h2>
+
+    <p id="estadoNotificaciones" class="estado">
+        Puedes activar tus recordatorios cuando confirmes tu horario.
+    </p>
+
+    <p class="ayuda">
+        Los recordatorios funcionan mientras la página permanece
+        abierta. El navegador también debe permitir las notificaciones.
+    </p>
+</section>
+
+<!-- GUARDAR PERFIL -->
+
+<section class="tarjeta" style="text-align:center">
+    <h2>💾 Guardar mis elecciones</h2>
+
+    <p>Guarda los cambios realizados en tu perfil.</p>
+
+    <button type="button" onclick="guardarPerfil()">
+        ✓ Guardar mi perfil
+    </button>
+
+    <p id="mensaje" class="estado" aria-live="polite"></p>
+</section>
+
+<footer class="pie">
+    💙 Vive y Actívate | ¡Cada día es una nueva oportunidad!
+</footer>
+
+</div>
+
+<script>
+
+// DEPORTES DISPONIBLES
+
+const todosLosDeportes = [
+    "Fútbol",
+    "Básquetbol",
+    "Boxeo",
+    "Natación",
+    "Taekwondo",
+    "Voleibol",
+    "Frontón",
+    "Gimnasia",
+    "Patineta"
+];
+
+// INFORMACIÓN DE LOS DEPORTES
+
+const informacion = {
+
+"Fútbol": {
+    calentamiento: [
+        "Caminar y trotar suavemente.",
+        "Realizar movilidad de tobillos, rodillas y cadera.",
+        "Hacer desplazamientos laterales.",
+        "Practicar pases suaves con el balón."
+    ],
+    comida: [
+        "Frutas variadas.",
+        "Avena y cereales.",
+        "Arroz, pasta o tortillas.",
+        "Huevo, pollo, frijoles y verduras."
+    ],
+    hidratacion: [
+        "Tomar agua durante el día.",
+        "Beber agua antes de comenzar.",
+        "Hidratarse durante los descansos.",
+        "Tomar agua después de jugar."
+    ]
+},
+
+"Básquetbol": {
+    calentamiento: [
+        "Caminar y trotar suavemente.",
+        "Mover hombros y muñecas.",
+        "Realizar desplazamientos laterales.",
+        "Practicar pases y botes suaves."
+    ],
+    comida: [
+        "Frutas como plátano y manzana.",
+        "Avena y cereales.",
+        "Arroz y pasta.",
+        "Huevo, pollo y verduras."
+    ],
+    hidratacion: [
+        "Beber agua durante el día.",
+        "Tomar agua antes de jugar.",
+        "Hidratarse durante las pausas.",
+        "Tomar agua al terminar."
+    ]
+},
+
+"Boxeo": {
+    calentamiento: [
+        "Caminar y trotar suavemente.",
+        "Realizar movilidad de hombros y muñecas.",
+        "Mover los brazos de forma controlada.",
+        "Practicar desplazamientos ligeros."
+    ],
+    comida: [
+        "Frutas frescas.",
+        "Avena y cereales.",
+        "Arroz, pasta o tortillas.",
+        "Huevo, pollo y verduras."
+    ],
+    hidratacion: [
+        "Tomar agua durante el día.",
+        "Beber agua antes de practicar.",
+        "Hacer pausas para hidratarse.",
+        "Tomar agua después de la actividad."
+    ]
+},
+
+"Natación": {
+    calentamiento: [
+        "Caminar suavemente.",
+        "Realizar movilidad de hombros y brazos.",
+        "Mover suavemente cuello y espalda.",
+        "Prepararse con ejercicios suaves antes de entrar al agua."
+    ],
+    comida: [
+        "Frutas frescas.",
+        "Avena y cereales.",
+        "Arroz o pasta.",
+        "Huevo, pollo y verduras."
+    ],
+    hidratacion: [
+        "Tomar agua antes de nadar.",
+        "Hidratarse durante las pausas.",
+        "Beber agua al salir de la alberca.",
+        "Mantener una hidratación adecuada durante el día."
+    ]
+},
+
+"Taekwondo": {
+    calentamiento: [
+        "Caminar y trotar suavemente.",
+        "Mover cadera y tobillos.",
+        "Realizar movimientos controlados de piernas.",
+        "Practicar coordinación de manera suave."
+    ],
+    comida: [
+        "Frutas variadas.",
+        "Avena y cereales.",
+        "Arroz, pasta o tortillas.",
+        "Legumbres, huevo y verduras."
+    ],
+    hidratacion: [
+        "Tomar agua durante el día.",
+        "Beber agua antes de practicar.",
+        "Hidratarse durante los descansos.",
+        "Tomar agua al finalizar."
+    ]
+},
+
+"Voleibol": {
+    calentamiento: [
+        "Caminar y trotar suavemente.",
+        "Mover hombros y muñecas.",
+        "Realizar desplazamientos laterales.",
+        "Practicar pases suaves."
+    ],
+    comida: [
+        "Frutas frescas.",
+        "Avena y cereales.",
+        "Arroz o pasta.",
+        "Huevo, pollo y verduras."
+    ],
+    hidratacion: [
+        "Tomar agua antes de jugar.",
+        "Beber agua durante los descansos.",
+        "Hidratarse al terminar.",
+        "Mantener agua disponible durante la actividad."
+    ]
+},
+
+"Frontón": {
+    calentamiento: [
+        "Caminar y trotar suavemente.",
+        "Mover hombros y muñecas.",
+        "Realizar movilidad de tobillos y rodillas.",
+        "Practicar desplazamientos suaves."
+    ],
+    comida: [
+        "Frutas variadas.",
+        "Avena y cereales.",
+        "Arroz y tortillas.",
+        "Huevo, pollo y verduras."
+    ],
+    hidratacion: [
+        "Tomar agua antes de jugar.",
+        "Beber agua durante las pausas.",
+        "Hidratarse después de jugar.",
+        "Mantener agua disponible."
+    ]
+},
+
+"Gimnasia": {
+    calentamiento: [
+        "Caminar suavemente.",
+        "Mover brazos y hombros.",
+        "Realizar movilidad de tobillos y cadera.",
+        "Practicar coordinación con movimientos suaves."
+    ],
+    comida: [
+        "Frutas frescas.",
+        "Avena y cereales.",
+        "Arroz, pasta o tortillas.",
+        "Huevo, legumbres y verduras."
+    ],
+    hidratacion: [
+        "Tomar agua durante el día.",
+        "Beber agua antes de practicar.",
+        "Hidratarse durante las pausas.",
+        "Tomar agua al finalizar."
+    ]
+},
+
+"Patineta": {
+    calentamiento: [
+        "Caminar suavemente.",
+        "Mover tobillos y rodillas.",
+        "Realizar movilidad de cadera y hombros.",
+        "Practicar equilibrio de manera controlada."
+    ],
+    comida: [
+        "Frutas variadas.",
+        "Avena y cereales.",
+        "Arroz o pasta.",
+        "Huevo, pollo y verduras."
+    ],
+    hidratacion: [
+        "Tomar agua antes de salir.",
+        "Hidratarse durante los descansos.",
+        "Beber agua al terminar.",
+        "Mantener agua disponible durante la actividad."
+    ]
+}
+
+};
+
+// DATOS DEL PERFIL
+
+let perfil = {
+    nombre:"",
+    meta:"",
+    deportes:[],
+    horarios:[],
+    foto:"",
+    notificaciones:false
+};
+
+let notificacionesActivas = false;
+let horarioConfirmado = false;
+let avisosEnviados = new Set();
+
+// DEPORTES
+
+function abrirDeportes() {
+    const panel = document.getElementById("panelDeportes");
+    const opciones = document.getElementById("opcionesDeportes");
+
+    opciones.innerHTML = "";
+
+    todosLosDeportes.forEach(deporte => {
+        const label = document.createElement("label");
+        label.className = "opcion";
+
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.value = deporte;
+        check.checked = perfil.deportes.includes(deporte);
+
+        label.append(check, document.createTextNode(deporte));
+        opciones.appendChild(label);
+    });
+
+    panel.style.display = "block";
+}
+
+function cerrarDeportes() {
+    document.getElementById("panelDeportes").style.display = "none";
+}
+
+function agregarSeleccionados() {
+    const checks = document.querySelectorAll(
+        "#opcionesDeportes input:checked"
+    );
+
+    if (checks.length === 0) {
+        alert("Selecciona al menos un deporte.");
+        return;
+    }
+
+    checks.forEach(check => {
+        if (!perfil.deportes.includes(check.value)) {
+            perfil.deportes.push(check.value);
+        }
+    });
+
+    actualizarDeportes();
+    cerrarDeportes();
+}
+
+function actualizarDeportes() {
+    const lista = document.getElementById("listaDeportes");
+    const consulta = document.getElementById("deporteConsulta");
+
+    const anterior = consulta.value;
+
+    lista.innerHTML = "";
+    consulta.innerHTML =
+        '<option value="">Selecciona un deporte</option>';
+
+    perfil.deportes.forEach(deporte => {
+        const elemento = document.createElement("div");
+        elemento.className = "deporte";
+
+        const nombre = document.createElement("span");
+        nombre.textContent = "🏅 " + deporte;
+
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "eliminar";
+        boton.textContent = "✕";
+        boton.onclick = () => eliminarDeporte(deporte);
+
+        elemento.append(nombre, boton);
+        lista.appendChild(elemento);
+
+        const opcion = document.createElement("option");
+        opcion.value = deporte;
+        opcion.textContent = deporte;
+        consulta.appendChild(opcion);
+    });
+
+    if (perfil.deportes.length === 0) {
+        lista.textContent = "Todavía no agregas deportes.";
+    }
+
+    consulta.value = perfil.deportes.includes(anterior)
+        ? anterior
+        : "";
+
+    cambiarDeporte();
+}
+
+function eliminarDeporte(deporte) {
+    perfil.deportes = perfil.deportes.filter(d => d !== deporte);
+    actualizarDeportes();
+}
+
+// CONSULTAR INFORMACIÓN DEPORTIVA
+
+function cambiarDeporte() {
+    const deporte = document.getElementById("deporteConsulta").value;
+
+    document.getElementById("opcionesConsulta").style.display =
+        deporte ? "block" : "none";
+
+    document.getElementById("resultado").style.display = "none";
+}
+
+function mostrarInformacion(tipo) {
+    const deporte = document.getElementById("deporteConsulta").value;
+
+    if (!deporte || !informacion[deporte]) {
+        alert("Selecciona un deporte primero.");
+        return;
+    }
+
+    const datos = informacion[deporte][tipo];
+
+    const titulos = {
+        calentamiento:"🔥 Calentamientos",
+        comida:"🥗 Alimentación deportiva",
+        hidratacion:"💧 Hidratación"
+    };
+
+    const resultado = document.getElementById("resultado");
+    resultado.innerHTML = "";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = titulos[tipo] + " de " + deporte;
+
+    const descripcion = document.createElement("p");
+    descripcion.textContent =
+        "Recomendaciones generales para tu actividad deportiva.";
+
+    const lista = document.createElement("div");
+    lista.className = "lista-info";
+
+    datos.forEach((dato, indice) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "info-item";
+
+        const subtitulo = document.createElement("strong");
+        subtitulo.textContent = "Información " + (indice + 1);
+
+        const contenido = document.createElement("p");
+        contenido.textContent = dato;
+
+        tarjeta.append(subtitulo, contenido);
+        lista.appendChild(tarjeta);
+    });
+
+    resultado.append(titulo, descripcion, lista);
+    resultado.style.display = "block";
+}
+
+// HORARIO: SELECCIONAR DÍAS
+
+const diasChecks = document.querySelectorAll(".dia-check");
+const horaDeportiva = document.getElementById("horaDeportiva");
+
+diasChecks.forEach(check => {
+    check.addEventListener("change", actualizarResumen);
+});
+
+horaDeportiva.addEventListener("change", actualizarResumen);
+
+function obtenerDiasSeleccionados() {
+    return Array.from(diasChecks)
+        .filter(check => check.checked)
+        .map(check => check.value);
+}
+
+// MOSTRAR RESUMEN
+
+function actualizarResumen() {
+    const dias = obtenerDiasSeleccionados();
+    const hora = horaDeportiva.value;
+
+    const resumen = document.getElementById("resumenHorario");
+
+    if (dias.length > 0 && hora) {
+        document.getElementById("diasElegidos").textContent =
+            dias.join(", ");
+
+        document.getElementById("horaElegida").textContent = hora;
+        resumen.style.display = "block";
+    } else {
+        resumen.style.display = "none";
+    }
+
+    horarioConfirmado = false;
+
+    document.getElementById("estadoHorario").textContent =
+        "Todavía no has confirmado tu horario.";
+
+    document.getElementById("estadoHorario").style.color = "#318c69";
+}
+
+// CONFIRMAR HORARIO
+
+function confirmarHorario() {
+    const dias = obtenerDiasSeleccionados();
+    const hora = horaDeportiva.value;
+
+    if (dias.length === 0) {
+        alert("Selecciona al menos un día de la semana.");
+        return;
+    }
+
+    if (!hora) {
+        alert("Selecciona la hora de tu actividad.");
+        return;
+    }
+
+    actualizarResumen();
+
+    document.getElementById("modalHorario")
+        .classList.add("activo");
+}
+
+// GUARDAR LOS HORARIOS ELEGIDOS
+
+function crearHorarios() {
+    const dias = obtenerDiasSeleccionados();
+    const hora = horaDeportiva.value;
+
+    perfil.horarios = dias.map(dia => ({
+        dia:dia,
+        hora:hora,
+        actividad:"Actividad deportiva",
+        confirmado:true
+    }));
+}
+
+// ACEPTAR NOTIFICACIONES
+
+async function aceptarNotificaciones() {
+    crearHorarios();
+    horarioConfirmado = true;
+
+    document.getElementById("modalHorario")
+        .classList.remove("activo");
+
+    if (!("Notification" in window)) {
+        notificacionesActivas = false;
+
+        document.getElementById("estadoNotificaciones").textContent =
+            "Tu navegador no permite recibir notificaciones. Tu horario quedó confirmado.";
+
+        actualizarEstadoHorario();
+        return;
+    }
+
+    if (!window.isSecureContext) {
+        notificacionesActivas = false;
+
+        document.getElementById("estadoNotificaciones").textContent =
+            "Tu horario está confirmado. Para activar notificaciones necesitas abrir la página desde localhost o HTTPS.";
+
+        actualizarEstadoHorario();
+        return;
+    }
+
+    try {
+        const permiso = await Notification.requestPermission();
+
+        if (permiso === "granted") {
+            notificacionesActivas = true;
+
+            document.getElementById("estadoNotificaciones").textContent =
+                "💙 ¡Notificaciones activadas correctamente!";
+
+            new Notification("Vive y Actívate", {
+                body:"¡Tu horario deportivo está confirmado!"
+            });
+        } else {
+            notificacionesActivas = false;
+
+            document.getElementById("estadoNotificaciones").textContent =
+                "Tu horario está confirmado, pero no activaste las notificaciones.";
+        }
+    } catch(error) {
+        notificacionesActivas = false;
+
+        document.getElementById("estadoNotificaciones").textContent =
+            "Tu horario está confirmado, pero no se pudieron activar las notificaciones.";
+    }
+
+    actualizarEstadoHorario();
+}
+
+// RECHAZAR NOTIFICACIONES
+
+function rechazarNotificaciones() {
+    crearHorarios();
+
+    horarioConfirmado = true;
+    notificacionesActivas = false;
+
+    document.getElementById("modalHorario")
+        .classList.remove("activo");
+
+    document.getElementById("estadoNotificaciones").textContent =
+        "Has rechazado las notificaciones. Tu horario deportivo sigue confirmado.";
+
+    actualizarEstadoHorario();
+}
+
+// MOSTRAR ESTADO DEL HORARIO
+
+function actualizarEstadoHorario() {
+    const dias = obtenerDiasSeleccionados();
+    const hora = horaDeportiva.value;
+
+    document.getElementById("estadoHorario").textContent =
+        "✓ ¡Horario confirmado! Días: " +
+        dias.join(", ") +
+        " | Hora: " + hora;
+
+    document.getElementById("estadoHorario").style.color = "#318c69";
+}
+
+// COMPROBAR NOTIFICACIONES
+
+function revisarNotificaciones() {
+    if (!notificacionesActivas || !horarioConfirmado) return;
+    if (!("Notification" in window)) return;
+    if (Notification.permission !== "granted") return;
+
+    const ahora = new Date();
+
+    const dias = [
+        "Domingo",
+        "Lunes",
+        "Martes",
+        "Miércoles",
+        "Jueves",
+        "Viernes",
+        "Sábado"
+    ];
+
+    const diaActual = dias[ahora.getDay()];
+
+    const horaActual =
+        String(ahora.getHours()).padStart(2,"0") +
+        ":" +
+        String(ahora.getMinutes()).padStart(2,"0");
+
+    perfil.horarios.forEach(horario => {
+        if (
+            horario.confirmado &&
+            horario.dia === diaActual &&
+            horario.hora === horaActual
+        ) {
+            const clave =
+                ahora.toDateString() + "-" +
+                horario.dia + "-" +
+                horario.hora;
+
+            if (!avisosEnviados.has(clave)) {
+                avisosEnviados.add(clave);
+
+                new Notification("⏰ ¡Es hora de activarte!", {
+                    body:
+                        "Llegó la hora de realizar tu actividad deportiva. ¡Vamos a movernos!",
+                    tag:clave
+                });
+            }
+        }
+    });
+}
+
+setInterval(revisarNotificaciones,15000);
+
+// GUARDAR PERFIL EN FLASK
+
+async function guardarPerfil() {
+    const nombre = document.getElementById("nombre").value.trim();
+
+    if (!nombre) {
+        alert("No se encontró el nombre de usuario.");
+        return;
+    }
+
+    if (perfil.deportes.length === 0) {
+        alert("Agrega al menos un deporte favorito.");
+        return;
+    }
+
+    if (!horarioConfirmado || perfil.horarios.length === 0) {
+        alert("Primero debes confirmar tu horario deportivo.");
+        return;
+    }
+
+    const datos = {
+        deportes:perfil.deportes,
+        horarios:perfil.horarios,
+        notificaciones:notificacionesActivas
+    };
+
+    const mensaje = document.getElementById("mensaje");
+    mensaje.textContent = "Guardando tu perfil...";
+
+    try {
+        const respuesta = await fetch("/api/perfil", {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify(datos)
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(
+                resultado.error || "No se pudo guardar."
+            );
+        }
+
+        perfil.nombre = nombre;
+        perfil.notificaciones = notificacionesActivas;
+
+        mensaje.textContent =
+            "💙 ¡Tu perfil se guardó correctamente!";
+    } catch(error) {
+        mensaje.textContent =
+            error.message ||
+            "No se pudo conectar con el servidor.";
+    }
+}
+
+// CAMBIAR Y GUARDAR FOTOGRAFÍA
+
+async function subirFoto() {
+    const archivo = document.getElementById("archivoFoto").files[0];
+
+    if (!archivo) return;
+
+    const tiposPermitidos = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!tiposPermitidos.includes(archivo.type)) {
+        alert("Selecciona una imagen JPG, PNG o WEBP.");
+        document.getElementById("archivoFoto").value = "";
+        return;
+    }
+
+    if (archivo.size > 5 * 1024 * 1024) {
+        alert("La fotografía no debe superar los 5 MB.");
+        document.getElementById("archivoFoto").value = "";
+        return;
+    }
+
+    const foto = document.getElementById("fotoPerfil");
+    const fotoAnterior = foto.src;
+
+    const lector = new FileReader();
+
+    lector.onload = function(e) {
+        foto.src = e.target.result;
+    };
+
+    lector.readAsDataURL(archivo);
+
+    const datos = new FormData();
+    datos.append("foto",archivo);
+
+    try {
+        const respuesta = await fetch("/api/perfil/foto", {
+            method:"POST",
+            body:datos
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(
+                resultado.error || "No se pudo guardar la fotografía."
+            );
+        }
+
+        perfil.foto = resultado.foto;
+        foto.src = resultado.foto + "?v=" + Date.now();
+
+        document.getElementById("mensaje").textContent =
+            "💙 ¡Fotografía guardada correctamente!";
+    } catch(error) {
+        foto.src = fotoAnterior;
+
+        alert(
+            error.message ||
+            "No se pudo conectar con el servidor."
+        );
+    }
+}
+
+// CARGAR PERFIL DESDE FLASK
+
+async function cargarPerfil() {
+    try {
+        const respuesta = await fetch("/api/perfil");
+
+        if (!respuesta.ok) {
+            return;
+        }
+
+        const datos = await respuesta.json();
+
+        perfil = {
+            nombre:datos.nombre || "",
+            meta:datos.meta || "",
+
+            deportes:Array.isArray(datos.deportes)
+                ? datos.deportes
+                : [],
+
+            horarios:Array.isArray(datos.horarios)
+                ? datos.horarios
+                : [],
+
+            foto:datos.foto || "",
+            notificaciones:datos.notificaciones === true
+        };
+
+        document.getElementById("nombre").value = perfil.nombre;
+        document.getElementById("meta").value = perfil.meta;
+
+        if (perfil.foto) {
+            document.getElementById("fotoPerfil").src = perfil.foto;
+        }
+
+        actualizarDeportes();
+
+        // RECUPERAR HORARIO GUARDADO
+
+        if (perfil.horarios.length > 0) {
+            const diasGuardados = perfil.horarios.map(h => h.dia);
+
+            diasChecks.forEach(check => {
+                check.checked = diasGuardados.includes(check.value);
+            });
+
+            const primerHorario = perfil.horarios[0];
+            horaDeportiva.value = primerHorario.hora || "";
+
+            // Primero actualizar el resumen
+            actualizarResumen();
+
+            // Después recuperar la confirmación
+            horarioConfirmado = perfil.horarios.every(
+                h => h.confirmado === true
+            );
+
+            if (horarioConfirmado) {
+                actualizarEstadoHorario();
+            }
+        } else {
+            horarioConfirmado = false;
+        }
+
+        notificacionesActivas = Boolean(perfil.notificaciones);
+
+        if (
+            notificacionesActivas &&
+            "Notification" in window &&
+            Notification.permission !== "granted"
+        ) {
+            notificacionesActivas = false;
+        }
+
+        perfil.notificaciones = notificacionesActivas;
+
+        document.getElementById("estadoNotificaciones").textContent =
+            notificacionesActivas
+                ? "💙 Tus notificaciones están activadas."
+                : "Puedes activar tus recordatorios cuando confirmes tu horario.";
+
+    } catch(error) {
+        console.error("Error al cargar el perfil:", error);
+    }
+}
+
+// INICIAR APLICACIÓN
+
+cargarPerfil();
+
+</script>
+
+</body>
+</html>

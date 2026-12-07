@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vive y Actívate</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf5ff, #f0eaff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 650px;
+            background: rgba(255,255,255,0.65);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 8px 30px rgba(90,110,160,0.12);
+        }
+
+        /* PANTALLA INICIAL */
+        .pantalla-inicial {
+            text-align: center;
+        }
+
+        .pantalla-inicial h2 {
+            color: #9299d4;
+            font-size: 30px;
+            margin: 25px 0 35px;
+        }
+
+        .pantalla-inicial p {
+            color: #52677e;
+            font-size: 22px;
+            margin-bottom: 45px;
+        }
+
+        .botones-iniciales {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .actualizar {
+            flex: 1;
+            background: linear-gradient(90deg, #58b5d5, #9691d9);
+            color: white;
+            min-height: 75px;
+        }
+
+        .continuar {
+            flex: 1;
+            background: #e9ddff;
+            color: #8074a8;
+            min-height: 75px;
+        }
+
+        /* SEGUNDA PANTALLA */
+        .pantalla-menu {
+            display: none;
+            text-align: center;
+        }
+
+        .pantalla-menu h2 {
+            color: #6577b5;
+            font-size: 30px;
+            margin: 25px 0 45px;
+        }
+
+        .opcion-menu {
+            display: block;
+            width: 100%;
+            padding: 22px;
+            margin: 15px 0;
+            border: 2px solid #ded8ef;
+            border-radius: 22px;
+            background: #eeeaff;
+            color: #6577a9;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .regresar-menu {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 22px;
+            background: #b69be5;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .texto-menu {
+            color: #888;
+            font-size: 16px;
+            margin-top: 30px;
+        }
+
+        .contenido-formulario {
+            display: none;
+        }
+
+        h1 {
+            text-align: center;
+            color: #397ba8;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .bienvenida {
+            text-align: center;
+            color: #9299d4;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .barra {
+            width: 100%;
+            height: 8px;
+            background: #e9e5f4;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .progreso {
+            height: 100%;
+            width: 25%;
+            background: linear-gradient(90deg, #58b5d5, #9691d9);
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        .paso {
+            display: none;
+        }
+
+        .paso.activo {
+            display: block;
+        }
+
+        h2 {
+            color: #52677e;
+            font-size: 23px;
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 18px;
+            border: 1px solid #dedee8;
+            border-radius: 15px;
+            resize: vertical;
+            font-size: 17px;
+            color: #52677e;
+            outline: none;
+            background: rgba(255,255,255,0.7);
+        }
+
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            margin: 12px 0;
+            border: 1px solid #e1dfeb;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.65);
+            color: #52677e;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .opcion input {
+            width: 19px;
+            height: 19px;
+            accent-color: #779bd8;
+        }
+
+        .valor {
+            text-align: center;
+            font-size: 42px;
+            font-weight: bold;
+            color: #52677e;
+            margin: 35px 0;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #62a9d9;
+            cursor: pointer;
+        }
+
+        .limites {
+            display: flex;
+            justify-content: space-between;
+            color: #999;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .unidades {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .unidad {
+            flex: 1;
+            padding: 13px;
+            border-radius: 30px;
+            border: 1px solid #dedee8;
+            background: #eee9f5;
+            color: #68758b;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .unidad.seleccionada {
+            background: linear-gradient(90deg, #58b5d5, #9691d9);
+            color: white;
+        }
+
+        .botones {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        button {
+            border: none;
+            border-radius: 30px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .principal {
+            width: 100%;
+            margin-top: 20px;
+            background: linear-gradient(90deg, #58b5d5, #9691d9);
+            color: white;
+        }
+
+        .omitir {
+            width: 100%;
+            margin-top: 15px;
+            background: transparent;
+            border: 1px solid #dcd7e3;
+            color: #887b91;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        @media(max-width: 480px) {
+            .contenedor {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .bienvenida {
+                font-size: 19px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .valor {
+                font-size: 35px;
+            }
+
+            .pantalla-inicial h2,
+            .pantalla-menu h2 {
+                font-size: 25px;
+            }
+
+            .pantalla-inicial p {
+                font-size: 19px;
+            }
+
+            .botones-iniciales {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- PRIMERA PANTALLA -->
+    <section class="pantalla-inicial" id="pantallaInicial">
+
+        <h1>VIVA Y ACTÍVATE</h1>
+
+        <h2>Actualizar tus datos</h2>
+
+        <p>¿Deseas cambiar tus datos?</p>
+
+        <div class="botones-iniciales">
+
+            <button type="button"
+                class="actualizar"
+                onclick="iniciarActualizacion()">
+                Sí, actualizar
+            </button>
+
+            <button type="button"
+                class="continuar"
+                onclick="continuarSinActualizar()">
+                No, continuar
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SEGUNDA PANTALLA: MENÚ -->
+    <section class="pantalla-menu" id="pantallaMenu">
+
+        <h1>VIVA Y ACTÍVATE</h1>
+
+        <h2>¿Qué datos deseas cambiar?</h2>
+
+        <button type="button" class="opcion-menu"
+            onclick="abrirDato(1)">
+            Meta
+        </button>
+
+        <button type="button" class="opcion-menu"
+            onclick="abrirDato(4)">
+            Peso
+        </button>
+
+        <button type="button" class="opcion-menu"
+            onclick="abrirDato(2)">
+            Edad
+        </button>
+
+        <button type="button" class="opcion-menu"
+            onclick="abrirDato(3)">
+            Altura
+        </button>
+
+        <button type="button" class="regresar-menu"
+            onclick="irAOpciones()">
+            Comenzar
+        </button>
+
+        <p class="texto-menu">
+            Viva y Actívate · Mantén tus datos actualizados
+        </p>
+
+    </section>
+
+    <!-- FORMULARIO -->
+    <div class="contenido-formulario" id="contenidoFormulario">
+
+        <h1>VIVA Y ACTÍVATE</h1>
+
+        <div class="bienvenida">
+            ¡Bienvenido de nuevo {{ nombre }}!
+        </div>
+
+        <div class="barra">
+            <div class="progreso" id="progreso"></div>
+        </div>
+
+        <!-- IMPORTANTE: AHORA ENVÍA A LA RUTA CORRECTA -->
+        <form action="{{ url_for('cambia_datos') }}"
+              method="POST"
+              id="formulario">
+
+            <!-- PASO 1: META -->
+            <section class="paso activo" id="paso1">
+
+                <h2>Escribe tu meta deportiva</h2>
+
+                <textarea
+                    name="meta"
+                    id="meta"
+                    placeholder="Escribe aquí tu meta..."
+                >{{ datos[0] if datos and datos[0] else '' }}</textarea>
+
+                <button type="button" class="principal"
+                    onclick="guardarPaso(1)">
+                    Guardar
+                </button>
+
+                <button type="button" class="omitir"
+                    onclick="irAOpciones()">
+                    Omitir
+                </button>
+
+            </section>
+
+            <!-- PASO 2: EDAD -->
+            <section class="paso" id="paso2">
+
+                <h2>¿Cuántos años tienes?</h2>
+
+                <label class="opcion">
+                    <input type="radio" name="edad"
+                        value="Menos de 14"
+                        {% if datos and datos[3] == 'Menos de 14' %}checked{% endif %}>
+                    Menos de 14
+                </label>
+
+                <label class="opcion">
+                    <input type="radio" name="edad"
+                        value="14-17"
+                        {% if datos and datos[3] == '14-17' %}checked{% endif %}>
+                    14-17
+                </label>
+
+                <label class="opcion">
+                    <input type="radio" name="edad"
+                        value="18-25"
+                        {% if datos and datos[3] == '18-25' %}checked{% endif %}>
+                    18-25
+                </label>
+
+                <label class="opcion">
+                    <input type="radio" name="edad"
+                        value="26-34"
+                        {% if datos and datos[3] == '26-34' %}checked{% endif %}>
+                    26-34
+                </label>
+
+                <label class="opcion">
+                    <input type="radio" name="edad"
+                        value="35-54"
+                        {% if datos and datos[3] == '35-54' %}checked{% endif %}>
+                    35-54
+                </label>
+
+                <label class="opcion">
+                    <input type="radio" name="edad"
+                        value="55+"
+                        {% if datos and datos[3] == '55+' %}checked{% endif %}>
+                    55+
+                </label>
+
+                <button type="button" class="principal"
+                    onclick="guardarPaso(2)">
+                    Guardar
+                </button>
+
+            </section>
+
+            <!-- PASO 3: ALTURA -->
+            <section class="paso" id="paso3">
+
+                <h2>¿Cuánto mides?</h2>
+
+                <div class="valor">
+                    <span id="alturaTexto">
+                        {{ datos[2] if datos and datos[2] else '160' }}
+                    </span> cm
+                </div>
+
+                <input
+                    type="range"
+                    id="altura"
+                    min="100"
+                    max="220"
+                    value="{{ datos[2] if datos and datos[2] else 160 }}"
+                    oninput="actualizarAltura()"
+                >
+
+                <!-- ESTE CAMPO ES EL QUE SE ENVÍA A FLASK -->
+                <input
+                    type="hidden"
+                    name="estatura"
+                    id="estaturaGuardada"
+                    value="{{ datos[2] if datos and datos[2] else '' }}"
+                >
+
+                <div class="limites">
+                    <span>100 cm</span>
+                    <span>220 cm</span>
+                </div>
+
+                <button type="button" class="principal"
+                    onclick="guardarPaso(3)">
+                    Guardar
+                </button>
+
+            </section>
+
+            <!-- PASO 4: PESO -->
+            <section class="paso" id="paso4">
+
+                <h2>¿Cuánto pesas?</h2>
+
+                <div class="unidades">
+
+                    <button type="button"
+                        class="unidad seleccionada"
+                        id="botonKg"
+                        onclick="cambiarUnidad('kg')">
+                        Kilogramos (kg)
+                    </button>
+
+                    <button type="button"
+                        class="unidad"
+                        id="botonLb"
+                        onclick="cambiarUnidad('lb')">
+                        Libras (lb)
+                    </button>
+
+                </div>
+
+                <div class="valor">
+                    <span id="pesoTexto">
+                        {{ datos[1] if datos and datos[1] else '0' }}
+                    </span>
+                    <span id="unidadTexto">kg</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="pesoControl"
+                    min="20"
+                    max="200"
+                    step="0.5"
+                    value="{{ datos[1] if datos and datos[1] else 60 }}"
+                    oninput="actualizarPeso()"
+                >
+
+                <!-- ESTE CAMPO GUARDA EL PESO EN KG -->
+                <input
+                    type="hidden"
+                    name="peso"
+                    id="pesoKg"
+                    value="{{ datos[1] if datos and datos[1] else '' }}"
+                >
+
+                <input type="hidden"
+                    id="unidadPeso"
+                    value="kg">
+
+                <div class="limites">
+                    <span id="limiteMin">20</span>
+                    <span id="limiteMax">200</span>
+                </div>
+
+                <button type="button" class="principal"
+                    onclick="guardarPaso(4)">
+                    Guardar
+                </button>
+
+            </section>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    /* IR A OPCIONES */
+    function irAOpciones() {
+        window.location.href = "/opciones";
+    }
+
+    /* PANTALLAS INICIALES */
+    function iniciarActualizacion() {
+        document.getElementById("pantallaInicial").style.display = "none";
+        document.getElementById("pantallaMenu").style.display = "block";
+    }
+
+    function continuarSinActualizar() {
+        irAOpciones();
+    }
+
+    /* ABRIR FORMULARIO */
+    function abrirDato(numero) {
+        document.getElementById("pantallaMenu").style.display = "none";
+        document.getElementById("contenidoFormulario").style.display = "block";
+        mostrarPaso(numero);
+    }
+
+    /* MOSTRAR PASO */
+    let pasoActual = 1;
+    let unidadActual = "kg";
+
+    function mostrarPaso(numero) {
+
+        document.querySelectorAll(".paso").forEach(paso => {
+            paso.classList.remove("activo");
+        });
+
+        document.getElementById("paso" + numero)
+            .classList.add("activo");
+
+        pasoActual = numero;
+
+        document.getElementById("progreso").style.width =
+            (numero * 25) + "%";
+    }
+
+    /* GUARDAR DATOS EN FLASK */
+    function guardarPaso(numero) {
+
+        pasoActual = numero;
+
+        if (numero === 2) {
+            const edadSeleccionada =
+                document.querySelector('input[name="edad"]:checked');
+
+            if (!edadSeleccionada) {
+                alert("Selecciona tu edad.");
+                return;
+            }
+        }
+
+        if (numero === 3) {
+            const altura = document.getElementById("altura").value;
+
+            document.getElementById("estaturaGuardada").value = altura;
+        }
+
+        if (numero === 4) {
+            prepararPeso();
+        }
+
+        // ENVIAR EL FORMULARIO A APP.PY
+        document.getElementById("formulario").submit();
+    }
+
+    /* ACTUALIZAR ALTURA */
+    function actualizarAltura() {
+
+        let altura = document.getElementById("altura").value;
+
+        document.getElementById("alturaTexto").textContent = altura;
+    }
+
+    /* CAMBIAR UNIDAD DE PESO */
+    function cambiarUnidad(unidad) {
+
+        const control = document.getElementById("pesoControl");
+        let valorActual = parseFloat(control.value);
+
+        if (unidad === unidadActual) return;
+
+        if (unidad === "lb") {
+
+            valorActual = valorActual * 2.20462;
+
+            control.min = 44;
+            control.max = 441;
+            control.step = 1;
+
+            document.getElementById("botonLb")
+                .classList.add("seleccionada");
+
+            document.getElementById("botonKg")
+                .classList.remove("seleccionada");
+
+            document.getElementById("limiteMin").textContent = "44";
+            document.getElementById("limiteMax").textContent = "441";
+
+        } else {
+
+            valorActual = valorActual / 2.20462;
+
+            control.min = 20;
+            control.max = 200;
+            control.step = 0.5;
+
+            document.getElementById("botonKg")
+                .classList.add("seleccionada");
+
+            document.getElementById("botonLb")
+                .classList.remove("seleccionada");
+
+            document.getElementById("limiteMin").textContent = "20";
+            document.getElementById("limiteMax").textContent = "200";
+        }
+
+        unidadActual = unidad;
+
+        control.value = Math.min(
+            Number(control.max),
+            Math.max(Number(control.min), valorActual)
+        );
+
+        document.getElementById("unidadTexto").textContent = unidad;
+        document.getElementById("unidadPeso").value = unidad;
+
+        actualizarPeso();
+    }
+
+    /* ACTUALIZAR NÚMERO DEL PESO */
+    function actualizarPeso() {
+
+        let peso = parseFloat(
+            document.getElementById("pesoControl").value
+        );
+
+        document.getElementById("pesoTexto").textContent =
+            unidadActual === "kg" ? peso.toFixed(1) : peso.toFixed(0);
+    }
+
+    /* PREPARAR PESO PARA GUARDARLO EN KG */
+    function prepararPeso() {
+
+        let peso = parseFloat(
+            document.getElementById("pesoControl").value
+        );
+
+        if (unidadActual === "lb") {
+            peso = peso / 2.20462;
+        }
+
+        document.getElementById("pesoKg").value = peso.toFixed(2);
+    }
+
+</script>
+
+</body>
+</html>

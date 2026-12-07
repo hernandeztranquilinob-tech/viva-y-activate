@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 650px;
+            min-height: 550px;
+            padding: 45px;
+            background: rgba(250, 245, 255, 0.90);
+            border-radius: 25px;
+            box-shadow: 0 10px 35px rgba(50, 20, 90, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 85px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #0066cc;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #348acc;
+            font-size: 18px;
+            margin: 12px 0;
+        }
+
+        input {
+            width: 100%;
+            max-width: 500px;
+            padding: 18px;
+            margin: 12px 0;
+            border: 2px solid #ecebed;
+            border-radius: 25px;
+            outline: none;
+            font-size: 18px;
+            background: white;
+        }
+
+        input:focus {
+            border-color: #057acd;
+        }
+
+        button {
+            width: 100%;
+            max-width: 500px;
+            padding: 18px;
+            margin: 12px;
+            border: none;
+            border-radius: 30px;
+            background: #0066cc;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #057acd;
+        }
+
+        .secundario {
+            background: #b8e0fc;
+            color: #002d99;
+            border: 2px solid #f8f4fd;
+        }
+
+        .texto-rojo{
+            color:#ff0000;
+        }
+        .enlace-azul-fuerte{
+            color:#002d99;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        @media(max-width: 600px) {
+            .contenedor {
+                padding: 25px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <img src="{{ url_for('static', filename='iniciar.jpg') }}"
+         alt="Imagen de iniciar"
+         width="350">
+
+        <h2>Iniciar Sesión</h2>
+
+        <p>Ingresa a tu cuenta</p>
+        {% if error %}
+            <p class="texto-rojo">{{error}}</p>
+        {% endif %}
+        <!-- ✅ FORMULARIO QUE SE ENVÍA A FLASK -->
+        <form method="POST">
+
+            <input
+                type="email"
+                name="correo"
+                placeholder="Correo electrónico"
+                required>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Contraseña"
+                required>
+
+            <button type="submit">
+                Entrar
+            </button>
+
+        </form>
+
+        <button class="secundario"
+                onclick="location.href='/index'">
+            Volver al inicio
+        </button>
+
+        <p class="texto-rojo">
+            ¿No tienes cuenta?
+            <a href="/registro" class="enlace-azul-fuerte">Regístrate</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

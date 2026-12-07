@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Viva y Actívate</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #EFF7FF;
+    padding: 25px 15px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(76,124,166,.12);
+}
+
+h1 {
+    color: #286B9E;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: #9299D6;
+    text-align: center;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.progreso {
+    height: 7px;
+    background: #E9DDFF;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progreso-barra {
+    height: 100%;
+    width: 25%;
+    background: linear-gradient(90deg,#65B5E9,#B9A8EB);
+    transition: width .3s;
+}
+
+.paso {
+    display: none;
+}
+
+.paso.activo {
+    display: block;
+}
+
+.pregunta {
+    color: #526B82;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 15px;
+    border: 2px solid #D5E8F8;
+    border-radius: 15px;
+    font-size: 17px;
+    resize: vertical;
+    outline: none;
+    background: #FAFCFF;
+    color: #526B82;
+}
+
+textarea:focus {
+    border-color: #65B5E9;
+}
+
+.unidades {
+    display: flex;
+    background: #E9DDFF;
+    padding: 5px;
+    border-radius: 30px;
+    margin-bottom: 35px;
+}
+
+.unidades button {
+    width: 50%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: transparent;
+    color: #7969B5;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.unidades button.seleccionado {
+    background: linear-gradient(110deg,#65B5E9,#9299E6);
+    color: white;
+}
+
+.valor {
+    text-align: center;
+    color: #286B9E;
+    font-size: 35px;
+    font-weight: bold;
+    margin: 35px 0;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #65B5E9;
+    cursor: pointer;
+}
+
+.limites {
+    display: flex;
+    justify-content: space-between;
+    color: #9299B9;
+    margin-top: 12px;
+}
+
+.opciones-edad {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.opciones-edad label {
+    display: block;
+    padding: 17px;
+    border: 2px solid #DCEAF8;
+    border-radius: 15px;
+    color: #526B82;
+    font-weight: bold;
+    cursor: pointer;
+    background: #F7FAFF;
+}
+
+.opciones-edad input {
+    margin-right: 12px;
+    accent-color: #65B5E9;
+}
+
+.opciones-edad label:has(input:checked) {
+    border-color: #9299E6;
+    background: #F0EBFF;
+}
+
+.botones {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.siguiente {
+    flex: 2;
+    padding: 15px;
+    background: linear-gradient(110deg,#65B5E9,#9299E6);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.anterior {
+    flex: 1;
+    padding: 15px;
+    background: #E9DDFF;
+    color: #7969B5;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.omitir {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    background: #FFF8FC;
+    border: 2px solid #EFB6D5;
+    color: #B77D9F;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+@media(max-width:400px) {
+    .contenedor {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>VIVA Y ACTÍVATE</h1>
+<h2>¡Bienvenido {{nombre}}!</h2>
+
+<div class="progreso">
+    <div class="progreso-barra" id="barra"></div>
+</div>
+
+<form method="POST" id="formulario">
+
+<!-- PASO 1: META -->
+
+<div class="paso activo">
+
+    <p class="pregunta">Escribe tu meta deportiva</p>
+
+    <textarea name="meta"
+    placeholder="Escribe aquí tu meta...">{% if datos %}{{datos[2]}}{% endif %}</textarea>
+
+    <div class="botones">
+        <button type="button" class="siguiente" onclick="cambiarPaso(1)">
+            Siguiente
+        </button>
+    </div>
+
+    <button type="submit" name="omitir" value="si" class="omitir">
+        Omitir
+    </button>
+
+</div>
+
+
+<!-- PASO 2: PESO -->
+
+<div class="paso">
+
+    <p class="pregunta">¿Cuánto pesas?</p>
+
+    <div class="unidades">
+
+        <button type="button" id="kg"
+        class="seleccionado" onclick="cambiarUnidad('kg')">
+            Kilogramos (kg)
+        </button>
+
+        <button type="button" id="lb"
+        onclick="cambiarUnidad('lb')">
+            Libras (lb)
+        </button>
+
+    </div>
+
+    <div class="valor" id="valorPeso">60 kg</div>
+
+    <input type="range" id="pesoSlider"
+    min="20" max="200" step="0.1" value="{% if datos and datos[3] %}{{datos[3]}}{% else %}60{% endif %}">
+
+    <div class="limites">
+        <span>20</span>
+        <span>200</span>
+    </div>
+
+    <input type="hidden" name="peso" id="peso">
+
+    <div class="botones">
+
+        <button type="button" class="anterior"
+        onclick="cambiarPaso(-1)">Atrás</button>
+
+        <button type="button" class="siguiente"
+        onclick="cambiarPaso(1)">Siguiente</button>
+
+    </div>
+
+    <button type="submit" name="omitir" value="si" class="omitir">
+        Omitir
+    </button>
+
+</div>
+
+
+<!-- PASO 3: ESTATURA -->
+
+<div class="paso">
+
+    <p class="pregunta">¿Cuánto mides?</p>
+
+    <div class="valor" id="valorEstatura">160 cm</div>
+
+    <input type="range" id="estaturaSlider"
+    min="100" max="220" value="{% if datos and datos[4] %}{{datos[4]}}{% else %}160{% endif %}">
+
+    <div class="limites">
+        <span>100 cm</span>
+        <span>220 cm</span>
+    </div>
+
+    <input type="hidden" name="estatura" id="estatura">
+
+    <div class="botones">
+
+        <button type="button" class="anterior"
+        onclick="cambiarPaso(-1)">Atrás</button>
+
+        <button type="button" class="siguiente"
+        onclick="cambiarPaso(1)">Siguiente</button>
+
+    </div>
+
+    <button type="submit" name="omitir" value="si" class="omitir">
+        Omitir
+    </button>
+
+</div>
+
+
+<!-- PASO 4: EDAD -->
+
+<div class="paso">
+
+    <p class="pregunta">¿Cuántos años tienes?</p>
+
+    <div class="opciones-edad">
+
+        <label>
+            <input type="radio" name="edad" value="Menos de 14" {% if datos and datos[5] == "Menos de 14" %}checked{% endif %}>
+            Menos de 14
+        </label>
+
+        <label>
+            <input type="radio" name="edad" value="14-17" {% if datos and datos[5] == "14-17" %}checked{% endif %}>
+            14–17
+        </label>
+
+        <label>
+            <input type="radio" name="edad" value="18-25" {% if datos and datos[5] == "18-25" %}checked{% endif %}>
+            18–25
+        </label>
+
+        <label>
+            <input type="radio" name="edad" value="26-34" {% if datos and datos[5] == "26-34" %}checked{% endif %}>
+            26–34
+        </label>
+
+        <label>
+            <input type="radio" name="edad" value="35-54" {% if datos and datos[5] == "35-54" %}checked{% endif %}>
+            35–54
+        </label>
+
+        <label>
+            <input type="radio" name="edad" value="55+" {% if datos and datos[5] == "55+" %}checked{% endif %}>
+            55+
+        </label>
+
+    </div>
+
+    <div class="botones">
+
+        <button type="button" class="anterior"
+        onclick="cambiarPaso(-1)">Atrás</button>
+
+        <button type="submit" name="comenzar" value="si"
+        class="siguiente">
+            Comenzar
+        </button>
+
+    </div>
+
+    <button type="submit" name="omitir" value="si" class="omitir">
+        Omitir
+    </button>
+
+</div>
+
+</form>
+</div>
+
+
+<script>
+
+let pasoActual = 0;
+
+const pasos = document.querySelectorAll(".paso");
+
+function cambiarPaso(direccion) {
+
+    if (direccion === 1 && pasoActual === 0) {
+        const meta = document.querySelector('[name="meta"]');
+
+        if (!meta.value.trim()) {
+            alert("Escribe tu meta deportiva.");
+            return;
+        }
+    }
+
+    pasoActual += direccion;
+
+    if (pasoActual < 0) pasoActual = 0;
+    if (pasoActual > 3) pasoActual = 3;
+
+    pasos.forEach((paso, indice) => {
+        paso.classList.toggle("activo", indice === pasoActual);
+    });
+
+    document.getElementById("barra").style.width =
+        ((pasoActual + 1) * 25) + "%";
+
+    if (pasoActual === 3) {
+        actualizarPeso();
+        actualizarEstatura();
+    }
+}
+
+
+// SELECTOR DE PESO
+
+let unidad = "kg";
+
+const pesoSlider = document.getElementById("pesoSlider");
+
+function actualizarPeso() {
+
+    let pesoKg = parseFloat(pesoSlider.value);
+
+    let mostrado = unidad === "kg"
+        ? pesoKg
+        : pesoKg * 2.20462;
+
+    document.getElementById("valorPeso").textContent =
+        mostrado.toFixed(1) + " " + unidad;
+
+    document.getElementById("peso").value = pesoKg.toFixed(1);
+}
+
+pesoSlider.addEventListener("input", actualizarPeso);
+
+function cambiarUnidad(nuevaUnidad) {
+
+    unidad = nuevaUnidad;
+
+    document.getElementById("kg").classList.toggle(
+        "seleccionado", unidad === "kg"
+    );
+
+    document.getElementById("lb").classList.toggle(
+        "seleccionado", unidad === "lb"
+    );
+
+    actualizarPeso();
+}
+
+
+// SELECTOR DE ESTATURA
+
+const estaturaSlider =
+    document.getElementById("estaturaSlider");
+
+function actualizarEstatura() {
+
+    let valor = estaturaSlider.value;
+
+    document.getElementById("valorEstatura").textContent =
+        valor + " cm";
+
+    document.getElementById("estatura").value = valor;
+}
+
+estaturaSlider.addEventListener("input", actualizarEstatura);
+
+
+// INICIAR VALORES
+
+actualizarPeso();
+actualizarEstatura();
+
+</script>
+
+</body>
+</html>
